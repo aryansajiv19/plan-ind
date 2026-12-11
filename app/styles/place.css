@@ -8,8 +8,11 @@
 
 .place-hero {
   position: relative;
+  width: calc(100% - 1.5rem);
   height: 460px;
+  margin: 0.75rem auto 0;
   overflow: hidden;
+  border-radius: var(--radius-panel);
   background: var(--color-card);
 }
 .place-hero__img {

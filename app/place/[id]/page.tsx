@@ -115,7 +115,7 @@ export default async function PlacePage({
             server-side either way, but showing the CTA to someone who can't
             use it would mean building a whole form that fails at the end
             rather than not showing it. */}
-        <div className="mt-6 grid justify-items-start gap-3">
+        <div className="mt-6 flex flex-wrap items-start gap-3">
           {user && (
             <PlaceDirectPlanCta
               spot={{ id: spot.id, name: spot.name, area: spot.area, category: spot.category }}

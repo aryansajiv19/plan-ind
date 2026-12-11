@@ -53,7 +53,7 @@ export default async function LoginPage({
             </>
           ) : (
             <>
-              <h1 id="auth-title">Dubai plans, without the group chat.</h1>
+              <h1 id="auth-title">Dubai plans, <span className="accent">without the group chat.</span></h1>
               <p className="auth-copy">Nine real places, three quick rounds, one plan. Start one, or join the one your friends sent you.</p>
             </>
           )}

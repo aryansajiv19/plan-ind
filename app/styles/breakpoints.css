@@ -37,9 +37,6 @@
   .cover__fact:nth-child(3) { border-left: 0; }
   .cover__fact:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.16); }
   .cover__live { width: 100%; }
-  .home-nav {
-    padding-bottom: 0.75rem;
-  }
   .home-nav__right {
     gap: 0.55rem;
   }
@@ -88,12 +85,14 @@
   body:has(.home-app-tabs) {
     padding-bottom: 4.8rem;
   }
-  /* Never give .home-nav a filter or backdrop-filter: it would become the
-     containing block for the fixed tab bar below and pin it inside the header. */
-  .home-nav {
-    width: 100%;
+  /* No filter/backdrop-filter/transform on .home-nav here: it would pin the
+     fixed tab bar below inside the header. Solid paper, not glass. */
+  .home-nav:not(.home-nav--float) {
+    width: calc(100% - 1rem);
     gap: 0.75rem;
-    padding-inline: 0.75rem;
+    padding-inline: 0.75rem 0.45rem;
+    backdrop-filter: none;
+    background: var(--color-paper);
   }
   .home-logo {
     font-size: var(--type-section);

@@ -36,7 +36,7 @@ export default async function OnboardingPage({
           {/* A real Dubai night (licensed, credited on /credits), not an empty panel. */}
           <Image src={HERO_TILES[0].photo} alt="" fill priority sizes="(min-width: 851px) 50vw, 100vw" />
           <Link href="/" className="auth-mark" aria-label="Dealt home">Dealt</Link>
-          <h1 id="onboarding-title">Suggestions that fit the group.</h1>
+          <h1 id="onboarding-title">Suggestions that <span className="accent">fit the group.</span></h1>
           <p className="auth-copy">Some places in Dubai have an age requirement. Knowing your date of birth lets us leave those out instead of suggesting somewhere the group can&rsquo;t actually get into.</p>
           {planTitle && <p className="auth-copy">Then straight on to “{planTitle}”.</p>}
         </section>

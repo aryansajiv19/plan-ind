@@ -47,9 +47,9 @@
 }
 .vote-state__title {
   font-family: var(--font-display);
-  font-size: var(--type-title);
+  font-size: var(--type-display);
+  letter-spacing: -0.035em;
   font-weight: 600;
-  letter-spacing: -0.02em;
   color: var(--color-ink);
   text-wrap: balance;
 }
@@ -553,7 +553,6 @@
 .vote-kicker {
   color: var(--color-punch-text);
   font-weight: 500;
-  letter-spacing: 0.16em;
 }
 .vote-field {
   border-width: 1px;

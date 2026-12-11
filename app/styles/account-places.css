@@ -64,7 +64,8 @@
 .demo-view__header h1,
 .demo-profile-head h1 {
   max-width: 48rem;
-  font-size: var(--type-title);
+  font-size: var(--type-display);
+  letter-spacing: -0.035em;
 }
 
 .demo-view__header > p {

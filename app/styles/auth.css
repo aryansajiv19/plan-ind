@@ -282,6 +282,7 @@
   border: 1px solid var(--auth-line);
   background: var(--auth-card);
   padding: clamp(2rem, 6vw, 3rem);
+  border-radius: var(--radius-panel);
   text-align: center;
 }
 .error-panel .auth-mark {
@@ -292,8 +293,8 @@
 }
 .error-panel h1 {
   margin: .6rem 0 .5rem;
-  font-size: var(--type-title);
-  letter-spacing: -0.02em;
+  font-size: var(--type-display);
+  letter-spacing: -0.035em;
 }
 .error-panel .auth-copy {
   margin: 0 auto 1.5rem;

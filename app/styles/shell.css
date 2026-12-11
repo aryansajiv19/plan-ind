@@ -12,9 +12,10 @@
 .home-appbar__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--type-title);
-  font-weight: 700;
-  line-height: 0.9;
+  font-size: var(--type-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 .home-appbar__hello {
   margin: 0.5rem 0 0;
@@ -359,7 +360,8 @@
 }
 .legal-page h1 {
   margin-top: 0.4rem;
-  font-size: var(--type-title);
+  font-size: var(--type-display);
+  letter-spacing: -0.035em;
 }
 .legal-page h2 {
   margin-top: 2rem;
@@ -378,8 +380,9 @@
   font-size: var(--type-sm);
 }
 .legal-page__notice {
-  border: 1px solid var(--color-ink);
-  padding: 0.75rem;
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+  padding: 0.75rem 1rem;
   color: var(--color-ink) !important;
 }
 

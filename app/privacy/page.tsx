@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <main className="legal-page">
       <Link href="/" className="legal-page__back inline-block min-w-11">Dealt</Link>
       <article>
-        <h1>Privacy policy</h1>
+        <h1>Privacy <span className="accent">policy</span></h1>
         <p className="legal-page__date">Effective 19 August 2026</p>
         {legal.isPlaceholder && <p className="legal-page__notice">Development legal details are shown on this build.</p>}
         <h2>What we collect</h2>

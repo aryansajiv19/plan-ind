@@ -520,13 +520,6 @@
   background: var(--color-punch);
 }
 
-/* The group's cost, one line under who's in. */
-.decided-cost {
-  margin-top: 0.6rem;
-  color: var(--color-punch-text);
-  font-weight: 600;
-}
-
 /* ── Tonight at a glance (components/decided/TonightPanel.tsx) ────────
    Every answer about the night in one card: label left, answer right;
    a row that needs attention gets a sand mark. */

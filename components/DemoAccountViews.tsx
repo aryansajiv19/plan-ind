@@ -106,7 +106,7 @@ export default function DemoAccountViews({
     return (
       <section className="demo-view saved-view" aria-labelledby="saved-title">
         <header className="demo-view__header">
-          <div><h1 id="saved-title">Saved.</h1></div>
+          <div><h1 id="saved-title"><span className="accent">Saved.</span></h1></div>
           <p>Your folders, boards and saved links. Keep a place now, plan it later.</p>
         </header>
         <DemoFolders />
@@ -122,7 +122,7 @@ export default function DemoAccountViews({
     return (
       <section className="demo-view" aria-labelledby="been-title">
         <header className="demo-view__header demo-view__header--split">
-          <div><h1 id="been-title">{STATS.places} places, properly remembered.</h1></div>
+          <div><h1 id="been-title">{STATS.places} places, <span className="accent">properly remembered.</span></h1></div>
           <div className="demo-account-stats"><span><strong>{STATS.inYear}</strong> in {STATS.year}</span><span><strong>{STATS.average}</strong> average</span><span><strong>{VISITS.length}</strong> photos</span></div>
         </header>
 
@@ -196,7 +196,7 @@ export default function DemoAccountViews({
     return (
       <section className="demo-view" aria-labelledby="friends-title">
         <header className="demo-view__header demo-view__header--split">
-          <div><h1 id="friends-title">The people you actually go out with.</h1></div>
+          <div><h1 id="friends-title">The people you <span className="accent">actually go out with.</span></h1></div>
           <button type="button" className="demo-primary-action" onClick={() => onStartPlan()}>Start a plan</button>
         </header>
 

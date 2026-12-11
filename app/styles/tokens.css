@@ -10,13 +10,15 @@
      Page title ~34px max, section head 24px max; the landing hero is the
      one place allowed to be big. */
   /* The whole scale. Every font-size in app/styles uses one of these
-     (or a landing/reveal display clamp). Do not add a seventh step. */
+     (or the cover/reveal clamps). --type-display is page and section
+     headlines; --type-title is card and panel titles. No eighth step. */
   --type-xs: 0.75rem;
   --type-sm: 0.875rem;
   --type-base: 1rem;
   --type-lg: 1.125rem;
   --type-section: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --type-title: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+  --type-display: clamp(2.2rem, 1.4rem + 2.4vw, 3.5rem);
   --type-floor: var(--type-xs);
   --page-gutter: 1rem;
 }

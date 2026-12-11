@@ -30,7 +30,7 @@ export default function Error({
           Dealt
         </Link>
         <p className="auth-kicker">Something broke</p>
-        <h1>That didn’t load right.</h1>
+        <h1>That didn’t <span className="accent">load right.</span></h1>
         <p className="auth-copy">
           Try again, or head back and pick up where you left off.
         </p>

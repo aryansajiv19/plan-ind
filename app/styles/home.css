@@ -27,18 +27,22 @@
   mask-image: linear-gradient(to bottom, black 15%, transparent 90%);
 }
 
+/* One floating glass nav on every page; the landing pins it over the cover. */
 .home-nav {
-  width: 100%;
-  margin-inline: auto;
-  padding: 0.9rem max(var(--page-gutter), calc((100% - 76rem) / 2));
+  width: min(100% - 1.5rem, 76rem);
+  margin: 0.75rem auto 0;
+  padding: 0.45rem 0.45rem 0.45rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   position: sticky;
-  top: 0;
+  top: 0.75rem;
   z-index: 20;
-  border-bottom: 1px solid var(--color-line);
-  background: var(--color-paper); /* solid: content never shows through the nav */
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--elevation-card);
 }
 
 /* The wordmark: the display serif alone, no badge (owner, 2026-09-30). */
@@ -374,20 +378,13 @@
 /* On the landing the nav floats over the cover as a rounded glass bar. */
 .home-nav--float {
   position: fixed;
-  top: 1.25rem;
   left: 50%;
-  width: min(100% - 3rem, 72rem);
-  padding: 0.45rem 0.45rem 0.45rem 1.25rem;
+  margin: 0;
   transform: translateX(-50%);
-  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
-  border-radius: var(--radius-panel);
-  background: color-mix(in srgb, var(--color-paper) 86%, transparent);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--elevation-card);
 }
 
 @media (max-width: 850px) {
-  .home-nav--float { top: 0.75rem; width: calc(100% - 1.5rem); padding-left: 1rem; }
+  .home-nav { padding-left: 1rem; }
 }
 @media (max-width: 520px) {
   .home-nav--float .home-nav__right > :first-child { display: none; } /* the theme toggle: no room */
@@ -472,7 +469,7 @@
   max-width: none;
   margin-top: 0;
   color: var(--color-ink);
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-size: var(--type-display);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -682,5 +679,6 @@
   font-weight: 600;
   text-decoration: none;
 }
-.home-plan-section h2 .accent, .home-wall-section h2 .accent { color: #8a5530; }
-[data-theme="night"] .home-plan-section h2 .accent, [data-theme="night"] .home-wall-section h2 .accent { color: var(--color-punch); }
+/* Every heading's accent phrase: copper by day, sand by night. */
+:is(h1, h2) .accent { color: #8a5530; }
+[data-theme="night"] :is(h1, h2) .accent, .auth-intro--photo .accent { color: var(--color-punch); }
