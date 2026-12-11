@@ -28,7 +28,7 @@ export default function PrivacyPage() {
         <h2>Leaderboards and rankings</h2>
         <p>Leaderboards show points from places you visit, rank, host and photograph. Dubai-wide and area boards show your first name, last initial and emoji to other signed-in members; turn this off with “Hide me from public leaderboards” in Settings. Your friends see you on their boards either way. Your own place rankings are private; a place’s community score is shown only as an average once at least five people have ranked it, and a place’s board lists only you and your friends.</p>
         <h2>Your choices</h2>
-        <p>You can avoid optional profile information and can request access, correction, or deletion where applicable. Some records may be retained when required for security, legal obligations, or dispute handling.</p>
+        <p>You can avoid optional profile information, delete your account and its data yourself from Settings at any time, and request access or correction where applicable. Some records may be retained when required for security, legal obligations, or dispute handling.</p>
         <h2>Contact</h2>
         <p>{legal.operator} is responsible for this service in {legal.jurisdiction}. Send privacy requests to <a href={`mailto:${legal.email}`}>{legal.email}</a>.</p>
       </article>

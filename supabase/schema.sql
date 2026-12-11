@@ -9001,13 +9001,14 @@ declare
   vibe_values text[] := '{}';
   avoid_values text[] := '{}';
 begin
+  -- Take the plan row first (as 080 does) so a deal or a removal in flight
+  -- finishes before we look at stage and membership -- and before
+  -- guest_may_act locks the guest row: plan, then guest, as everywhere.
+  select * into target from plans where id = p_plan_id for key share;
   -- A permanent account, or an active guest of this very plan (099).
   if uid is null or (not is_permanent_user() and not guest_may_act(p_plan_id)) then
     raise exception 'Sign in required' using errcode = '42501';
   end if;
-  -- Take the plan row first (as 080 does) so a deal or a removal in flight
-  -- finishes before we look at stage and membership.
-  select * into target from plans where id = p_plan_id for key share;
   if target.id is null or not exists (
     select 1 from plan_access where plan_id = p_plan_id and user_id = uid
   ) then
@@ -9213,7 +9214,12 @@ declare
     (select gs.display_name from guest_sessions gs where gs.user_id = auth.uid()), p_voter_name));
   caller uuid := auth.uid();
   everyone boolean := false;
+  fresh boolean := false;
+  window_len interval;
 begin
+  -- 101: plan row first, then (inside guest_may_act) the guest row -- the
+  -- order remove_plan_member and merge_guest_into_me take (review, L4).
+  perform 1 from plans where id = p_plan_id for update;
   -- 064 + 099: a permanent account, or an active guest of this very plan.
   if not is_permanent_user() and not guest_may_act(p_plan_id) then
     raise exception 'Sign in to vote on this plan' using errcode = '42501';
@@ -9230,9 +9236,7 @@ begin
     raise exception 'Unsupported voting phase' using errcode = '22023';
   end if;
 
-  -- 101: FOR UPDATE, so one plan's votes run one at a time and the
-  -- everyone-voted check below sees every ballot committed before it.
-  select * into target from plans where id = p_plan_id for update;
+  select * into target from plans where id = p_plan_id; -- locked above (101)
   if target.id is null or target.status <> 'open' then
     raise exception 'This plan is not open for voting' using errcode = '22023';
   end if;
@@ -9262,16 +9266,16 @@ begin
     values (p_plan_id, p_spot_id, clean_name, true, p_phase, p_pool_number, p_participant_token_hash, caller)
     on conflict (plan_id, user_id, phase, pool_number) where user_id is not null
       do update set spot_id = excluded.spot_id, voter_name = excluded.voter_name,
-                    value = true, participant_token_hash = excluded.participant_token_hash;
+                    value = true, participant_token_hash = excluded.participant_token_hash
+    returning (xmax = 0) into fresh; -- true for an insert, false for a re-tap or switch
 
-    -- 101: everyone is in. Pools: ten minutes for late joiners, then the
-    -- sweep advances it. Final: decide now (plan_transition re-locks the row
-    -- this transaction already holds).
-    everyone := plan_everyone_voted(p_plan_id, p_phase, target.pool_count);
-    if everyone and p_phase = 'final' then
-      perform plan_transition(p_plan_id, 'decide');
-    elsif everyone and (target.deadline is null or target.deadline > now() + interval '10 minutes') then
-      update plans set deadline = now() + interval '10 minutes' where id = p_plan_id;
+    -- 101: a new pick that completes the round for everyone pulls the close in.
+    if fresh then
+      everyone := plan_everyone_voted(p_plan_id, p_phase, target.pool_count);
+      window_len := case when p_phase = 'final' then interval '3 minutes' else interval '10 minutes' end;
+      if everyone and (target.deadline is null or target.deadline > now() + window_len) then
+        update plans set deadline = now() + window_len where id = p_plan_id;
+      end if;
     end if;
   else
     delete from votes

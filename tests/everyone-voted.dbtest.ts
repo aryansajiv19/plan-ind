@@ -1,5 +1,5 @@
-// Migration 101 -- once every member has voted, a pool stage gets a ten-minute
-// close and a final decides at once; the host may push a deadline later after
+// Migration 101 -- once a new pick completes a round for every member, the
+// close comes in (ten minutes in the pools, three in the final); the host may push a deadline later after
 // voting starts; the sweep never lets gathering plans starve real ones.
 // Each test fails against a pre-101 database. NEVER point TEST_DATABASE_URL at
 // the live project.
@@ -71,8 +71,9 @@ const vote = (uid: string, planId: string, spot: string, phase = "pool", pool = 
 const votePools = async (uid: string, p: { id: string; pools: string[][] }, upTo = 3) => {
   for (let i = 0; i < upTo; i++) await vote(uid, p.id, p.pools[i][0], "pool", i + 1);
 };
-const closesWithin10 = (id: string) =>
-  psql(`select deadline <= now() + interval '10 minutes' and deadline > now() + interval '9 minutes' from plans where id='${id}'`);
+const closesWithin = (id: string, minutes: number) =>
+  psql(`select deadline <= now() + interval '${minutes} minutes' and deadline > now() + interval '${minutes - 1} minutes' from plans where id='${id}'`);
+const closesWithin10 = (id: string) => closesWithin(id, 10);
 const toFinal = (id: string) => psql(`select plan_transition('${id}', 'advance')`);
 const finalists = (id: string) => psql(`select string_agg(spot_id::text, ',' order by pool_number) from plan_spots where plan_id='${id}' and advanced`).then((s) => s.split(","));
 
@@ -114,16 +115,31 @@ describe("101 a round moves on once everyone has voted", { skip: SKIP }, () => {
     assert.equal(await psql(`select deadline < now() + interval '3 minutes' from plans where id='${p.id}'`), "t");
   });
 
-  test("final: the last member's pick decides the plan at once", async () => {
+  test("final: the last member's pick closes it in three minutes, and the close decides it", async () => {
     const p = await plan(3);
     const [a, b, c] = p.people;
     await toFinal(p.id);
     const [f1, f2] = await finalists(p.id);
     await vote(a, p.id, f1, "final", 0);
     await vote(b, p.id, f2, "final", 0);
-    assert.equal(await psql(`select status from plans where id='${p.id}'`), "open");
+    assert.equal(await closesWithin(p.id, 3), "f");
     assert.equal(await vote(c, p.id, f1, "final", 0), "true");
+    assert.equal(await closesWithin(p.id, 3), "t");
+    assert.equal(await psql(`select status from plans where id='${p.id}'`), "open", "a late friend still has a window");
+    await psql(`update plans set deadline = now() - interval '1 second' where id='${p.id}'`);
+    await psql("select expire_due_plans(200)");
     assert.equal(await psql(`select status || '/' || winner_spot_id from plans where id='${p.id}'`), `decided/${f1}`);
+  });
+
+  test("a re-tap never re-triggers it: the host's extension after everyone voted stands", async () => {
+    const p = await plan(2);
+    const [host, b] = p.people;
+    for (const u of p.people) await votePools(u, p);
+    assert.equal(await closesWithin10(p.id), "t");
+    assert.equal(await as(host, `select edit_plan('${p.id}', null, null, now() + interval '5 hours')->>'result'`), "edited");
+    assert.equal(await vote(b, p.id, p.pools[0][0], "pool", 1), "false", "same pick again");
+    assert.equal(await vote(b, p.id, p.pools[0][1], "pool", 1), "false", "a switch");
+    assert.equal(await psql(`select deadline > now() + interval '4 hours' from plans where id='${p.id}'`), "t");
   });
 
   test("taking a pick back never counts as voting", async () => {
@@ -135,13 +151,14 @@ describe("101 a round moves on once everyone has voted", { skip: SKIP }, () => {
     assert.equal(await psql(`select status from plans where id='${p.id}'`), "open");
   });
 
-  test("the last two final picks landing together decide exactly once, without error", async () => {
+  test("the last two final picks landing together: exactly one sees everyone in, and the close comes in", async () => {
     const p = await plan(3);
     await toFinal(p.id);
     const [f1, f2] = await finalists(p.id);
     await vote(p.people[0], p.id, f1, "final", 0);
-    await Promise.all([vote(p.people[1], p.id, f2, "final", 0), vote(p.people[2], p.id, f2, "final", 0)]);
-    assert.equal(await psql(`select status || '/' || winner_spot_id from plans where id='${p.id}'`), `decided/${f2}`);
+    const seen = await Promise.all([vote(p.people[1], p.id, f2, "final", 0), vote(p.people[2], p.id, f2, "final", 0)]);
+    assert.deepEqual(seen.sort(), ["false", "true"], "the plan lock serialises them");
+    assert.equal(await closesWithin(p.id, 3), "t");
   });
 
   test("after votes, the host may move the close later but not earlier, and not retitle", async () => {

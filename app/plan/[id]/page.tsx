@@ -22,6 +22,7 @@ import { useRoundFold } from "@/hooks/use-round-fold";
 import { usePlanDevice } from "@/hooks/use-plan-device";
 import { usePlanSeen } from "@/hooks/use-plan-seen";
 import { usePlanGroup } from "@/hooks/use-plan-preferences";
+import { usePlanAlerts } from "@/hooks/use-plan-alerts";
 import Gathering from "@/components/vote/Gathering";
 import OptionCard from "@/components/OptionCard";
 import DecidedPlan from "@/components/DecidedPlan";
@@ -79,6 +80,11 @@ export default function VotePage() {
   const closed = !decided && Boolean(plan?.deadline && now && Date.parse(plan.deadline) <= now.getTime());
   const winnerId = plan?.winner_spot_id ?? null;
   const stage = plan?.stage ?? (decided ? "decided" : "final");
+  const alerts = usePlanAlerts(
+    !plan ? null : decided ? "decided" : stage === "final" ? "final" : stage === "pool" ? "pool" : null,
+    plan?.title ?? "your plan",
+    spots.find((s) => s.id === winnerId)?.name ?? null,
+  );
   const poolCount = plan?.pool_count ?? 1;
   const { nightMode, been } = usePlanDevice();
   const prefs = usePlanGroup(id, access, plan?.stage, setReloadKey); // group answers (gathering screen, cards' fit line)
@@ -280,6 +286,11 @@ export default function VotePage() {
             deadline={plan?.deadline ?? null}
             planTitle={plan?.title ?? null}
           />
+          {alerts.canAsk && (
+            <button type="button" className="mt-3 min-h-11 text-sm font-medium text-muted underline underline-offset-4" onClick={() => void alerts.ask()}>
+              Tell me when it moves on
+            </button>
+          )}
           {roster.length > 1 && <ShareActions title={plan?.title ?? null} />}
           <HostPlanControls host={host} plan={plan} voterCount={voterCount} canEdit={canEdit} titleLocked={titleLocked} />
           </>

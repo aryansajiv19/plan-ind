@@ -30,6 +30,8 @@ export default function VoteSeats({
   onRemove?: (seatKey: string) => void;
 }) {
   const [confirming, setConfirming] = useState<string | null>(null);
+  // Only people the page knows about, so "waiting on" never invents a count.
+  const waiting = roster.filter((seat) => !seat.you && !picked.has(seat.key)).map((seat) => seat.name);
   return (
     <div className="vote-seats">
       <ul className="vote-seats__row" aria-label="People on this plan">
@@ -61,6 +63,8 @@ export default function VoteSeats({
       </ul>
       <p className="vote-seats__summary">
         {picked.size} picked this round
+        {waiting.length > 0 && waiting.length <= 3 && ` · waiting on ${waiting.join(", ")}`}
+        {waiting.length > 3 && ` · waiting on ${waiting.length} people`}
         {othersHere.length > 0 && <span className="sr-only">. Online now: {othersHere.join(", ")}</span>}
       </p>
     </div>

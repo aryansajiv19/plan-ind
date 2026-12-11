@@ -75,7 +75,7 @@ export default function RoundActions({
           // so no "waiting" line contradicts it.
           stage === "final" && !hasCurrentSelection ? null : (
             <p className="flex-1 self-center text-sm font-medium text-muted">
-              {stage === "pool" ? "Waiting for everyone’s picks. The final opens once they’re all in" : "Waiting for everyone’s pick. The winner is chosen the moment the last one lands"}
+              {stage === "pool" ? "Waiting for everyone’s picks. The final opens once they’re all in" : "Waiting for everyone’s pick. The winner is revealed a few minutes after the last one lands"}
               {movesOn ? `, or ${movesOn} at the latest.` : "."}
               {hostNudgeHref && (
                 <>

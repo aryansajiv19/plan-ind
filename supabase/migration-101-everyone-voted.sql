@@ -8,12 +8,15 @@
 -- that had all voted sat waiting on one person, often for hours.
 --
 -- 1. cast_plan_vote (099 body; edits marked 101). It now takes the plan row
---    FOR UPDATE, so the votes on one plan run one at a time and the last
---    voter always sees everyone else's ballot. Once every member (at least
---    two) has a pick in every pool round, the deadline is pulled in to ten
---    minutes from now: friends who have not opened the link yet still get a
---    window, and the existing sweep (084) or a member's expire_plan advances
---    it. Once every member has a final pick, the plan is decided at once.
+--    FOR UPDATE (before the guest check, so every path locks plan then
+--    guest row, as remove_plan_member and merge_guest_into_me do), so the
+--    votes on one plan run one at a time and the last voter always sees
+--    everyone else's ballot. When a NEW pick (not a re-tap or a switch)
+--    completes the round for every member (at least two), the close is
+--    pulled in: ten minutes in the pools, three in the final. Friends who
+--    have not opened the link yet keep a window; an open page's expire_plan
+--    or the sweep (084) moves it on. Re-taps never re-trigger it, so a host
+--    who then extends the close keeps the extension (security review, L1).
 -- 2. edit_plan (067 body; edits marked 101): after voting starts the host may
 --    still move the deadline LATER (pool or final round). Title edits and
 --    earlier deadlines stay refused once anyone has voted.
@@ -54,7 +57,12 @@ declare
     (select gs.display_name from guest_sessions gs where gs.user_id = auth.uid()), p_voter_name));
   caller uuid := auth.uid();
   everyone boolean := false;
+  fresh boolean := false;
+  window_len interval;
 begin
+  -- 101: plan row first, then (inside guest_may_act) the guest row -- the
+  -- order remove_plan_member and merge_guest_into_me take (review, L4).
+  perform 1 from plans where id = p_plan_id for update;
   -- 064 + 099: a permanent account, or an active guest of this very plan.
   if not is_permanent_user() and not guest_may_act(p_plan_id) then
     raise exception 'Sign in to vote on this plan' using errcode = '42501';
@@ -71,9 +79,7 @@ begin
     raise exception 'Unsupported voting phase' using errcode = '22023';
   end if;
 
-  -- 101: FOR UPDATE, so one plan's votes run one at a time and the
-  -- everyone-voted check below sees every ballot committed before it.
-  select * into target from plans where id = p_plan_id for update;
+  select * into target from plans where id = p_plan_id; -- locked above (101)
   if target.id is null or target.status <> 'open' then
     raise exception 'This plan is not open for voting' using errcode = '22023';
   end if;
@@ -103,16 +109,16 @@ begin
     values (p_plan_id, p_spot_id, clean_name, true, p_phase, p_pool_number, p_participant_token_hash, caller)
     on conflict (plan_id, user_id, phase, pool_number) where user_id is not null
       do update set spot_id = excluded.spot_id, voter_name = excluded.voter_name,
-                    value = true, participant_token_hash = excluded.participant_token_hash;
+                    value = true, participant_token_hash = excluded.participant_token_hash
+    returning (xmax = 0) into fresh; -- true for an insert, false for a re-tap or switch
 
-    -- 101: everyone is in. Pools: ten minutes for late joiners, then the
-    -- sweep advances it. Final: decide now (plan_transition re-locks the row
-    -- this transaction already holds).
-    everyone := plan_everyone_voted(p_plan_id, p_phase, target.pool_count);
-    if everyone and p_phase = 'final' then
-      perform plan_transition(p_plan_id, 'decide');
-    elsif everyone and (target.deadline is null or target.deadline > now() + interval '10 minutes') then
-      update plans set deadline = now() + interval '10 minutes' where id = p_plan_id;
+    -- 101: a new pick that completes the round for everyone pulls the close in.
+    if fresh then
+      everyone := plan_everyone_voted(p_plan_id, p_phase, target.pool_count);
+      window_len := case when p_phase = 'final' then interval '3 minutes' else interval '10 minutes' end;
+      if everyone and (target.deadline is null or target.deadline > now() + window_len) then
+        update plans set deadline = now() + window_len where id = p_plan_id;
+      end if;
     end if;
   else
     delete from votes

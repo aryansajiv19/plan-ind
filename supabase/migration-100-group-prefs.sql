@@ -175,13 +175,14 @@ declare
   vibe_values text[] := '{}';
   avoid_values text[] := '{}';
 begin
+  -- Take the plan row first (as 080 does) so a deal or a removal in flight
+  -- finishes before we look at stage and membership -- and before
+  -- guest_may_act locks the guest row: plan, then guest, as everywhere.
+  select * into target from plans where id = p_plan_id for key share;
   -- A permanent account, or an active guest of this very plan (099).
   if uid is null or (not is_permanent_user() and not guest_may_act(p_plan_id)) then
     raise exception 'Sign in required' using errcode = '42501';
   end if;
-  -- Take the plan row first (as 080 does) so a deal or a removal in flight
-  -- finishes before we look at stage and membership.
-  select * into target from plans where id = p_plan_id for key share;
   if target.id is null or not exists (
     select 1 from plan_access where plan_id = p_plan_id and user_id = uid
   ) then
