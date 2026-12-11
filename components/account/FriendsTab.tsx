@@ -74,9 +74,10 @@ export default function FriendsTab({
         </div>
       )}
 
-      {/* The people come first; the games around them fold away. */}
-      {personId && <Leaderboards spots={spots} visits={visits} />}
-      {personId && !friendsUnavailable && <CrewMatch friends={friends} />}
+      {/* The people come first. The games appear once there is something to
+          play with (owner, 2026-12-11): empty boards read as an empty app. */}
+      {personId && visits.length > 0 && <Leaderboards spots={spots} visits={visits} />}
+      {personId && !friendsUnavailable && friends.length > 0 && <CrewMatch friends={friends} />}
     </section>
   );
 }

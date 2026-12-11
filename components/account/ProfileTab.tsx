@@ -33,20 +33,23 @@ export default function ProfileTab({
         <div><h1 id="profile-title">{name}</h1><p>Dubai</p></div>
       </header>
 
-      <PersonalityCard
-        name={name}
-        personality={planPersonality(
-          visits.map((v) => ({
-            visitedAt: v.visited_at,
-            spotId: v.spot_id,
-            category: v.spot?.category ?? null,
-            cuisine: v.spot?.cuisine ?? null,
-            area: v.spot?.area ?? null,
-            crewSize: v.companions.length + 1,
-            fromPlan: v.plan_id !== null,
-          })),
-        )}
-      />
+      {/* Personality, city pattern and recap wait for a few visits (owner, 2026-12-11). */}
+      {stats.total >= 3 && (
+        <PersonalityCard
+          name={name}
+          personality={planPersonality(
+            visits.map((v) => ({
+              visitedAt: v.visited_at,
+              spotId: v.spot_id,
+              category: v.spot?.category ?? null,
+              cuisine: v.spot?.cuisine ?? null,
+              area: v.spot?.area ?? null,
+              crewSize: v.companions.length + 1,
+              fromPlan: v.plan_id !== null,
+            })),
+          )}
+        />
+      )}
 
       <SettingsBlock name={name} emoji={emoji} personId={personId} />
 
@@ -73,13 +76,15 @@ export default function ProfileTab({
           </div>
         </section>
       ) : (
-        <p className="demo-empty">Your city pattern appears once you have logged a visit or two.</p>
+        <p className="demo-empty">Log a few visits from a decided plan and your Dubai pattern shows up here.</p>
       )}
-      <WrappedRecap
-        name={name}
-        summary={wrappedSummary}
-        unavailable={wrappedUnavailable}
-      />
+      {stats.total >= 3 && (
+        <WrappedRecap
+          name={name}
+          summary={wrappedSummary}
+          unavailable={wrappedUnavailable}
+        />
+      )}
       <nav className="legal-links" aria-label="Legal">
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
