@@ -24,7 +24,7 @@ After a winner is chosen the plan continues into RSVPs, carpools, calendar invit
 
 1. The host creates a plan with a budget, maximum drive and outing type.
 2. Nine venues are dealt into three rounds of three, filtered by those constraints and opening hours in Dubai time.
-3. Members open the shared link and vote, either signed in or as a guest bound to that one plan. Each round produces a finalist, and a final round picks the winner. Once everyone is in, the round closes in minutes instead of waiting for the host.
+3. Members open the shared link and vote, signed in or (once the operator enables it) as a guest bound to that one plan. Each round produces a finalist, and a final round picks the winner. Once everyone is in, the round closes in minutes instead of waiting for the host.
 4. Presence and tallies stream to every participant through Supabase Realtime.
 5. The plan moves into coordination: attendance, drivers, calendar events, directions and weather.
 
@@ -84,8 +84,8 @@ The Next.js app reads plan data directly under row-level security and writes vot
 
 ## Testing
 
-- **Unit (380+ tests):** dealing, tallying and ties, opening hours, parsing, AI guardrails and the SSRF guard.
-- **Database (170+ tests):** run against real PostgreSQL, covering vote idempotency and races, membership, permissions and plan lifecycle.
+- **Unit (430+ tests):** dealing, tallying and ties, opening hours, parsing, AI guardrails and the SSRF guard.
+- **Database (220+ tests):** run against real PostgreSQL, covering vote idempotency and races, membership, permissions and plan lifecycle.
 - **Browser:** Playwright on desktop Chrome, Safari and Firefox, plus mobile Safari and Chrome.
 - **AI evaluation:** a scored smart-search evaluation against the live model (`npm run eval:ai`).
 - **Load:** vote bursts and Realtime fan-out in [`scripts/load/`](scripts/load).
