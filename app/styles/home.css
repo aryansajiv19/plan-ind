@@ -386,8 +386,13 @@
 @media (max-width: 850px) {
   .home-nav { padding-left: 1rem; }
 }
+.home-nav__signin, .home-nav__login { white-space: nowrap; }
 @media (max-width: 520px) {
   .home-nav--float .home-nav__right { gap: 0.35rem; }
+  .home-nav__signin { padding-right: 1rem; }
+  .home-nav__signin .cover__icon { display: none; }
+  .home-logo { letter-spacing: 0.08em; }
+  .home-logo::before { width: 1.75rem; height: 1.75rem; }
 }
 
 /* Real vote UI outside the vote page (LiveVoteLoop, HowItWorks): the vote
