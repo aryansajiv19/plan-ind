@@ -30,7 +30,7 @@ export default function ProfileTab({
     <section className="demo-view" aria-labelledby="profile-title">
       <header className="demo-profile-head">
         <span className={`demo-profile-avatar${emoji ? " demo-profile-avatar--emoji" : ""}`} aria-hidden="true">{emoji ?? initialsOf(name)}</span>
-        <div><h1 id="profile-title">{name}</h1><p>Dubai</p></div>
+        <div><p className="eyebrow">Profile</p><h1 id="profile-title">{name}</h1><p>Dubai</p></div>
       </header>
 
       {/* Personality, city pattern and recap wait for a few visits (owner, 2026-12-11). */}

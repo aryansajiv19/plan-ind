@@ -297,6 +297,7 @@ export default function HomeExperience({
       ) : (
         <section id="top" className="home-appbar" aria-labelledby="home-title">
           {/* The heading speaks first; the greeting follows it, not a label above it. */}
+          <p className="eyebrow">Plan</p>
           <h1 id="home-title" className="home-appbar__title">What are we <span className="accent">doing?</span></h1>
           <p className="home-appbar__hello">{greeting}{name ? `, ${name}` : ""}.</p>
           {fixtures && <Link href="/demo/vote" className="home-appbar__sample">Try the vote</Link>}
@@ -308,6 +309,7 @@ export default function HomeExperience({
           a second big heading beside the form said the same thing again. */}
       <section id="plan-lab" className={`home-plan-section${demoMode && !fixtures ? "" : " home-plan-section--app"}`}>
         <div className="home-plan-section__intro">
+          {demoMode && !fixtures && <p className="eyebrow">Start here</p>}
           {demoMode && !fixtures && <h2>What does the group <span className="accent">feel like doing?</span></h2>}
           <p className={`home-plan-steps__lede${demoMode && !fixtures ? " home-plan-steps__lede--pitch" : ""}`}>Pick a kind of night, pin a place if one is calling, and deal nine across three quick rounds.</p>
         </div>
@@ -329,6 +331,7 @@ export default function HomeExperience({
           and it is what the handoff asks for rather than padding the page. */}
       <section id="right-now" className="home-wall-section" aria-labelledby="right-now-title">
         <div className="home-plan-section__intro">
+          <p className="eyebrow">The catalogue</p>
           <h2 id="right-now-title">Somewhere to put <span className="accent">on the list.</span></h2>
           {counts && (
             <p className="home-wall-counts">
@@ -385,6 +388,7 @@ export default function HomeExperience({
           <Link href="/credits">Photo credits</Link>
           <a href="#top">Back to top</a>
         </nav>
+        <p className="home-footer__mark" aria-hidden="true">Dealt</p>
       </footer>
     </main>
     </>

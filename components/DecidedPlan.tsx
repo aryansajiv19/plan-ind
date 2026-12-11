@@ -173,7 +173,7 @@ export default function DecidedPlan({
           {cat.code}
         </span>
         <div>
-          <p className="vote-kicker text-xs font-bold">
+          <p className="eyebrow">
             Decided · you’re going
           </p>
           {/* A count says how many; faces say who. No "of N": the roster
@@ -229,7 +229,7 @@ export default function DecidedPlan({
               <button
                 type="button"
                 onClick={() => setTimeDraft(toDubaiInput(plan.event_time!))}
-                className="text-sm font-bold text-grape underline"
+                className="text-sm font-semibold text-grape underline"
               >
                 Change
               </button>
@@ -266,11 +266,11 @@ export default function DecidedPlan({
                 className="vote-field min-h-11 rounded-xl border-2 border-ink bg-card px-3 py-2 font-medium outline-none"
               />
             </label>
-            <button type="submit" disabled={!draftIso} className="min-h-11 rounded-xl border-2 border-ink bg-ink px-4 font-bold text-card disabled:opacity-50">
+            <button type="submit" disabled={!draftIso} className="min-h-11 rounded-xl border-2 border-ink bg-ink px-4 font-semibold text-card disabled:opacity-50">
               Save time
             </button>
             {plan.event_time && (
-              <button type="button" onClick={() => setTimeDraft(null)} className="min-h-11 px-2 text-sm font-bold text-muted underline">
+              <button type="button" onClick={() => setTimeDraft(null)} className="min-h-11 px-2 text-sm font-semibold text-muted underline">
                 Cancel
               </button>
             )}

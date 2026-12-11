@@ -33,6 +33,7 @@ export default function Gathering({ plan, voterName, isHost, prefs, onDealt }: {
   return (
     <main className="vote-experience mx-auto w-full max-w-4xl px-4 py-6 sm:py-10">
       <div className="vote-shell relative border border-line bg-card p-4 sm:p-7">
+        <p className="eyebrow">Group vote</p>
         <h1 className="text-2xl font-semibold sm:text-3xl">{plan.title}</h1>
         <p className="mt-1 text-sm text-muted">Hey {voterName}. We ask everyone first, then deal places that suit the whole group.</p>
 
@@ -40,9 +41,9 @@ export default function Gathering({ plan, voterName, isHost, prefs, onDealt }: {
 
         <div className="mt-5 grid items-start gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           {rows === null && !failed ? (
-            <p role="status" className="border border-line p-4 text-sm text-muted">Loading answers…</p>
+            <p role="status" className="rounded-[var(--radius-panel)] border border-line p-4 text-sm text-muted">Loading answers…</p>
           ) : failed && rows === null ? (
-            <div className="grid gap-2 border border-line p-4">
+            <div className="rounded-[var(--radius-panel)] grid gap-2 border border-line p-4">
               <p role="alert" className="text-sm font-medium text-punch-text">Couldn’t load the group’s answers.</p>
               <button type="button" className="vote-secondary-action justify-self-start" onClick={() => void refetch()}>Try again</button>
             </div>

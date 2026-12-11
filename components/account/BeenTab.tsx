@@ -79,6 +79,7 @@ export default function BeenTab({
     <section className="demo-view" aria-labelledby="been-title">
       <header className="demo-view__header demo-view__header--split">
         <div>
+          <p className="eyebrow">Been</p>
           <h1 id="been-title">{stats.places ? <>{stats.places} {stats.places === 1 ? "place" : "places"}, <span className="accent">properly remembered.</span></> : <>Your city log <span className="accent">starts here.</span></>}</h1>
         </div>
         {stats.total > 0 && (

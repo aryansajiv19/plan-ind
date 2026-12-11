@@ -12,17 +12,41 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Display type is the system font, upright and heavier than body. */
+/* Display type: the system font at 500, tightly tracked (Oryvia). */
 h1,
 h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   line-height: 1.08;
   text-wrap: balance;
 }
+/* The label above a section head (Oryvia): a quiet pill, a sand dot, a
+   short line in uppercase mono. One per section, never decoration. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-fill-quiet);
+  color: var(--color-ink);
+  font: 500 var(--type-xs) / 1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--radius-ring);
+  background: var(--color-punch);
+}
+.eyebrow + :is(h1, h2) { margin-top: 1rem; }
+.eyebrow--glass { background: rgba(242, 242, 242, 0.16); color: #f2f2f2; backdrop-filter: blur(10px); }
 /* Emphasis is colour and weight, never a slant (owner, 2026-09-30). */
 em {
   font-style: normal;
@@ -93,7 +117,7 @@ em {
    light outside, ink inside, each band separating from the other. */
 [data-theme="night"] {
   --ring-outer: #f2f2f2;
-  --ring-inner: #0f2a36;
+  --ring-inner: #3f230b;
 }
 /* `:root[...]` is load-bearing: (0,3,0) beats the per-component
    :focus-visible rules, so night's two-band ring replaces them. */

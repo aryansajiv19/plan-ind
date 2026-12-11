@@ -54,7 +54,7 @@
   line-height: 1;
   text-decoration: none;
 }
-.auth-kicker, .auth-panel__heading p {
+.auth-panel__heading p {
   margin: 0;
   color: var(--auth-metal-text);
   font-size: var(--type-xs);
@@ -76,7 +76,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, rgba(7, 22, 29, 0.88) 0%, rgba(7, 22, 29, 0.3) 55%, rgba(7, 22, 29, 0.5) 100%);
+  background: linear-gradient(0deg, rgba(31, 17, 5, 0.88) 0%, rgba(31, 17, 5, 0.3) 55%, rgba(31, 17, 5, 0.5) 100%);
 }
 .auth-intro--photo .auth-mark, .auth-intro--photo h1 { color: #fff; }
 .auth-intro--photo .auth-copy { color: rgba(255, 255, 255, 0.86); }
@@ -143,10 +143,10 @@
   width: 100%;
   min-height: 3rem;
   border: 1px solid var(--auth-ink);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   padding: .75rem 1rem;
   font-size: var(--type-xs);
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, transform 160ms ease;
 }
@@ -288,9 +288,7 @@
 .error-panel .auth-mark {
   margin: 0 auto 1.5rem;
 }
-.error-panel .auth-kicker {
-  text-align: center;
-}
+.error-panel .eyebrow { display: flex; margin: 0 auto 1rem; }
 .error-panel h1 {
   margin: .6rem 0 .5rem;
   font-size: var(--type-display);

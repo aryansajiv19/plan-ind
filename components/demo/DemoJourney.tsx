@@ -74,7 +74,7 @@ export default function DemoJourney({ decks, eventTime }: { decks: DemoDeck[]; e
       <DemoLuna decks={decks} onPick={setDeck} />
       <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="The sample plan's settings">
         {CONSTRAINTS.map((label) => (
-          <li key={label} className="rounded-[var(--radius-control)] border border-line px-2.5 py-1 text-xs font-medium text-muted">{label}</li>
+          <li key={label} className="rounded-[var(--radius-pill)] border border-line px-2.5 py-1 text-xs font-medium text-muted">{label}</li>
         ))}
       </ul>
       <button type="button" onClick={() => go("deal")} className="plan-submit mt-5 inline-flex w-full items-center justify-center">

@@ -8,7 +8,7 @@ import type { PlanPreferences } from "@/lib/types";
 
 
 // A chip is a real button; pressed shows as an ink fill AND a check, never colour alone.
-const CHIP = "inline-flex min-h-11 items-center gap-1.5 border border-line bg-transparent px-3.5 text-sm font-medium text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-card disabled:opacity-50 rounded-[var(--radius-control)]";
+const CHIP = "inline-flex min-h-11 items-center gap-1.5 border border-line bg-transparent px-3.5 text-sm font-medium text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-card disabled:opacity-50 rounded-[var(--radius-pill)]";
 
 function Chip({ on, onClick, disabled, children }: { on: boolean; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
   return (
@@ -55,7 +55,7 @@ export default function PrefsCard({ mine, onSave }: { mine: PlanPreferences | nu
 
   if (mine && !editing) {
     return (
-      <section className="border border-line p-4" aria-labelledby="gather-in-title">
+      <section className="rounded-[var(--radius-panel)] border border-line p-4" aria-labelledby="gather-in-title">
         <h2 id="gather-in-title" className="text-lg font-semibold">You’re in</h2>
         <p className="mt-1 text-sm text-muted">{answerSummary(mine)}</p>
         <button type="button" className="mt-2 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4" onClick={() => setEditing(true)}>
@@ -82,7 +82,7 @@ export default function PrefsCard({ mine, onSave }: { mine: PlanPreferences | nu
   }
 
   return (
-    <form onSubmit={save} className="grid gap-5 border border-line p-4" aria-labelledby="gather-prefs-title">
+    <form onSubmit={save} className="rounded-[var(--radius-panel)] grid gap-5 border border-line p-4" aria-labelledby="gather-prefs-title">
       <div>
         <h2 id="gather-prefs-title" className="text-lg font-semibold">What works for you?</h2>
         <p className="mt-1 text-sm text-muted">Three taps, all optional. Any is a fine answer.</p>

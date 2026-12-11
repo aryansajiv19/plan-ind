@@ -23,7 +23,7 @@ export const SAMPLE_GROUP: GroupPref[] = taps.map(([name, budgetCap, origin, vib
 export default function SampleGroupAnswers() {
   const cap = summariseGroup(SAMPLE_GROUP).budgetCap;
   return (
-    <details className="mt-4 border border-line px-4">
+    <details className="mt-4 rounded-[var(--radius-panel)] bg-fill-quiet px-4">
       <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium">How these were chosen</summary>
       <div className="pb-4">
         <p className="text-base font-semibold">The group’s answers <span className="text-sm font-normal text-muted">(sample)</span></p>

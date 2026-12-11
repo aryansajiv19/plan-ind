@@ -53,7 +53,7 @@ export default function WhenPicker({ when }: { when: WhenPicks }) {
             type="button"
             aria-pressed={when.picks.includes(iso)}
             onClick={() => when.toggle(iso)}
-            className="min-h-11 rounded-[var(--radius-control)] border border-line px-3 text-sm font-medium text-muted transition-colors duration-150 aria-pressed:border-[var(--color-punch-text)] aria-pressed:text-[var(--color-ink)] aria-pressed:bg-[color-mix(in_srgb,var(--home-metal)_10%,transparent)]"
+            className="min-h-11 rounded-[var(--radius-pill)] border border-line px-3 text-sm font-medium text-muted transition-colors duration-150 aria-pressed:border-[var(--color-punch-text)] aria-pressed:text-[var(--color-ink)] aria-pressed:bg-[color-mix(in_srgb,var(--home-metal)_10%,transparent)]"
           >
             {whenLabel(iso)}
           </button>

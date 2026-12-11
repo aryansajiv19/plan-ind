@@ -176,7 +176,7 @@ export default function OptionCard({
       <details className="vote-option__more">
         <summary>More</summary>
         {/* 070: closed since the deal, until a date. Never dealt again till then. */}
-        {reopens && <p className="text-xs font-bold">{reopens}</p>}
+        {reopens && <p className="text-xs font-semibold">{reopens}</p>}
         <p className="text-sm leading-snug text-ink/80">{spot.description ?? spot.vibe}</p>
         {when && <p className="text-xs text-muted">{when}</p>}
         {/* Why the deal picked it: one muted fact line. It explains; it is not state. */}
@@ -213,7 +213,7 @@ export default function OptionCard({
           )}
           <span
             className={[
-              "text-sm font-bold tabular-nums",
+              "text-sm font-semibold tabular-nums",
               yesCount > 0 ? "vote-option__votes" : "text-muted",
               bumped ? "vote-count--changed" : "",
             ].join(" ")}
@@ -236,7 +236,7 @@ export default function OptionCard({
             disabled={closed}
             aria-pressed={voted}
             className={[
-              "vote-option__choice px-3 py-1 text-xs font-bold",
+              "vote-option__choice px-3 py-1 text-xs font-semibold",
               voted ? "vote-option__choice--selected" : "",
             ].join(" ")}
           >

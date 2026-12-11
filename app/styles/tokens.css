@@ -18,7 +18,7 @@
   --type-lg: 1.125rem;
   --type-section: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --type-title: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
-  --type-display: clamp(2.2rem, 1.4rem + 2.4vw, 3.5rem);
+  --type-display: clamp(2.4rem, 1.2rem + 3.2vw, 3.75rem);
   --type-floor: var(--type-xs);
   --page-gutter: 1rem;
 }
@@ -29,27 +29,25 @@
 }
 
 /* ── Design tokens ─────────────────────────────────────────────────
-   Desert modern (owner, 2026-09-28): the owner's own hexes, #442816
-   #704121 #AB6F44 #174050 #0C657C and #7D9BBC #F2F2F2 #CE9963 #9F7652
-   #3F230B. Night (the identity, pinned in layout.tsx) is a desert sky:
-   navy-teal ground, sand as the one fill, dusty blue as the boundary.
-   Photography still carries most colour. Every text pair clears 4.5:1 and
-   --color-line clears 3:1 on both surfaces, measured when set. Day is the
-   base; night re-authors it. */
+   The owner's five (2026-12-11, Oryvia direction): #7D9BBC blue, #F2F2F2
+   white, #CE9963 sand, #9F7652 tan, #3F230B brown. Navy and teal are
+   retired. Blue (2.6:1) and tan (3.6:1) never carry text on light: blue is
+   a tint, tan a line. Text uses brown or a deeper shade of tan/blue that
+   clears 4.5:1. Night is the brown ground. */
 @theme {
-  --color-paper: #f5f1ec; /* warm sand-white */
-  --color-card: #ffffff;
-  --color-ink: #3f230b; /* 12.9 canvas / 14.4 card */
-  --color-muted: #704121; /* 7.6 / 8.5 */
+  --color-paper: #f2f2f2;
+  --color-card: #fafaf9;
+  --color-ink: #3f230b; /* 12.9 paper */
+  --color-muted: #6f5139; /* deep tan: 6.4 */
   --color-punch: #ce9963; /* sand: FILL only; ink on it 5.7 */
-  --color-punch-text: #0c657c; /* teal as text: 5.9 / 6.6 */
-  --color-fill-quiet: #ece3d8;
-  --color-line: #ab6f44; /* control boundary: 3.7 / 4.1 */
-  --color-accent-premium: #704121;
-  --color-live: #0c657c; /* live state only */
+  --color-punch-text: #7a5a3f; /* tan as text: 5.6 */
+  --color-fill-quiet: #dfe6ee; /* blue tint */
+  --color-line: #9f7652; /* tan boundary: 3.6 */
+  --color-accent-premium: #6f5139;
+  --color-live: #4a6b8f; /* deep blue: 4.95, live state only */
   --color-error: #a3301f;
-  --color-grape: #0c657c;
-  --color-mint: #0c657c;
+  --color-grape: #4a6b8f;
+  --color-mint: #4a6b8f;
 
   /* The device's own UI font, as Instagram and Pinterest read inside their
      apps (owner, 2026-10-01): SF Pro on Apple, Roboto on Android, Segoe UI
@@ -114,7 +112,7 @@
    live-dot this way). */
 :root {
   --color-accent-tint: rgba(206, 153, 99, 0.18); /* sand tint for inactive chips */
-  --color-live-dot: #0c657c; /* same as --color-live */
+  --color-live-dot: #4a6b8f; /* same as --color-live */
   --color-shimmer: rgba(63, 35, 11, 0.06); /* skeleton sweep */
 
   /* Durations, named so they stop being pasted as magic numbers. */
@@ -126,19 +124,19 @@
    Selected by the Dubai clock from ~17:00 (lib/dubai-phase.ts), at the
    document root so every screen flips. */
 [data-theme="night"] {
-  --color-paper: #0f2a36;
-  --color-card: #174050; /* owner's navy-teal */
-  --color-ink: #f2f2f2; /* 13.4 canvas / 10.0 card */
-  --color-muted: #d9c3ab; /* 8.8 / 6.6 */
+  --color-paper: #3f230b;
+  --color-card: #4d2e14;
+  --color-ink: #f2f2f2; /* 12.9 */
+  --color-muted: #dcc8b4;
   --color-punch: #ce9963;
-  --color-punch-text: #d8a877; /* 7.0 / 5.2 */
-  --color-fill-quiet: #1c4a5c;
-  --color-line: #7d9bbc; /* dusty blue: 5.2 / 3.9 */
+  --color-punch-text: #ce9963; /* 5.7 */
+  --color-fill-quiet: #57381c;
+  --color-line: #9f7652; /* 3.6 */
   --color-accent-premium: #d8a877;
   --color-accent-tint: rgba(206, 153, 99, 0.18);
   --color-shimmer: rgba(242, 242, 242, 0.07);
-  --color-live: #a7c0d8; /* 8.0 / 5.9 */
-  --color-live-dot: #a7c0d8;
+  --color-live: #7d9bbc; /* the blue itself: 5.0 */
+  --color-live-dot: #7d9bbc;
   --color-error: #ff9b8a;
   --color-grape: #d8a877;
   --color-mint: #d8a877;
@@ -147,9 +145,16 @@
   color-scheme: dark;
 }
 
-/* The primary button: a flat sand fill with deep-brown text (5.7:1), the
-   same in both themes. Not a --color-* because it is a paint, not a hue. */
+/* The primary button (Oryvia's dark CTA): brown with white text by day
+   (12.9:1), sand with brown text on the brown night ground (5.7:1). A
+   paint, not a hue, so not a --color-*. */
 :root {
+  --primary-fill: #3f230b;
+  --primary-ink: #f2f2f2;
+  --color-block: #3f230b; /* dark blocks: footer, how-it-works, tickets */
+}
+[data-theme="night"] {
+  --color-block: #2a1707; /* a shade under the brown ground, so blocks still read */
   --primary-fill: #ce9963;
   --primary-ink: #3f230b;
 }
@@ -163,22 +168,22 @@
   --photo-body: #ddd7cf; /* 13.64:1 */
   --photo-scrim: linear-gradient(
     0deg,
-    rgba(9, 28, 36, 0.9) 6%,
-    rgba(9, 28, 36, 0.18) 56%,
-    rgba(9, 28, 36, 0.05) 100%
+    rgba(31, 17, 5, 0.9) 6%,
+    rgba(31, 17, 5, 0.18) 56%,
+    rgba(31, 17, 5, 0.05) 100%
   );
 }
 
 /* ── Radii and elevation: soft and modern, not bubbly ────────────── */
 :root {
-  --elevation-card: 0 1px 2px rgba(9, 28, 36, 0.08), 0 14px 32px rgba(9, 28, 36, 0.14);
+  --elevation-card: 0 1px 2px rgba(63, 35, 11, 0.06), 0 14px 32px rgba(63, 35, 11, 0.1);
   --radius-control: 12px;
   --radius-ring: 999px; /* avatars stay round */
   --radius-panel: 18px;
-  /* Two radii only: 12 for controls, chips and thumbs; 18 for cards and
-     panels. The old names alias them so nothing renders a third shape. */
+  /* Three shapes: pill for buttons and chips (Oryvia), 12 for fields and
+     thumbs, 18 for cards and panels. */
   --radius-thumb: var(--radius-control);
-  --radius-pill: var(--radius-control);
+  --radius-pill: 100px;
   --radius-hero: var(--radius-panel);
 }
 

@@ -86,73 +86,78 @@ export default async function PlacePage({
       <div className={`place-hero ${hasPhoto ? "" : "place-hero--typographic"}`} data-code={cat.code}>
         <VenuePhoto spot={spot} sizes="100vw" preload className="place-hero__img" />
         <div className="place-hero__scrim" aria-hidden="true" />
-        {/* The kind in words, a chip in the band's corner: not a code, and not
-            a label stacked over the name. */}
-        <p className="place-hero__category">{categoryName(spot.category)}</p>
         <div className="place-hero__body">
+          <p className={`eyebrow${hasPhoto ? " eyebrow--glass" : ""}`}>{categoryName(spot.category)}</p>
           <h1 className="place-hero__name">{spot.name}</h1>
           <p className="place-hero__area">{spot.area}</p>
         </div>
       </div>
 
       <div className="place-content">
-        <div className="place-meta">
-          {user && <PlaceScoreChip spotId={spot.id} />}
-          {knownPriceBand(spot) && <span>{spot.price_band}</span>}
-          {knownMinSpend(spot) != null && <span>From AED {spot.min_spend}pp</span>}
-          <OpenStatus openTill={spot.open_till} />
-          {reopens && <span>{reopens}</span>}
-        </div>
+        <aside className="place-pass" aria-label="At a glance">
+          <div className="place-pass__ticket">
+          <p className="place-pass__label">Dealt · {categoryName(spot.category)}</p>
+          <p className="place-pass__name">{spot.name}</p>
+          <div className="place-meta">
+            {user && <PlaceScoreChip spotId={spot.id} />}
+            {knownPriceBand(spot) && <span>{spot.price_band}</span>}
+            {knownMinSpend(spot) != null && <span>From AED {spot.min_spend}pp</span>}
+            <OpenStatus openTill={spot.open_till} />
+            {reopens && <span>{reopens}</span>}
+          </div>
+          </div>
 
-        {(spot.description ?? spot.vibe) && (
-          <p className="place-description">{spot.description ?? spot.vibe}</p>
-        )}
+          {/* The one primary action, where the eye already is: under what the
+              place is, before the ways to get there and the map.
+              SPECS.md §10.1: the direct-plan entry point. Signed-in only —
+              create_direct_plan rejects a signed-out/anonymous caller
+              server-side either way, but showing the CTA to someone who can't
+              use it would mean building a whole form that fails at the end
+              rather than not showing it. */}
+          <div className="mt-6 flex flex-wrap items-start gap-3">
+            {user && (
+              <PlaceDirectPlanCta
+                spot={{ id: spot.id, name: spot.name, area: spot.area, category: spot.category }}
+              />
+            )}
+            {user && <PlaceSaveToBoard spot={spot} />}
+            {user && (
+              <WentHere place={{ id: spot.id, name: spot.name, area: spot.area, category: spot.category, photo_url: spot.photo_url, photo_attribution: spot.photo_attribution, google_place_id: spot.google_place_id }} />
+            )}
+            {/* P9: signed out, planning starts with an account; come back here after. */}
+            {!user && (
+              <Link href={`/login?next=/place/${spot.id}`} className="place-action">
+                Plan a night here
+              </Link>
+            )}
+          </div>
 
-        {/* The one primary action, where the eye already is: under what the
-            place is, before the ways to get there and the map.
-            SPECS.md §10.1: the direct-plan entry point. Signed-in only —
-            create_direct_plan rejects a signed-out/anonymous caller
-            server-side either way, but showing the CTA to someone who can't
-            use it would mean building a whole form that fails at the end
-            rather than not showing it. */}
-        <div className="mt-6 flex flex-wrap items-start gap-3">
-          {user && (
-            <PlaceDirectPlanCta
-              spot={{ id: spot.id, name: spot.name, area: spot.area, category: spot.category }}
-            />
-          )}
-          {user && <PlaceSaveToBoard spot={spot} />}
-          {user && (
-            <WentHere place={{ id: spot.id, name: spot.name, area: spot.area, category: spot.category, photo_url: spot.photo_url, photo_attribution: spot.photo_attribution, google_place_id: spot.google_place_id }} />
-          )}
-          {/* P9: signed out, planning starts with an account; come back here after. */}
-          {!user && (
-            <Link href={`/login?next=/place/${spot.id}`} className="place-action">
-              Plan a night here
-            </Link>
-          )}
-        </div>
-
-        <div className="place-actions">
-          {spot.booking_url && (
+          <div className="place-actions">
+            {spot.booking_url && (
+              <a
+                href={spot.booking_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="place-action place-action--secondary"
+              >
+                Book a table
+              </a>
+            )}
             <a
-              href={spot.booking_url}
+              href={googleMapsUrl(spot)}
               target="_blank"
               rel="noopener noreferrer"
               className="place-action place-action--secondary"
             >
-              Book a table
+              Open in Google Maps
             </a>
-          )}
-          <a
-            href={googleMapsUrl(spot)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="place-action place-action--secondary"
-          >
-            Open in Google Maps
-          </a>
-        </div>
+          </div>
+        </aside>
+        <div className="place-main">
+        {(spot.description ?? spot.vibe) && (
+          <p className="place-description">{spot.description ?? spot.vibe}</p>
+        )}
+
         <GetThere venue={spot} />
         {metroLine(spot) && <p className="place-metro">{metroLine(spot)}</p>}
         <KnowBeforeYouGo spot={spot} className="mt-8" />
@@ -168,6 +173,7 @@ export default async function PlacePage({
         {/* P9: back to where the card was (a plan passes ?from=), else Discover
             signed in or the front door signed out. */}
         <Link href={from ?? (user ? "/home?view=discover" : "/")} className="place-back">Back</Link>
+        </div>
       </div>
     </main>
     </>

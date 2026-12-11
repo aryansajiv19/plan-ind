@@ -1,20 +1,31 @@
 /* app/styles/breakpoints.css — The home footer, then the 850px and 520px breakpoints for home and account. */
 
+/* A dark block that ends every page, the wordmark set huge (Oryvia). */
 .home-footer {
-  width: min(100% - 2 * var(--page-gutter), 76rem);
-  margin-inline: auto;
-  padding: 2rem 0 2.5rem;
-  border-top: 1px solid var(--color-line);
+  width: calc(100% - 1.5rem);
+  margin: clamp(3rem, 6vw, 5rem) auto 0.75rem;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem) 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-block);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
-  color: var(--color-muted);
-  font-size: var(--type-xs);
+  color: #dcc8b4;
+  font-size: var(--type-sm);
   font-weight: 500;
 }
-
-.home-footer a {
-  color: var(--color-grape);
+.home-footer a { color: #f2f2f2; }
+.home-footer__mark {
+  flex-basis: 100%;
+  margin: 2rem 0 0.1em;
+  color: #f2f2f2;
+  font-size: clamp(6rem, 25vw, 22rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  text-align: center;
 }
 .home-footer__links {
   display: flex;
@@ -120,7 +131,7 @@
 
 @media (max-width: 520px) {
   .cover__deck { font-size: var(--type-base); }
-  .cover__frame::before { background: linear-gradient(0deg, rgba(7, 22, 29, 0.82) 0%, rgba(7, 22, 29, 0.55) 60%, rgba(7, 22, 29, 0.35) 100%); }
+  .cover__frame::before { background: linear-gradient(0deg, rgba(31, 17, 5, 0.82) 0%, rgba(31, 17, 5, 0.55) 60%, rgba(31, 17, 5, 0.35) 100%); }
   .cover__actions { flex-direction: column; align-items: stretch; }
   .home-primary-cta, .home-secondary-cta { justify-content: space-between; }
   .home-plan-section {
@@ -184,10 +195,7 @@
   .plan-deadlines {
     grid-template-columns: 1fr;
   }
-  .home-footer {
-    width: min(100% - 1.5rem, 76rem);
-    flex-direction: column;
-  }
+  .home-footer { flex-direction: column; }
   .home-profile-actions {
     align-items: flex-start;
     flex-direction: column;

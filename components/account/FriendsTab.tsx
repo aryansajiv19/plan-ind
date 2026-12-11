@@ -36,7 +36,7 @@ export default function FriendsTab({
   return (
     <section className="demo-view" aria-labelledby="friends-title">
       <header className="demo-view__header demo-view__header--split">
-        <div><h1 id="friends-title">The people you <span className="accent">actually go out with.</span></h1></div>
+        <div><p className="eyebrow">Friends</p><h1 id="friends-title">The people you <span className="accent">actually go out with.</span></h1></div>
         <button type="button" className="demo-primary-action" onClick={onStartPlan}>Start a plan</button>
       </header>
 

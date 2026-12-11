@@ -8,7 +8,7 @@ import { secureJsonFetch } from "@/lib/security/csrf-client";
 import type { PlanPreferences } from "@/lib/types";
 
 // Same pressed chip as PrefsCard: ink fill plus a check, never colour alone.
-const CHIP = "inline-flex min-h-11 items-center gap-1.5 border border-line bg-transparent px-3.5 text-sm font-medium text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-card rounded-[var(--radius-control)]";
+const CHIP = "inline-flex min-h-11 items-center gap-1.5 border border-line bg-transparent px-3.5 text-sm font-medium text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-card rounded-[var(--radius-pill)]";
 
 /**
  * The host's two ways to deal. "Deal for the group" needs two answers to have
@@ -64,7 +64,7 @@ export default function GatheringHost({ planId, answered, mine, onDealt }: {
       </button>
 
       {open && (
-        <div className="grid gap-4 border border-line p-4">
+        <div className="rounded-[var(--radius-panel)] grid gap-4 border border-line p-4">
           <fieldset className="m-0 min-w-0 border-0 p-0">
             <legend className="mb-2 p-0 text-base font-semibold">Budget per person</legend>
             <div className="flex flex-wrap gap-2">

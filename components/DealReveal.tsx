@@ -104,7 +104,7 @@ export default function DealReveal({
             <motion.li
               key={label}
               {...enter(0.2 + i * 0.05, 4)}
-              className="rounded-[var(--radius-control)] border border-line px-2.5 py-1 text-xs font-medium text-muted"
+              className="rounded-[var(--radius-pill)] border border-line px-2.5 py-1 text-xs font-medium text-muted"
             >
               {label}
             </motion.li>

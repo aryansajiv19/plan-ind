@@ -61,7 +61,7 @@ export default function WhenPoll({ planId, seatKey, roster }: { planId: string; 
                     {names.slice(-4).map((name) => <span key={name} style={avatarStyle(name)}>{initialsOf(name)}</span>)}
                   </span>
                 )}
-                <span className={`text-xs font-bold ${mine ? "text-[var(--color-live)]" : "text-muted"}`}>{mine ? "Works for you" : "Tick"}</span>
+                <span className={`text-xs font-semibold ${mine ? "text-[var(--color-live)]" : "text-muted"}`}>{mine ? "Works for you" : "Tick"}</span>
               </span>
             </button>
           );

@@ -174,7 +174,7 @@
   align-items: center;
   min-height: 2.75rem;
   padding: 0 0.9rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--primary-fill);
   color: var(--primary-ink);
   font-size: var(--type-xs);
@@ -286,13 +286,13 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(7, 22, 29, 0.78) 0%, rgba(7, 22, 29, 0.4) 45%, rgba(7, 22, 29, 0) 75%),
-    linear-gradient(0deg, rgba(7, 22, 29, 0.7) 0%, rgba(7, 22, 29, 0) 45%);
+    linear-gradient(90deg, rgba(31, 17, 5, 0.78) 0%, rgba(31, 17, 5, 0.4) 45%, rgba(31, 17, 5, 0) 75%),
+    linear-gradient(0deg, rgba(31, 17, 5, 0.7) 0%, rgba(31, 17, 5, 0) 45%);
 }
 .cover__title {
   max-width: 12ch;
   font-size: clamp(3rem, 6.6vw, 6.25rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.04em;
 }
@@ -309,7 +309,7 @@
   min-height: 3.25rem;
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: var(--type-base);
   text-decoration: none;
@@ -327,7 +327,7 @@
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: #0f2a36;
+  background: #3f230b;
   color: #fff;
 }
 .home-secondary-cta {
@@ -343,7 +343,7 @@
   grid-template-columns: repeat(4, auto);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-panel);
-  background: rgba(7, 22, 29, 0.35);
+  background: rgba(31, 17, 5, 0.35);
   backdrop-filter: blur(14px);
 }
 .cover__fact { display: flex; flex-direction: column-reverse; padding: 1rem 1.75rem; }
@@ -454,23 +454,23 @@
   color: var(--color-muted);
 }
 
-/* How it works: a navy block on the page, the three steps inside it. */
+/* How it works: a dark block on the page, the three steps inside it. */
+.how .eyebrow { background: rgba(242, 242, 242, 0.1); color: #f2f2f2; }
 .how {
   width: calc(100% - 1.5rem);
   margin: clamp(3rem, 6vw, 5rem) auto 0;
   padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 5rem);
   border-radius: var(--radius-panel);
-  background: #0f2a36;
+  background: var(--color-block);
   color: #fff;
 }
 .how h2,
 .home-plan-section h2,
 .home-wall-section h2 {
   max-width: none;
-  margin-top: 0;
   color: var(--color-ink);
   font-size: var(--type-display);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.035em;
 }
@@ -501,7 +501,7 @@
 .how__decided {
   margin-top: 1.1rem;
 }
-/* Nine cards fanned from one point, like a hand just dealt. */
+/* The nine, laid out flat and overlapping like a dealt row. */
 .how__deal {
   display: flex;
   justify-content: center;
@@ -519,15 +519,11 @@
   overflow: hidden;
   border: 2px solid #f5f1ec;
   border-radius: var(--radius-control);
-  background: #174050;
+  background: #4d2e14;
   color: #fff;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-  transform: translateY(var(--y)) rotate(var(--r));
-  transform-origin: 50% 120%;
-  transition: transform 260ms var(--ease-settle);
 }
 .how__deal-card:first-child { margin-left: 0; }
-.how__deal-card:hover { transform: translateY(calc(var(--y) - 0.75rem)) rotate(var(--r)); }
 .how__deal-card img { object-fit: cover; }
 .how__deal-card b { position: relative; font-size: var(--type-xs); font-weight: 600; line-height: 1.15; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
 .how__picked {
@@ -550,7 +546,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(0deg, rgba(9, 28, 36, 0.92), rgba(9, 28, 36, 0.2) 75%);
+  background: linear-gradient(0deg, rgba(31, 17, 5, 0.92), rgba(31, 17, 5, 0.2) 75%);
 }
 .how__decided > div {
   position: relative;
@@ -558,12 +554,12 @@
 }
 .how__verdict {
   color: var(--photo-body);
-  font-weight: 700;
+  font-weight: 600;
 }
 .how__winner {
   margin-top: 0.25rem;
   font-size: var(--type-title);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.9;
 }
 .how__decided .how__picked {
@@ -605,7 +601,7 @@
 .your-plans__title {
   font-family: var(--font-display);
   font-size: var(--type-title);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.95;
 }
 .your-plans__rail {
@@ -639,7 +635,7 @@
   overflow: hidden;
   font-family: var(--font-display);
   font-size: var(--type-section);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.95;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -666,7 +662,7 @@
   background: var(--primary-fill);
   color: var(--primary-ink);
   font-size: var(--type-xs);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* /demo's first screen: the way into the full sample vote. */
@@ -676,7 +672,7 @@
   min-height: 2.75rem;
   margin-top: 0.75rem;
   padding: 0 1.1rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--primary-fill);
   color: var(--primary-ink);
   font-weight: 600;

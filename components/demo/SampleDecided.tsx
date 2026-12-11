@@ -63,7 +63,7 @@ export default function SampleDecided({
 
         <div className="flex items-center gap-3">
           <div>
-            <p className="vote-kicker text-xs font-bold">Decided · you’re going</p>
+            <p className="eyebrow">Decided · you’re going</p>
             <p className="mt-1 inline-flex items-center gap-2 text-sm text-muted">
               <span className="vote-face-stack" aria-hidden="true">
                 {finalVoters.map((name) => (

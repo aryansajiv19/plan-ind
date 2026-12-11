@@ -30,7 +30,7 @@ export default function DemoBooking({ winner, title, eventTime }: { winner: Spot
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {booking === "booked" ? (
             <>
-              <span className="vote-result__booked rounded-[var(--radius-control)] bg-mint/15 px-3 py-1.5 text-sm font-bold text-mint">Booked by you</span>
+              <span className="vote-result__booked rounded-[var(--radius-pill)] bg-mint/15 px-3 py-1.5 text-sm font-semibold text-mint">Booked by you</span>
               <button type="button" onClick={() => setBooking("mine")} className={button}>Unmark booked</button>
             </>
           ) : booking === "mine" ? (
@@ -48,7 +48,7 @@ export default function DemoBooking({ winner, title, eventTime }: { winner: Spot
         </p>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-3 border-t border-line pt-4 text-sm font-bold">
+      <div className="mt-4 flex flex-wrap gap-3 border-t border-line pt-4 text-sm font-semibold">
         {gcal && <a href={gcal} target="_blank" rel="noopener noreferrer" className="text-grape underline">Add to Google Calendar</a>}
         {ics && <a href={ics} download={`${winner.name}.ics`} className="text-grape underline">Download .ics</a>}
       </div>

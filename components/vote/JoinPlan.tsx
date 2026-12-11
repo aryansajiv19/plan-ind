@@ -62,7 +62,7 @@ export default function JoinPlan({ planId }: { planId: string }) {
   return (
     <main className="vote-experience vote-state">
       <div className="vote-state__inner w-full">
-        <p className="vote-state__note !mt-0">{host ? `${host} wants your vote` : "Your vote is wanted"}</p>
+        <p className="eyebrow mx-auto">{host ? `${host} wants your vote` : "Your vote is wanted"}</p>
         <h1 className="vote-state__title mt-1">{host ? <>Join {host}’s <span className="accent">plan.</span></> : <>Join <span className="accent">this plan.</span></>}</h1>
         {preview?.title && <p className="vote-state__body font-display text-lg text-ink">“{preview.title}”</p>}
         <p className="vote-state__body">Add your first name and vote. No account needed.</p>

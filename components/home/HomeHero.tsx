@@ -34,6 +34,7 @@ export default function HomeHero() {
         <Image src={HERO_TILES[0].photo} alt="" fill priority sizes="100vw" className="cover__photo" />
 
         <div className="cover__body">
+          <p className="eyebrow eyebrow--glass">Dubai · group plans</p>
           <h1 id="home-title" className="cover__title">
             Dubai plans, <span className="accent">without the group chat.</span>
           </h1>

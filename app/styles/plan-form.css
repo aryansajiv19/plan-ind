@@ -20,7 +20,7 @@
 }
 .direct-plan-form__spot-cat {
   flex: 0 0 auto;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-punch-text);
 }
 .direct-plan-form__spot small {
@@ -170,7 +170,7 @@
   background: var(--primary-fill);
   color: var(--primary-ink);
   font-size: var(--type-sm);
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: transform var(--dur-press) var(--ease-settle);
 }
@@ -262,7 +262,7 @@
 .plan-deadline {
   min-height: 2.75rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--color-card);
   color: var(--color-ink);
   font-size: var(--type-xs);
@@ -470,7 +470,7 @@
 }
 .plan-deck__band[data-photo] .plan-deck__type {
   padding-top: 1.6rem; /* below the photo credit's row */
-  background: linear-gradient(0deg, rgba(9, 28, 36, 0.9) 0%, rgba(9, 28, 36, 0.3) 50%, transparent 74%);
+  background: linear-gradient(0deg, rgba(31, 17, 5, 0.9) 0%, rgba(31, 17, 5, 0.3) 50%, transparent 74%);
   color: var(--photo-ink);
 }
 .plan-deck__code {
@@ -479,7 +479,7 @@
   max-width: 100%;
   color: var(--color-punch-text);
   font-size: var(--type-xs);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -503,7 +503,7 @@
 .plan-deck__name {
   font-family: var(--font-display);
   font-size: var(--type-section);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.92;
 }
 .plan-deck__where {
@@ -524,7 +524,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: transparent;
   cursor: pointer;
 }
@@ -668,14 +668,14 @@
   margin-top: 1.5rem;
   padding: 0.8rem 1.2rem;
   border: 1px solid var(--color-ink);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   /* The filled-primary pair, so the label reads on both grounds (ink plus
      a hardcoded white was 1.62:1 at night). */
   background: var(--primary-fill);
   color: var(--primary-ink);
   font-family: var(--font-body);
   font-size: var(--type-base);
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: transform 260ms var(--ease-settle), box-shadow 150ms ease, opacity 150ms ease;
 }

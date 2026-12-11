@@ -181,12 +181,13 @@ function SampleRun({ deck, eventTime, onReplay }: { deck: DemoDeck; eventTime: s
     >
       <div className="vote-header flex items-start justify-between gap-3">
         <div>
+          <p className="eyebrow">Group vote</p>
           <h1 className="text-2xl font-semibold sm:text-3xl">{deck.title}</h1>
           <p className="vote-plan-constraints">
             {deck.label} for {SAMPLE_FRIENDS.length + 1} · up to AED {SAMPLE_PLAN.budgetPerPerson} each · within {SAMPLE_PLAN.radiusKm} km of {SAMPLE_PLAN.originLabel}
           </p>
         </div>
-        <span className="vote-deadline shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold text-grape">
+        <span className="vote-deadline shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-semibold text-grape">
           {decided ? "Decided" : "Sample plan"}
         </span>
       </div>

@@ -29,14 +29,14 @@ export function avatarHue(name: string): number {
 }
 
 /**
- * The owner's palette only (teal, copper, brown, sand): a rainbow of pastel
+ * The owner's five only (blue, tan, brown, sand): a rainbow of pastel
  * hues read as a template. Text colour per fill keeps every pair >= 4.5:1.
  */
 const AVATAR_FILLS = [
-  { background: "#0C657C", color: "#ffffff" },
-  { background: "#704121", color: "#ffffff" },
-  { background: "#AB6F44", color: "#1f1208" },
-  { background: "#d8c3a5", color: "#442816" },
+  { background: "#7D9BBC", color: "#3F230B" },
+  { background: "#3F230B", color: "#F2F2F2" },
+  { background: "#6F5139", color: "#F2F2F2" },
+  { background: "#CE9963", color: "#3F230B" },
 ] as const;
 
 /** Inline style for an avatar chip. Kept here so the callers cannot drift. */

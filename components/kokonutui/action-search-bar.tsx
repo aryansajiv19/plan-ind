@@ -243,7 +243,7 @@ function ActionSearchBar({
                     initial={{ y: -20, opacity: 0 }}
                     key="go"
                     transition={{ duration: 0.2 }}
-                    className="text-xs font-bold text-muted"
+                    className="text-xs font-semibold text-muted"
                   >
                     Go
                   </motion.span>

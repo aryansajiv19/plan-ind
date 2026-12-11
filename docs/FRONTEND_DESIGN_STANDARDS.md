@@ -35,78 +35,37 @@ which is a deliberate, restrained pulse, not a "system is online" light.
 
 ## Colour
 
-> **This section has been rewritten three times, twice on the same day.**
-> First (owner decision, pre-2026-09): "ivory, graphite and champagne,
-> never a second accent" caused 23 category accents to be built, never
-> rendered, and deleted — reversed toward warmth and saturation. Second
-> (owner decision, 2026-09-04): the palette that followed — teal accent,
-> warm sand by day, near-black by night — read as **"navy blue and gold"**
-> and was rejected outright, replaced with a single dark identity
-> (coral/gold/teal on `#121212`, "palette v2"). Third, same day: the
-> owner asked for day mode back — *"i like white and navy blue together
-> maybe that for the day mode i guess"* — reversing the single-identity
-> call. **Current state: two separately authored palettes again
-> ("palette v3"), selected by the Dubai clock, per the table below.**
-> Full reasoning and measured contrast for every value: `design-system/SPECS.md`
-> §1. **Do not restore**: the rejected v1 teal (`#12666e`/`#68b8c0`),
-> brass/champagne, the five category-group hues, or a single-identity
-> (no-day/night) colour system — each retiring re-causes a bug or a
-> rejection already recorded here. Palette v2's coral/gold/teal is also
-> superseded — don't restore it either, even though the day/night removal
-> it came with is what got reversed, not the hexes themselves.
+> **Current (owner, 2026-12-11): the owner's five, in the Oryvia
+> direction.** `#7D9BBC` blue, `#F2F2F2` white, `#CE9963` sand, `#9F7652`
+> tan, `#3F230B` brown. Navy, teal, champagne and every earlier palette are
+> retired; do not restore them. Values and contrast live in
+> `app/styles/tokens.css`, measured when set.
 
-**Two grounds, separately authored, not one dimmed.** Selected by the
-Dubai clock (`lib/dubai-phase.ts`, `components/ThemeSync.tsx` — both stay
-live; see `design-system/SPECS.md` §2).
+Two grounds, selected by the Dubai clock (`lib/dubai-phase.ts`,
+`components/ThemeSync.tsx`): day is the white ground with brown ink; night
+is the brown ground with white ink.
 
-Colour carries exactly **four** jobs. Nothing else earns a hue.
-
-| Job | Token | Night (v3) | Day (proposed) |
+| Role | Token | Day | Night |
 |---|---|---|---|
-| The outcome / primary action / wordmark | `--color-punch` | `#C9A876` champagne gold | `#1B2A4A` navy |
-| You, and now / confirm / active | `--color-live` | `#00E0C7` teal | `#0E7C74` deep teal |
-| Premium marker — **sparing** | `--color-accent-premium` | `#5CC8D7` glass-blue | `#8A6D2F` deep gold |
-| Error / urgent | `--color-error` | `#FF5C5C` | `#B3261E` |
+| Ground | `--color-paper` | `#F2F2F2` | `#3F230B` |
+| Surface | `--color-card` | `#FAFAF9` | `#4D2E14` |
+| Text | `--color-ink` | `#3F230B` | `#F2F2F2` |
+| Secondary text | `--color-muted` | `#6F5139` | `#DCC8B4` |
+| Lines and boundaries | `--color-line` | `#9F7652` | `#9F7652` |
+| Live / you / now | `--color-live` | `#4A6B8F` | `#7D9BBC` |
+| Accent fill (dots, icon tiles) | `--color-punch` | `#CE9963` | `#CE9963` |
+| Dark blocks (footer, tickets) | `--color-block` | `#3F230B` | `#2A1707` |
+| Primary button | `--primary-fill` / `--primary-ink` | brown / white | sand / brown |
 
-### Gold-on-navy: settled, deliberately
-
-`#C9A876` champagne gold on the `#0D1117` charcoal-navy ground is
-structurally close to the "navy and gold" combination this colour pass
-opened by rejecting. That resemblance was flagged, not shipped quietly —
-the alternative (glass-blue as primary/wordmark, gold moved to the
-sparing badge role) was built and rendered side by side with it in
-`design-system/dist/foundations/colour-next.html`. The owner looked at
-both and picked gold-as-primary anyway: the resemblance is a deliberate
-direction, not a drift back. **This is final — build it with confidence,
-don't re-litigate it.** The alternative render stays in the design-system
-bundle for the record, not as a live option.
+**Blue (2.6:1 on white) and tan (3.6:1) never carry text on the light
+ground.** Blue is a tint or a fill with brown text on it; tan is a line.
+Where text needs those hues, use the deeper shades in the table.
 
 ### Fill contrast — read this before styling any filled control
 
-Every accent above is light-to-mid tone at night, mid-to-dark by day. As a
-**fill** (a button background, a filled badge), the text on it takes the
-*opposite* end of the scale from the accent itself — dark ink on a light
-night-fill, and (day's one asymmetry) white/light ink on day's navy
-primary specifically, since navy is dark enough to need it. Check each
-value, don't assume night's pattern (dark ink always) carries over to day
-unchanged. This exact mistake — a hardcoded wrong-contrast text colour on
-an accent fill — already shipped once (`text-white` on the v1 teal
-accent, four places, found and fixed 2026-09-04). Don't reintroduce it a
-third time.
-
-### Text and grounds
-
-| Role | Token | Night | Day |
-|---|---|---|---|
-| Ground | `--color-paper` | `#0D1117` | `#F7F7F5` |
-| Surface | `--color-card` | `#161B22` | `#FFFFFF` |
-| Text, primary | `--color-ink` | `#F2EFE9` | `#141414` |
-| Text, secondary/muted | `--color-muted` | `#8A8F98` | `#5B5F66` |
-
-Everything that isn't ground or one of the four accent jobs stays surface
-grey — cards, nav, inputs — so the accents have room to read as accents
-rather than competing with a busy background. This is the owner's own
-usage rule, not an inference; it survived the v2→v3 churn unchanged.
+Text on a fill takes the opposite end of the scale from the fill: white on
+brown, brown on sand or blue. Check the pair, never assume the other
+theme's pattern carries over.
 
 ### The category system is retired
 
@@ -124,7 +83,7 @@ What kind of night it is comes from photography and copy, not a hue.
   -2px`, drawn inside the control. Never tinted with an accent. Inline
   prose links are the only exception to the inset.
 - Colour is not a substitute for hierarchy. If something needs to stand
-  out and is not one of the four jobs above, the answer is still size,
+  out and is not one of the roles above, the answer is still size,
   weight and space.
 - **If you add a colour, apply it in the same change.** A token nothing
   renders drifts out of sync — that's exactly why the 23 category accents
@@ -174,47 +133,25 @@ a typed name is everything the app knows about them.
 
 ## Typography
 
-- One family: the **system UI font** (`--font-system`: SF Pro on Apple,
-  Roboto on Android, Segoe UI on Windows), as Instagram and Pinterest read
-  in-app (owner, 2026-10-01). Display differs from body by weight only.
-  **No slanted type anywhere**; emphasis is colour and weight. Share
-  images (Satori) cannot use system fonts and keep static TTFs in
-  `public/fonts/`.
-- Display sits at weight 400–600 for most uses, not 800 — a serif's own
-  stroke contrast carries a headline, and 800 goes blobby at display
-  sizes. The one exception is a **one-shot** weight-rise entrance (300→800
-  over 1.4s, then holds) on the front-door headline, which needs the
-  weight range specifically because it's animating through it, not sitting
-  at the endpoint.
-- Tracking: `-0.03em` on display headings. Values tighter than that (the
-  original handoff's `-0.06em`/`-0.08em`) were tuned for a geometric sans
-  and crush a serif's own sidebearings at display size.
-- Maintain a consistent type scale and readable line lengths.
-- **Weight tiers (owner, 2026-09-04 — replaces the old "avoid excessive
-  bold" line, which wasn't concrete enough to enforce).** `app/globals.css`
-  currently has **76 separate `font-weight: 700`/`800` declarations** on
-  Hanken Grotesk — headings, labels, kickers, and CTAs all competing at
-  the same weight erases the hierarchy bold exists to create. Reserve 700+
-  for the smallest set of things that genuinely need it:
-  - **700 (bold)**: the one primary action per screen (`.vote-primary-action`,
-    `.plan-submit`, equivalent), and a genuinely load-bearing number or
-    name (the streak count, the decided plan's winning spot name in
-    `DecidedPlan`). Not every button, not every label.
-  - **500 (medium)**: everything else that currently reaches for 700 out
-    of habit — form labels, uppercase kickers/eyebrows, tab/filter
-    buttons, secondary and ghost buttons, meta text. These already carry
-    hierarchy through size, letter-spacing, uppercase, and muted colour;
-    stacking bold on top of all four is the redundancy the owner is
-    flagging, not any one of them alone.
-  - **400 (regular)**: body copy, unchanged.
-  - **800**: reserved for the display serif's one-shot weight-rise
-    entrance only (below) — never a static weight on Hanken Grotesk. Note
-    `app/layout.tsx` only loads Hanken at 400/500/700 (no 800 file), so
-    every current `font-weight: 800` on body text is already rendering as
-    a synthetic-bold or silently clamped weight, not a real design choice.
-  - See `design-system/SPECS.md` §11 for the concrete sweep — this rule
-    plus a short exception list, not a request to re-litigate every
-    selector from scratch.
+- **UI family: the system font** (`--font-system`: SF Pro on Apple, Roboto
+  on Android, Segoe UI on Windows). Share images (Satori) keep static TTFs
+  in `public/fonts/`.
+- **Accent: Instrument Serif italic** (`--font-accent`, `.accent`) for one
+  phrase per page or section heading (owner reversed the no-slant rule,
+  2026-12-11). Never body copy, never a whole heading.
+- **Scale**: `--type-xs` to `--type-lg`, `--type-section`, `--type-title`
+  (card and panel titles), `--type-display` (page and section headlines,
+  up to 60px). The landing cover and place name may use their own clamps.
+- **Weights**: headings 500 with tight tracking (-0.03 to -0.045em); 600
+  is the ceiling for anything (labels, buttons, load-bearing numbers);
+  body 400. No 700+.
+- **Labels** (Oryvia direction, owner 2026-12-11): one `.eyebrow` above a
+  page or section head: a pill with a sand dot and a short line in
+  uppercase mono. It is the only uppercase in the UI. Never stack two, never
+  use one as decoration on a card.
+- **Shapes**: pill (`--radius-pill`) for buttons and chips, 12px
+  (`--radius-control`) for fields and thumbs, 18px (`--radius-panel`) for
+  cards, panels and photo frames. Avatars are round.
 - Use sentence case unless the established brand requires otherwise.
 - **No dashes anywhere in UI copy** (owner rule, 2026-09-04) — headings,
   body, buttons, empty/error/loading states, all of it. Split into two

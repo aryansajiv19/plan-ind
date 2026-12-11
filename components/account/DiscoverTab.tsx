@@ -143,7 +143,7 @@ export default function DiscoverTab({
   return (
     <section className="demo-view" aria-labelledby="discover-title">
       <header className="demo-view__header">
-        <div><h1 id="discover-title">Places worth <span className="accent">considering.</span></h1></div>
+        <div><p className="eyebrow">Discover</p><h1 id="discover-title">Places worth <span className="accent">considering.</span></h1></div>
         <p>The catalogue a plan deals from. Search it, then start a vote on anything that fits tonight.</p>
       </header>
 

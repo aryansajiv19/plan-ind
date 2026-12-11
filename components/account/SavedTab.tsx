@@ -22,7 +22,7 @@ export default function SavedTab({
   return (
     <section className="demo-view saved-view" aria-labelledby="saved-title">
       <header className="demo-view__header">
-        <div><h1 id="saved-title"><span className="accent">Saved.</span></h1></div>
+        <div><p className="eyebrow">Saved</p><h1 id="saved-title"><span className="accent">Saved.</span></h1></div>
         <p>Your folders, boards and saved links. Keep a place now, plan it later.</p>
       </header>
       {personId && <FoldersSection personId={personId} />}

@@ -26,6 +26,7 @@ export default async function CreditsPage() {
     <main className="legal-page">
       <Link href="/" className="legal-page__back inline-block min-w-11">Dealt</Link>
       <article>
+        <p className="eyebrow">Sources</p>
         <h1>Photo <span className="accent">credits</span></h1>
         <p>Venue photos we host are either used under Creative Commons licences, each credited to its author below with its licence, or are the venue’s own image from its website. Photos from Google Maps show their author on the photo.</p>
         {error ? (

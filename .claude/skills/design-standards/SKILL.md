@@ -1,88 +1,67 @@
 ---
 name: design-standards
-description: "plan-ind's binding visual rules — the five-group colour system, the champagne size cut, theme scoping, and what colour is and is not allowed to mean. Use before writing or reviewing any CSS, token, or styled component. Encodes the two rules the owner has already reversed once, so they are not restored by accident."
+description: "plan-ind's binding visual rules: the owner's five-colour palette, contrast cuts, theme scoping, type, shapes and labels in the Oryvia direction. Use before writing or reviewing any CSS, token, or styled component. Encodes rules the owner has already reversed, so they are not restored by accident."
 ---
 
 # Design standards
 
-`docs/FRONTEND_DESIGN_STANDARDS.md` is the authority. This is the part that gets got
+`docs/FRONTEND_DESIGN_STANDARDS.md` is the authority. This is the part that gets
 wrong, with the failure each rule prevents.
 
-**Two sections carry reversal notes. Read them before changing either.** The
-Colour section was reversed after the old "never use colour decoratively, do not
-add a second accent" rule caused 23 category accents to be built, never rendered,
-and deleted. The Motion section was reversed (2026-08-28) after "avoid ornamental
-motion" left the app reading flat. Restoring either old wording re-causes the bug
-it was reversed for.
+**Direction (owner, 2026-12-11):** every page follows the Framer template Oryvia's
+design system (layout, type rhythm, components, motion), never its content, copy or
+images. Sleek and refined, not playful: no tilted cards, no bouncy hovers.
 
-## Colour has exactly three jobs
+## The palette is five colours
 
-| Job | Token | Where |
-|---|---|---|
-| **You, and now** — your vote, your finished round, a count that just changed | `--color-live` | vote controls, round dots |
-| **The outcome** — the winner, a decided plan | `--vote-metal` / `--color-punch` | winner card, result panel |
-| **What kind of night this is** — the category group | `--group` | category tiles, option cards |
-
-Nothing else earns a hue. If something needs to stand out and is not one of those
-three, the answer is size, weight and space.
-
-Category colour marks **identity, not state**. It must never appear on the winner
-treatment or on anything meaning "you" or "now".
+`#7D9BBC` blue, `#F2F2F2` white, `#CE9963` sand, `#9F7652` tan, `#3F230B` brown.
+Navy, teal, champagne, the five category-group hues and every earlier palette are
+retired. Do not restore them.
 
 ## Non-negotiables
 
-1. **Tokens live in `@theme` in `app/styles/tokens.css`, never in a component block.**
-   `.home-experience` and `.vote-experience` each redefined the whole palette
-   locally once, so those two screens looked right for weeks while every other
-   screen rendered a dead palette. The only permitted local redefinition is a
-   theme override — the `--night` scopes.
+1. **Tokens live in `app/styles/tokens.css`, never in a component block.**
+   `.home-experience` and `.vote-experience` once each redefined the palette
+   locally, so those screens looked right while every other screen rendered a dead
+   palette. A hard-coded hex in a rule is the same bug; use the token
+   (`--color-block` for dark blocks, `--primary-fill` for the primary button).
 
-2. **The group carries the hue, not the category.** 23 categories sort into five
-   groups (`components/categoryGroups.ts`). Five is a system a person learns; 23
-   is noise. Do not add a sixth and do not split a group.
+2. **Blue and tan never carry text on the light ground.** Blue is 2.6:1 on white,
+   tan 3.6:1. Blue is a tint or a fill with brown text; tan is a line. Text in
+   those hues uses the deeper shades (`--color-live` `#4A6B8F`, `--color-muted`
+   `#6F5139`). State the measured ratio next to any token you change, in both
+   themes.
 
-3. **Select a hue with `data-group`, read it as `var(--group, <fallback>)`.** Put
-   `data-group` on the nearest container that owns the category. Never hard-code
-   a group hex in a rule.
+3. **Dark blocks need their own night shade.** Night's ground is brown, so a
+   brown block vanishes into it. Use `--color-block` (`#2A1707` at night).
 
-4. **Pick the champagne token by size, not mood.** `--color-punch` `#9b7d4e` is
-   3.42:1 on ivory — large text only (24px+, or 18.66px+ bold). Anything smaller
-   — kickers, labels, captions, counts, badges — uses `--color-punch-text`
-   `#7a6038` (5.23:1). Night sets both to `#c3a573` (7.86:1); no cut needed there.
-   As a border or fill `#9b7d4e` is fine: non-text needs only 3:1.
+4. **Primary is brown by day, sand by night** (`--primary-fill`/`--primary-ink`).
+   A hard-coded brown button disappears at night.
 
-5. **Every hue clears AA against both grounds, or is scoped per theme.** No single
-   hue does both — dark enough for ivory is too dark for night. Cobalt `#2f4bd6`
-   is 6.00:1 on ivory and 2.91:1 on night, so night uses `#8aa0ff` at 8.02:1.
-   **State the measured ratio in a comment next to the token**, and if you change
-   one, change and measure both.
+5. **Shapes**: pill for buttons and chips, 12px for fields and thumbs, 18px for
+   cards, panels and photo frames. Avatars round.
 
-6. **Define nothing you do not render.** A token no surface uses drifts out of
-   sync — that is exactly why the previous accents were deleted. Add a colour and
-   apply it in the same change.
+6. **Type**: system font; headings 500 with tight tracking; nothing above 600; one
+   Instrument Serif italic `.accent` phrase per heading.
 
-7. **Colour is never the only signal.** Every coloured element pairs with text or
-   shape: the category code inside the strip, `aria-pressed` plus an inset bar on
-   a selected tile, the word "Selected" on the winner. Assume a viewer who sees
-   none of it.
+7. **Labels**: one `.eyebrow` above a page or section head (mono, uppercase, pill,
+   sand dot). It is the only uppercase in the UI; never two stacked, never card
+   decoration.
 
-8. **Focus rings stay graphite and inset.** `outline: 2px solid var(--color-ink);
-   outline-offset: -2px`. Never tinted with an accent or a group hue. Inline prose
-   links are the only exception to the inset.
+8. **Define nothing you do not render.** Add a colour and apply it in the same
+   change.
 
-9. **No green glowing dots, no pulsing status lights** — anywhere, day or night.
-   Cross-enforced by `docs/archive/NEXT_AGENT.md` rule 9. Ambient motion is permitted in the
-   night theme (see the Motion section) but a pulse that *means* "live" is state,
-   not atmosphere, and stays banned.
+9. **Colour is never the only signal.** Pair every coloured element with text or
+   shape (`aria-pressed`, a label, a check).
+
+10. **Focus rings stay ink and inset** (`outline: 2px solid currentColor;
+    outline-offset: -2px`). Inline prose links are the only exception.
+
+11. **No green glowing dots, no pulsing status lights.**
 
 ## People
 
-Most participants have no account and no photo — a typed name is everything the
-app knows. An avatar is **initials on a hue derived from the name**
-(`lib/avatar.ts`). Never a stock photo, never a generated face: attaching an
-invented likeness to a real person's name fabricates an identity, and this
-product does not do that. Avatar colour identifies a *person* and must never
-reuse the live accent or champagne, which carry state meaning.
-
-Show faces wherever the data exists. A count says how many; a face says who, and
-"who" is the reason a group is looking at the screen together.
+Most participants have no account and no photo. An avatar is **initials on a fill
+from the palette, picked by the name** (`lib/avatar.ts`), each pair at least 4.5:1.
+Never a stock photo or a generated face: that fabricates an identity. Show faces
+wherever the data exists; "who" is why a group looks at the screen together.

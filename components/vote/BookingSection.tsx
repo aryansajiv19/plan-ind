@@ -32,7 +32,7 @@ export default function BookingSection({
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {plan.booked ? (
             <>
-              <span className="vote-result__booked rounded-[var(--radius-control)] bg-mint/15 px-3 py-1.5 text-sm font-bold text-mint">
+              <span className="vote-result__booked rounded-[var(--radius-pill)] bg-mint/15 px-3 py-1.5 text-sm font-semibold text-mint">
                 Booked{plan.booking_owner ? ` by ${plan.booking_owner}` : ""}
               </span>
               {/* "Mark as booked" had no way back: a mis-tap was permanent, and
@@ -76,7 +76,7 @@ export default function BookingSection({
               href={winner.booking_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-bold text-grape underline"
+              className="text-sm font-semibold text-grape underline"
             >
               Book a table
             </a>
@@ -91,7 +91,7 @@ export default function BookingSection({
 
       {/* Add to calendar */}
       {plan.event_time && (
-        <div className="mt-4 flex flex-wrap gap-3 border-t border-line pt-4 text-sm font-bold">
+        <div className="mt-4 flex flex-wrap gap-3 border-t border-line pt-4 text-sm font-semibold">
           {gcal && (
             <a
               href={gcal}

@@ -57,6 +57,7 @@ export default function PlanHeader({
   return (
   <div className="vote-header flex items-start justify-between gap-3">
     <div>
+      <p className="eyebrow">Group vote</p>
       <h1 className="text-2xl font-semibold sm:text-3xl">{plan.title}</h1>
       <p className="mt-1 text-sm text-muted">
         Hey {voterName}
@@ -82,7 +83,7 @@ export default function PlanHeader({
         <VoteSeats roster={roster} picked={pickedThisRound} othersHere={othersHere} onRemove={onRemove} />
       )}
     </div>
-    <span className="vote-deadline shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold text-grape">
+    <span className="vote-deadline shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-semibold text-grape">
       {decided ? "Decided" : closesLabel(plan.deadline)}
     </span>
   </div>

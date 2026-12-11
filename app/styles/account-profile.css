@@ -136,7 +136,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--color-card);
   font-size: var(--type-section);
   cursor: pointer;
@@ -200,7 +200,7 @@
   min-height: 2.75rem;
   padding: 0 1.1rem;
   border: 1px solid var(--color-ink);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-card);
   font: inherit;
@@ -279,7 +279,7 @@
 }
 .home-demo-banner strong {
   color: var(--color-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .home-demo-banner a {
   /* A 44px tap target that doesn't push the banner taller. */
@@ -323,7 +323,7 @@
   background: transparent;
   color: var(--color-card);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.25em;
   cursor: pointer;
@@ -523,7 +523,7 @@
 .demo-collection-empty strong {
   font-family: var(--font-display);
   font-size: var(--type-title);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.92;
 }
 .demo-collection-empty p {
@@ -1000,7 +1000,7 @@
 }
 .boards__points {
   color: var(--color-punch-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 .boards__points small {
   color: var(--color-muted);
@@ -1073,7 +1073,7 @@
 .personality__kicker {
   color: var(--color-muted);
   font-size: var(--type-xs);
-  font-weight: 700;
+  font-weight: 600;
 }
 .personality__title {
   animation: personality-in 520ms var(--ease-settle) both;
@@ -1098,7 +1098,7 @@
   gap: 0.15rem;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
 }
 .personality__traits li > span:last-child {
   color: var(--color-muted);

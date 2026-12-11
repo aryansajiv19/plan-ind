@@ -220,7 +220,7 @@
 .demo-wrapped__stats b {
   display: block;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   line-height: .9;
 }
 .demo-wrapped__card > strong {
@@ -259,14 +259,14 @@
 .demo-wrapped__actions button {
   min-height: var(--btn-h-md);
   padding: var(--btn-pad-md);
-  border: 1px solid #0f2a36;
+  border: 1px solid #3f230b;
   background: transparent;
   color: var(--primary-ink);
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .demo-wrapped__actions button:first-child {
-  background: #0f2a36;
+  background: #3f230b;
   color: var(--color-punch);
 }
 .demo-wrapped .demo-wrapped__status {

@@ -29,7 +29,7 @@ export default function Error({
         <Link href="/" className="auth-mark" aria-label="Dealt home">
           Dealt
         </Link>
-        <p className="auth-kicker">Something broke</p>
+        <p className="eyebrow">Something broke</p>
         <h1>That didn’t <span className="accent">load right.</span></h1>
         <p className="auth-copy">
           Try again, or head back and pick up where you left off.
