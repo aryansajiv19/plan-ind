@@ -1,4 +1,4 @@
-# What Planind is for
+# What Dealt is for
 
 Owner, 2026-10-01: "If someone asks what I'm trying to solve, I can't just brag
 about a flashy thing. It should genuinely solve something."
@@ -11,7 +11,7 @@ should hang out" never happens).
 
 ## The one-line answer
 
-Planind ends the "where should we go?" chat: one link, two minutes, one place
+Dealt ends the "where should we go?" chat: one link, two minutes, one place
 everyone is fine with, and it actually happens.
 
 ## Who it is for, and what each needs

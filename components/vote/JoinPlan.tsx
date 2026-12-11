@@ -43,7 +43,7 @@ export default function JoinPlan({ planId }: { planId: string }) {
     try {
       response = await secureJsonFetch("/api/guest/join", { method: "POST", body: JSON.stringify({ planId, name: clean, captchaToken }) });
     } catch {
-      return { error: "Couldn’t reach Planind. Check your connection and try again." };
+      return { error: "Couldn’t reach Dealt. Check your connection and try again." };
     }
     const body = await response.json().catch(() => ({})) as { ok?: boolean; name?: string; error?: string; needsAccount?: boolean };
     if (response.ok && body.ok) {

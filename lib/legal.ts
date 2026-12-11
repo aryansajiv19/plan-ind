@@ -20,7 +20,7 @@ export function getLegalConfig(): LegalConfig {
   }
 
   return {
-    operator: operator || "Planind (development)",
+    operator: operator || "Dealt (development)",
     email: email || "privacy@example.invalid",
     jurisdiction: jurisdiction || "Development environment",
     isPlaceholder: missing,

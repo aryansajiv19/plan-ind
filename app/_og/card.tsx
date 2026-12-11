@@ -42,7 +42,7 @@ export async function ogFonts() {
 function Mark() {
   return (
     <div style={{ display: "flex", fontFamily: "Jakarta", fontWeight: 700, fontSize: 46, letterSpacing: -1, color: NIGHT.ink }}>
-      Planind
+      Dealt
     </div>
   );
 }

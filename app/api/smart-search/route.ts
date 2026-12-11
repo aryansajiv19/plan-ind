@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     return Response.json({ error: lengthError }, { status: 400 });
   }
   if (prohibitedVenueReason(query)) {
-    return Response.json({ error: "Planind does not recommend sexually explicit or adult-entertainment venues." }, { status: 400 });
+    return Response.json({ error: "Dealt does not recommend sexually explicit or adult-entertainment venues." }, { status: 400 });
   }
   // Fail closed, same as /api/spots/deal: a missing age must not default to
   // an adult, or an age-restricted category becomes reachable for a caller

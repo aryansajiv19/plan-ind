@@ -51,7 +51,7 @@ export async function storyPhoto(photoUrl: string | null): Promise<string | null
 function Mark() {
   return (
     <div style={{ display: "flex", fontFamily: "Jakarta", fontWeight: 700, fontSize: 52, letterSpacing: -1, color: STORY.ink }}>
-      Planind
+      Dealt
     </div>
   );
 }

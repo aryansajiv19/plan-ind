@@ -24,7 +24,7 @@ export default function LandingNav({ signedIn = false }: { signedIn?: boolean })
   if (!signedIn) {
     return (
       <header className="home-nav">
-        <Link href="/" className="home-logo" aria-label="Planind home">Planind</Link>
+        <Link href="/" className="home-logo" aria-label="Dealt home">Dealt</Link>
         <div className="home-nav__right">
           <ThemeToggle />
           <Link href="/login" className="home-nav__login">Sign in</Link>
@@ -37,8 +37,8 @@ export default function LandingNav({ signedIn = false }: { signedIn?: boolean })
   }
   return (
     <header className="home-nav">
-      <Link href="/" className="home-logo" aria-label="Planind home">
-        Planind
+      <Link href="/" className="home-logo" aria-label="Dealt home">
+        Dealt
       </Link>
 
       <nav className="home-app-tabs" aria-label="App">

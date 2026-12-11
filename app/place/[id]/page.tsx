@@ -58,7 +58,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const spot = await getSpot(id);
-  return { title: spot ? `${spot.name} | Planind` : "Place not found | Planind" };
+  return { title: spot ? `${spot.name} | Dealt` : "Place not found | Dealt" };
 }
 
 export default async function PlacePage({

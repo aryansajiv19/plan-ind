@@ -4,7 +4,7 @@ import { NIGHT, OG_SIZE, OgFrame, ogFonts } from "./_og/card";
 // The site-wide share card: the front door's own headline on the night
 // ground. Static (no params, no request data), so Next renders it once at
 // build and serves the cached PNG.
-export const alt = "Planind: Dubai plans, without the group chat.";
+export const alt = "Dealt: Dubai plans, without the group chat.";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

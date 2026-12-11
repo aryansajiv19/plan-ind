@@ -281,7 +281,7 @@ export default function DecidedPlan({
       </div>
 
       <TonightPanel plan={plan} winner={winner} coming={coming} />
-      {!guest && <ShareStoryButton href={`/plan/${plan.id}/story`} fileName="planind-plan.png" />}
+      {!guest && <ShareStoryButton href={`/plan/${plan.id}/story`} fileName="dealt-plan.png" />}
 
       {!guest && (
         <BookingSection

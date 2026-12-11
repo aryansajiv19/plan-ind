@@ -172,7 +172,7 @@ export function intentFromResponse(response: IntentResponse, age: number): Inten
     return {
       ok: false,
       status: 422,
-      error: "That isn’t something Planind can plan. Describe a different night instead.",
+      error: "That isn’t something Dealt can plan. Describe a different night instead.",
       reason: "refused",
     };
   }

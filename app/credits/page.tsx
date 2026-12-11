@@ -3,7 +3,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { DEMO_PHOTO_SOURCES } from "@/components/demo/sampleDecision";
 
-export const metadata: Metadata = { title: "Photo credits | Planind" };
+export const metadata: Metadata = { title: "Photo credits | Dealt" };
 // Credits follow the catalogue, so read them per request.
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,7 @@ export default async function CreditsPage() {
     .order("name");
   return (
     <main className="legal-page">
-      <Link href="/" className="legal-page__back">Planind</Link>
+      <Link href="/" className="legal-page__back">Dealt</Link>
       <article>
         <h1>Photo credits</h1>
         <p>Venue photos we host are either used under Creative Commons licences, each credited to its author below with its licence, or are the venue’s own image from its website. Photos from Google Maps show their author on the photo.</p>

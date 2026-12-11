@@ -235,8 +235,8 @@ export default function HomeExperience({
 
       {accountTabs ? (
       <header className="home-nav">
-        <a href="#top" className="home-logo" aria-label="Planind home">
-          Planind
+        <a href="#top" className="home-logo" aria-label="Dealt home">
+          Dealt
         </a>
 
         <nav className="home-app-tabs" aria-label="Main app navigation">
@@ -377,8 +377,8 @@ export default function HomeExperience({
       )}
 
       <footer className="home-footer">
-        <span>Planind · Made by Aryan Sajiv in Dubai</span>
-        <nav className="home-footer__links" aria-label="About Planind">
+        <span>Dealt · Made by Aryan Sajiv in Dubai</span>
+        <nav className="home-footer__links" aria-label="About Dealt">
           <a href="https://github.com/aryansajiv19/plan-ind" target="_blank" rel="noopener noreferrer">GitHub</a>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

@@ -1,4 +1,4 @@
-# Planind
+# Dealt
 
 A real-time group planning app for Dubai: the host sets constraints, the app shortlists venues, and the group votes through elimination rounds to a decision.
 
@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/b4d43a6f-cfd2-4ab5-9c11-1d6dfedcd3f4
 
 ## Overview
 
-Most planning tools help once a group has already decided. Planind targets the step before that, when a group chat has six suggestions and no decision. A host picks a budget, a travel radius and the kind of outing; the app deals nine venues from a curated Dubai catalogue, each with the reason it qualified, and participants vote live.
+Most planning tools help once a group has already decided. Dealt targets the step before that, when a group chat has six suggestions and no decision. A host picks a budget, a travel radius and the kind of outing; the app deals nine venues from a curated Dubai catalogue, each with the reason it qualified, and participants vote live.
 
 After a winner is chosen the plan continues into RSVPs, carpools, calendar invites, directions, weather and post-visit ratings.
 
