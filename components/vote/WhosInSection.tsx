@@ -36,7 +36,7 @@ export default function WhosInSection({
     <div className="mt-4 border-t border-line pt-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-muted">
+          <p className="text-sm font-semibold text-ink">
             Who’s in
           </p>
           {roster.length > 1 && (
@@ -86,7 +86,7 @@ export default function WhosInSection({
           Tapping your current option again clears it back to unset. */}
       {myChoice === "coming" && mine && (
         <div className="vote-carpool">
-          <p id="carpool-label" className="text-xs font-bold uppercase tracking-wide text-muted">How you’re getting there</p>
+          <p id="carpool-label" className="text-sm font-semibold text-ink">How you’re getting there</p>
           <div className="vote-rsvp-choices" role="group" aria-labelledby="carpool-label">
             {([["driving", "I’m driving"], ["need_ride", "Need a ride"], ["own_way", "Own way"]] as const).map(([value, label]) => (
               <button

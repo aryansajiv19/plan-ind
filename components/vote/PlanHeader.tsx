@@ -82,7 +82,7 @@ export default function PlanHeader({
         <VoteSeats roster={roster} picked={pickedThisRound} othersHere={othersHere} onRemove={onRemove} />
       )}
     </div>
-    <span className="vote-deadline shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-grape">
+    <span className="vote-deadline shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold text-grape">
       {decided ? "Decided" : closesLabel(plan.deadline)}
     </span>
   </div>

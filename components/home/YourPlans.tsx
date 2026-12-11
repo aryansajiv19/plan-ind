@@ -62,7 +62,7 @@ export default function YourPlans({ plans, unavailable }: { plans: PlanSummary[]
             <Link href={`/plan/${plan.id}`} className="your-plans__card">
               {plan.changed && (
                 // Your news, so the live accent; the words carry it without colour.
-                <span className="self-start rounded-full border border-[var(--color-live)] px-2 py-0.5 text-[0.7rem] font-semibold text-[var(--color-live)]">
+                <span className="self-start rounded-[var(--radius-control)] border border-[var(--color-live)] px-2 py-0.5 text-xs font-semibold text-[var(--color-live)]">
                   {changeBadge(plan)}{ago(plan.stage_changed_at, now) ? ` · ${ago(plan.stage_changed_at, now)}` : ""}
                 </span>
               )}

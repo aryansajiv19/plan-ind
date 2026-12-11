@@ -26,13 +26,13 @@ export default function BookingSection({
   return (
     <>
       <div className="mt-4 border-t border-line pt-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-muted">
+        <p className="text-sm font-semibold text-ink">
           Booking
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {plan.booked ? (
             <>
-              <span className="vote-result__booked rounded-full bg-mint/15 px-3 py-1.5 text-sm font-bold text-mint">
+              <span className="vote-result__booked rounded-[var(--radius-control)] bg-mint/15 px-3 py-1.5 text-sm font-bold text-mint">
                 Booked{plan.booking_owner ? ` by ${plan.booking_owner}` : ""}
               </span>
               {/* "Mark as booked" had no way back: a mis-tap was permanent, and

@@ -186,7 +186,7 @@ function SampleRun({ deck, eventTime, onReplay }: { deck: DemoDeck; eventTime: s
             {deck.label} for {SAMPLE_FRIENDS.length + 1} · up to AED {SAMPLE_PLAN.budgetPerPerson} each · within {SAMPLE_PLAN.radiusKm} km of {SAMPLE_PLAN.originLabel}
           </p>
         </div>
-        <span className="vote-deadline shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-grape">
+        <span className="vote-deadline shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-bold text-grape">
           {decided ? "Decided" : "Sample plan"}
         </span>
       </div>

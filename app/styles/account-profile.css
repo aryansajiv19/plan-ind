@@ -10,12 +10,12 @@
   margin-top: 2.5rem;
 }
 .profile-name-form label {
-  font-size: 0.9rem;
+  font-size: var(--type-sm);
   font-weight: 600;
 }
 .profile-name-form > p:not([id="profile-name-status"]) {
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .profile-name-form > div {
   display: flex;
@@ -47,7 +47,7 @@
 .profile-name-form__status, .profile-name-form__error,
 .profile-emoji__status, .profile-emoji__error {
   min-height: 1.2em;
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .profile-name-form__status, .profile-emoji__status {
   color: var(--color-muted);
@@ -65,11 +65,11 @@
   margin-top: 2.5rem;
 }
 .birthday-fix h2, .profile-emoji h2 {
-  font-size: 1.35rem;
+  font-size: var(--type-section);
 }
 .birthday-fix p {
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   line-height: 1.5;
 }
 .birthday-fix p a {
@@ -85,7 +85,7 @@
   background: transparent;
   color: var(--color-ink);
   font: inherit;
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
   text-decoration: underline;
   text-underline-offset: 0.25em;
   cursor: pointer;
@@ -100,7 +100,7 @@
 }
 .birthday-fix label {
   margin-top: 0.3rem;
-  font-size: 0.85rem;
+  font-size: var(--type-sm);
   font-weight: 600;
 }
 .birthday-fix form > div, .profile-emoji__custom > div {
@@ -124,7 +124,7 @@
 /* C2: your emoji. Same rail as "Your name"; choices save on tap. */
 .profile-emoji > p {
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .profile-emoji__choices {
   display: flex;
@@ -138,7 +138,7 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-control);
   background: var(--color-card);
-  font-size: 1.3rem;
+  font-size: var(--type-section);
   cursor: pointer;
 }
 .profile-emoji__choices button[aria-pressed="true"] {
@@ -151,7 +151,7 @@
   margin-top: 0.4rem;
 }
 .profile-emoji__custom label {
-  font-size: 0.85rem;
+  font-size: var(--type-sm);
   font-weight: 600;
 }
 .profile-emoji__custom input {
@@ -173,7 +173,7 @@
 .manage-visit__edit label {
   display: grid;
   gap: 0.25rem;
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
 }
 .manage-visit__edit input, .manage-visit__edit textarea {
@@ -214,7 +214,7 @@
   background: transparent;
   color: var(--color-ink);
   font: inherit;
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
   text-decoration: underline;
   text-underline-offset: 0.25em;
   cursor: pointer;
@@ -224,7 +224,7 @@
 }
 .manage-visit__edit-actions span {
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
 }
 
@@ -235,7 +235,7 @@
   align-items: center;
   gap: 0.4rem 0.8rem;
   margin-left: 0.6rem;
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   color: var(--color-muted);
 }
 .vote-unrate button {
@@ -274,7 +274,7 @@
   border-bottom: 1px solid var(--color-line);
   background: var(--color-card);
   color: var(--color-muted);
-  font-size: max(0.8rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .home-demo-banner strong {
   color: var(--color-ink);
@@ -292,7 +292,7 @@
 }
 .demo-profile-avatar.demo-profile-avatar--emoji {
   font-family: inherit;
-  font-size: clamp(1.62rem, 3.25vw, 2.44rem);
+  font-size: var(--type-title);
 }
 
 /* Undo for quick reversible actions. Bottom-centre, sized to its message
@@ -313,7 +313,7 @@
   background: var(--color-ink);
   color: var(--color-card);
   box-shadow: var(--elevation-card);
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
 }
 .undo-bar button {
   min-height: 2.75rem;
@@ -350,7 +350,7 @@
   gap: 0.8rem;
 }
 .friends-panel__head h2 {
-  font-size: 1.6rem;
+  font-size: var(--type-title);
 }
 /* Inviting is this section's action, not the page's: an outline. */
 .friends-panel .demo-primary-action {
@@ -361,12 +361,12 @@
 }
 .friends-panel__head p, .friends-panel__empty, .friends-panel__note {
   color: var(--color-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
 }
 .friends-panel__invite {
   display: grid;
   gap: 0.4rem;
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
 }
 .friends-panel__invite > div {
   display: flex;
@@ -380,7 +380,7 @@
   border: 1px solid var(--color-line);
   background: var(--color-paper);
   color: var(--color-ink);
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
 }
 .friends-panel__list {
   display: grid;
@@ -394,7 +394,7 @@
 }
 .friends-panel__name {
   flex: 1;
-  font-size: 0.9rem;
+  font-size: var(--type-sm);
   font-weight: 500;
 }
 .friends-panel__confirm {
@@ -403,7 +403,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.2rem 0.9rem;
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
 }
 .friends-panel button:not(.demo-primary-action) {
   min-height: 2.75rem;
@@ -412,7 +412,7 @@
   background: transparent;
   color: var(--color-ink);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
   text-decoration: underline;
   text-underline-offset: 0.25em;
   cursor: pointer;
@@ -426,7 +426,7 @@
 }
 .friends-panel__subhead {
   margin-top: 2.5rem;
-  font-size: 1.6rem;
+  font-size: var(--type-title);
 }
 .friends-panel__subhead + .demo-friend-layout,
 .friends-panel__subhead + .demo-collection-empty {
@@ -470,21 +470,21 @@
   display: grid;
   place-items: center;
   color: var(--color-muted);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .manage-visit__people li {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
 }
 .manage-visit__confirm {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 0.8rem;
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .manage-visit .manage-visit__delete,
 .manage-visit__confirm button:first-of-type {
@@ -506,7 +506,7 @@
 .manage-visit__error {
   margin-top: 0.5rem;
   color: var(--color-error);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 /* Empty and unavailable states: the magazine's gold head rule over a line
    in the cover voice and the one action that fills it, not a soft panel. */
@@ -521,10 +521,9 @@
 }
 .demo-collection-empty strong {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-size: var(--type-title);
   font-weight: 700;
   line-height: 0.92;
-  text-transform: uppercase;
 }
 .demo-collection-empty p {
   max-width: 60ch;
@@ -554,7 +553,7 @@
   border-radius: 50%;
   background: var(--color-fill-quiet);
   color: var(--color-ink);
-  font-size: max(0.58rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 .demo-face-stack > span:first-child {
@@ -583,7 +582,7 @@
 }
 .demo-photo-upload strong {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: var(--type-section);
   font-weight: 600;
 }
 .demo-photo-upload small {
@@ -596,7 +595,7 @@
   gap: 0.7rem;
   padding: 0.7rem 0;
   color: var(--color-muted);
-  font-size: max(0.64rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .demo-photo-target select {
   height: 2.15rem;
@@ -604,7 +603,7 @@
   border: 1px solid var(--color-line);
   background: var(--color-card);
   color: var(--color-ink);
-  font-size: max(0.66rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 
 .demo-friend-layout {
@@ -638,36 +637,35 @@
 .demo-friend-avatar {
   width: 2.7rem;
   height: 2.7rem;
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .demo-friend-row h2 {
-  font-size: 1rem;
+  font-size: var(--type-base);
 }
 .demo-friend-row p,
 .demo-friend-row small {
   display: block;
   margin-top: 0.18rem;
   color: var(--color-muted);
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .demo-friend-row__numbers {
   display: grid;
   text-align: right;
 }
 .demo-friend-row__numbers strong {
-  font-size: 1.05rem;
+  font-size: var(--type-base);
 }
 .demo-friend-row__numbers span {
   color: var(--color-muted);
-  font-size: max(0.58rem, var(--type-floor));
-  text-transform: uppercase;
+  font-size: var(--type-xs);
 }
 .demo-friend-row button {
   padding: var(--btn-pad-md);
   border: 1px solid var(--color-line);
   background: transparent;
   color: var(--color-ink);
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
 }
@@ -680,7 +678,7 @@
   width: clamp(5rem, 10vw, 7.5rem);
   height: clamp(5rem, 10vw, 7.5rem);
   flex: 0 0 auto;
-  font-size: 1.7rem;
+  font-size: var(--type-title);
 }
 .demo-profile-head > div > p:last-child {
   margin-top: 0.5rem;
@@ -710,7 +708,7 @@
 .demo-city-pattern__lead h2 {
   max-width: 25rem;
   margin-top: 0.6rem;
-  font-size: clamp(1.3rem, 2.6vw, 2.34rem);
+  font-size: var(--type-title);
 }
 .demo-city-pattern__lead > p {
   max-width: 27rem;
@@ -726,13 +724,11 @@
 .demo-city-pattern__lead > div span {
   display: grid;
   color: var(--color-muted);
-  font-size: max(0.62rem, var(--type-floor));
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: var(--type-xs);
 }
 .demo-city-pattern__lead > div strong {
   color: var(--color-ink);
-  font-size: 1.5rem;
+  font-size: var(--type-section);
   font-weight: 600;
 }
 .demo-area-list {
@@ -754,7 +750,7 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .demo-area-list progress,
 .crew__parts progress {
@@ -779,7 +775,7 @@
 }
 .demo-area-list small {
   color: var(--color-muted);
-  font-size: max(0.58rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .demo-photo-strip {
   margin-top: 3rem;
@@ -793,7 +789,7 @@
 }
 .demo-photo-strip h2 {
   margin-top: 0.5rem;
-  font-size: 1.35rem;
+  font-size: var(--type-section);
 }
 
 /* Inside the settings block, whose account row already carries the rule. */
@@ -803,7 +799,7 @@
   justify-content: space-between;
   gap: 1rem;
   color: var(--color-muted);
-  font-size: 0.82rem;
+  font-size: var(--type-sm);
 }
 
 .home-profile-actions button {
@@ -895,7 +891,7 @@
   content: "Show";
   margin-left: auto;
   color: var(--color-muted);
-  font-size: max(0.8rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -982,7 +978,7 @@
 .boards__rank {
   color: var(--color-muted);
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: var(--type-section);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -996,7 +992,7 @@
   height: 2.2rem;
   border-radius: 999px;
   background: var(--color-fill-quiet);
-  font-size: 1.1rem;
+  font-size: var(--type-lg);
 }
 .boards__name {
   font-weight: 600;
@@ -1012,7 +1008,7 @@
 .boards__note {
   margin-top: 0.8rem;
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .settings-toggle {
   display: grid;
@@ -1047,7 +1043,7 @@
 }
 .personality h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-size: var(--type-title);
 }
 .personality__head {
   display: flex;
@@ -1075,10 +1071,8 @@
 }
 .personality__kicker {
   color: var(--color-muted);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 .personality__title {
   animation: personality-in 520ms var(--ease-settle) both;
@@ -1088,7 +1082,7 @@
 }
 .personality__title {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: var(--type-title);
   line-height: 1.1;
   color: var(--color-punch-text);
 }
@@ -1107,7 +1101,7 @@
 }
 .personality__traits li > span:last-child {
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .personality--locked p {
   margin-top: 0.5rem;
@@ -1145,7 +1139,7 @@
 }
 .crew h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-size: var(--type-title);
 }
 .crew__friends {
   display: flex;
@@ -1212,7 +1206,7 @@
 .crew__split {
   margin-top: 0.9rem;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: var(--type-section);
 }
 .crew__streak {
   margin-top: 0.9rem;

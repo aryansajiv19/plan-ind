@@ -40,7 +40,7 @@
 }
 .demo-board-tabs small {
   color: var(--color-muted);
-  font-size: max(.68rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .demo-inline-form {
   display: flex;
@@ -57,7 +57,7 @@
   background: var(--color-card);
   color: var(--color-ink);
   font: inherit;
-  font-size: max(.72rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .demo-inline-form button, .demo-tool-panel__head > button, .demo-tool-panel > button {
   min-height: var(--btn-h-md);
@@ -65,7 +65,7 @@
   border: 1px solid var(--color-ink);
   background: transparent;
   color: var(--color-ink);
-  font-size: max(.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
 }
@@ -81,7 +81,7 @@
 .demo-inline-form > span {
   align-self: center;
   color: var(--color-muted);
-  font-size: max(.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   white-space: nowrap;
 }
 .demo-board-tabs {
@@ -112,21 +112,20 @@
 .board-tile__body h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: var(--type-lg);
   font-weight: 600;
   letter-spacing: -.02em;
 }
 .board-tile__body p, .save-board__note {
   margin: 0;
   color: var(--color-muted);
-  font-size: max(.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 .board-tile__body .board-tile__kicker {
   color: var(--color-punch-text);
   font-weight: 500;
-  text-transform: uppercase;
 }
 .board-tile__body .board-tile__note {
   color: var(--color-ink);
@@ -144,7 +143,7 @@
   border: 0;
   background: transparent;
   color: var(--color-ink);
-  font-size: max(.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
 }
@@ -186,7 +185,7 @@
 }
 .demo-wrapped h2 {
   margin: .45rem 0 .7rem;
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-size: var(--type-section);
   line-height: .92;
 }
 .demo-wrapped p {
@@ -213,10 +212,8 @@
 .demo-wrapped__eyebrow {
   padding-bottom: .6rem;
   border-bottom: 2px solid currentColor;
-  font-size: max(.75rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
 }
 .demo-wrapped__card > strong,
 .demo-wrapped__card > span,
@@ -225,7 +222,6 @@
   font-family: var(--font-display);
   font-weight: 700;
   line-height: .9;
-  text-transform: uppercase;
 }
 .demo-wrapped__card > strong {
   margin-top: 1.5rem;
@@ -234,7 +230,7 @@
 }
 .demo-wrapped__card > span {
   margin-top: .8rem;
-  font-size: 1.5rem;
+  font-size: var(--type-section);
 }
 .demo-wrapped__stats {
   display: grid;
@@ -249,10 +245,10 @@
   padding-top: 1rem;
 }
 .demo-wrapped__stats b {
-  font-size: 1.45rem;
+  font-size: var(--type-section);
 }
 .demo-wrapped__stats small {
-  font-size: max(.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   line-height: 1.35;
 }
 .demo-wrapped__actions {
@@ -277,7 +273,7 @@
   min-height: 1.4em;
   margin-top: .65rem;
   color: var(--primary-ink);
-  font-size: max(.72rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 @media (max-width: 760px) {
   .demo-inline-form {

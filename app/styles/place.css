@@ -59,7 +59,7 @@
   padding: 0.2rem 0.5rem;
   background: var(--color-punch);
   color: var(--primary-ink);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -72,13 +72,13 @@
   line-height: 0.88;
 }
 .place-subhead {
-  font-size: 1.5rem;
+  font-size: var(--type-section);
   font-weight: 700;
 }
 
 .place-hero__area {
   margin: 0.5rem 0 0;
-  font-size: 0.95rem;
+  font-size: var(--type-sm);
   color: var(--photo-body);
 }
 .place-hero--typographic .place-hero__area {
@@ -95,7 +95,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
-  font-size: 0.9rem;
+  font-size: var(--type-sm);
   font-weight: 500;
   color: var(--color-muted);
 }
@@ -104,7 +104,7 @@
   margin: 1.25rem 0 0;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-line);
-  font-size: 1rem;
+  font-size: var(--type-base);
   line-height: 1.6;
 }
 
@@ -141,7 +141,7 @@
   display: inline-block;
   margin-top: 2.5rem;
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: var(--type-sm);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 0.2rem;
@@ -154,7 +154,7 @@
   align-items: center;
   gap: 0.25rem 1rem;
   margin-top: 0.75rem;
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
 }
 .get-there__label {
   color: var(--color-muted);
@@ -171,5 +171,5 @@
 .place-metro {
   margin-top: 0.4rem;
   color: var(--color-muted);
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
 }

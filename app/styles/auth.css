@@ -48,7 +48,7 @@
   min-height: 2.75rem;
   color: var(--auth-ink);
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: var(--type-title);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -57,10 +57,8 @@
 .auth-kicker, .auth-panel__heading p {
   margin: 0;
   color: var(--auth-metal-text);
-  font-size: max(.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
-  letter-spacing: .16em;
-  text-transform: uppercase;
 }
 .auth-intro h1 {
   max-width: 30rem;
@@ -70,19 +68,23 @@
   letter-spacing: -0.02em;
   font-weight: 500;
 }
-/* §20's second and third emphasis sites — /login and /onboarding — the same
-   single-phrase-in-a-headline shape as the front door, one per screen. */
-.auth-intro h1 em {
-  color: #ab6f44; /* copper: 3.6:1 on day paper, large display text */
+/* The intro is a photograph with the line set on it, both themes. */
+.auth-intro--photo { position: relative; isolation: isolate; overflow: hidden; }
+.auth-intro--photo > img { z-index: -2; object-fit: cover; }
+.auth-intro--photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(7, 22, 29, 0.88) 0%, rgba(7, 22, 29, 0.3) 55%, rgba(7, 22, 29, 0.5) 100%);
 }
-[data-theme="night"] .auth-intro h1 em {
-  color: var(--auth-metal);
-}
+.auth-intro--photo .auth-mark, .auth-intro--photo h1 { color: #fff; }
+.auth-intro--photo .auth-copy { color: rgba(255, 255, 255, 0.86); }
 .auth-copy {
   max-width: 27rem;
   margin: 0;
   color: var(--auth-muted);
-  font-size: .95rem;
+  font-size: var(--type-sm);
   line-height: 1.65;
 }
 .auth-panel {
@@ -97,7 +99,7 @@
 }
 .auth-panel__heading h2 {
   margin: .45rem 0 0;
-  font-size: clamp(1.3rem, 2.6vw, 2.08rem);
+  font-size: var(--type-title);
   line-height: .95;
   letter-spacing: -0.02em;
 }
@@ -108,7 +110,7 @@
   display: block;
   margin-bottom: .5rem;
   color: var(--auth-ink);
-  font-size: max(.74rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 .auth-input {
@@ -120,7 +122,7 @@
   background: var(--auth-paper);
   color: var(--auth-ink);
   font: inherit;
-  font-size: .9rem;
+  font-size: var(--type-sm);
 }
 /* No local focus override: the global ring applies. The border tint is a
    pointer-focus cue only. */
@@ -130,7 +132,7 @@
 .auth-input--code {
   text-align: center;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--type-section);
   font-weight: 600;
   letter-spacing: .28em;
 }
@@ -143,7 +145,7 @@
   border: 1px solid var(--auth-ink);
   border-radius: var(--radius-control);
   padding: .75rem 1rem;
-  font-size: .78rem;
+  font-size: var(--type-xs);
   font-weight: 700;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, transform 160ms ease;
@@ -169,10 +171,8 @@
   gap: .75rem;
   margin: 1.4rem 0;
   color: var(--auth-muted);
-  font-size: max(.62rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
 }
 .auth-divider span {
   height: 1px;
@@ -200,13 +200,13 @@
 }
 .auth-message, .auth-footnote {
   color: var(--auth-muted);
-  font-size: .76rem;
+  font-size: var(--type-xs);
   line-height: 1.5;
 }
 .auth-link {
   display: block;
   color: var(--auth-metal-text);
-  font-size: .76rem;
+  font-size: var(--type-xs);
   font-weight: 500;
   text-align: center;
   text-decoration: underline;
@@ -218,7 +218,7 @@
   padding: .7rem .8rem;
   background: color-mix(in srgb, var(--color-error) 8%, transparent);
   color: var(--color-error);
-  font-size: .76rem;
+  font-size: var(--type-xs);
   font-weight: 500;
   line-height: 1.45;
 }
@@ -233,7 +233,7 @@
 .auth-note {
   margin: 0.75rem 0 0;
   color: var(--auth-muted);
-  font-size: 0.82rem;
+  font-size: var(--type-sm);
   line-height: 1.5;
   text-align: center;
 }
@@ -260,10 +260,10 @@
   }
   .auth-intro h1 {
     margin-top: auto;
-    font-size: clamp(1.9rem, 8vw, 2.4rem);
+    font-size: var(--type-title);
   }
   .auth-copy {
-    font-size: .84rem;
+    font-size: var(--type-sm);
   }
   .auth-panel {
     padding: 2rem 1.25rem 2.5rem;
@@ -292,7 +292,7 @@
 }
 .error-panel h1 {
   margin: .6rem 0 .5rem;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-size: var(--type-title);
   letter-spacing: -0.02em;
 }
 .error-panel .auth-copy {

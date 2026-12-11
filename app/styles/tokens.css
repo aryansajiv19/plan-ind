@@ -1,8 +1,7 @@
 /* app/styles/tokens.css — Design tokens: the text floor, @theme, the night palette, radii, button padding. */
 
 /* ── Desktop text floor and page gutter ─────────────────────────────
-   Small sizes are written max(value, var(--type-floor)): 12px on every
-   screen. Phones had no floor, and the tab bar and chips fell to 10px.
+   Text sizes come from the --type-* scale below; the smallest is 12px.
    --page-gutter is the one side margin every rail shares. */
 :root {
   /* Read via var() only, so :root (Tailwind drops unused @theme vars). */
@@ -10,9 +9,15 @@
   /* App type scale (owner, 2026-10-01: some headings were poster-sized).
      Page title ~34px max, section head 24px max; the landing hero is the
      one place allowed to be big. */
-  --type-title: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+  /* The whole scale. Every font-size in app/styles uses one of these
+     (or a landing/reveal display clamp). Do not add a seventh step. */
+  --type-xs: 0.75rem;
+  --type-sm: 0.875rem;
+  --type-base: 1rem;
+  --type-lg: 1.125rem;
   --type-section: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  --type-floor: 0.75rem;
+  --type-title: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+  --type-floor: var(--type-xs);
   --page-gutter: 1rem;
 }
 @media (min-width: 641px) {
@@ -167,10 +172,12 @@
   --elevation-card: 0 1px 2px rgba(9, 28, 36, 0.08), 0 14px 32px rgba(9, 28, 36, 0.14);
   --radius-control: 12px;
   --radius-ring: 999px; /* avatars stay round */
-  --radius-thumb: 14px;
   --radius-panel: 18px;
-  --radius-pill: 999px;
-  --radius-hero: 22px;
+  /* Two radii only: 12 for controls, chips and thumbs; 18 for cards and
+     panels. The old names alias them so nothing renders a third shape. */
+  --radius-thumb: var(--radius-control);
+  --radius-pill: var(--radius-control);
+  --radius-hero: var(--radius-panel);
 }
 
 /* Colour belongs to a COMPONENT, never an instance: repeating content

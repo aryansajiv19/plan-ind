@@ -40,7 +40,7 @@ export default function RatingSection({
   return (
     <div className="mt-4 border-t border-line pt-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-bold uppercase tracking-wide text-muted">
+        <p className="text-sm font-semibold text-ink">
           Been? Rate it
         </p>
         {ratings.length > 0 && (

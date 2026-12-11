@@ -173,7 +173,7 @@ export default function DecidedPlan({
           {cat.code}
         </span>
         <div>
-          <p className="vote-kicker text-xs font-bold uppercase tracking-wide">
+          <p className="vote-kicker text-xs font-bold">
             Decided · you’re going
           </p>
           {/* A count says how many; faces say who. No "of N": the roster
@@ -218,7 +218,7 @@ export default function DecidedPlan({
 
       {/* When */}
       <div className="mt-4 border-t border-line pt-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-muted">When</p>
+        <p className="text-sm font-semibold text-ink">When</p>
         {plan.event_time && !editingTime ? (
           <>
           <div className="mt-1 flex items-center justify-between gap-3">

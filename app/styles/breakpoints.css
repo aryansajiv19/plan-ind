@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: 1rem;
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 
@@ -42,9 +42,6 @@
     margin-left: 0;
     height: 24svh;
     grid-template-rows: 1fr;
-  }
-  .cover__mosaic::after {
-    background: linear-gradient(180deg, var(--color-paper) 0%, transparent 30%);
   }
   .cover__tile:first-child { grid-column: auto; grid-row: auto; }
   .cover__tile:nth-child(n + 4) { display: none; }
@@ -107,7 +104,7 @@
     padding-inline: 0.75rem;
   }
   .home-logo {
-    font-size: 1.3rem;
+    font-size: var(--type-section);
   }
   .home-nav__link {
     display: none;
@@ -126,7 +123,7 @@
   .home-app-tab {
     min-width: 0;
     padding: 0.7rem 0.18rem;
-    font-size: max(0.62rem, var(--type-floor));
+    font-size: var(--type-xs);
   }
 }
 
@@ -136,7 +133,7 @@
   }
   .home-deck {
     margin-top: 1.5rem;
-    font-size: 0.97rem;
+    font-size: var(--type-base);
   }
   .home-actions {
     align-items: stretch;

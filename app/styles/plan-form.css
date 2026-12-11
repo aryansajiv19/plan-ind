@@ -36,7 +36,7 @@
 }
 .direct-plan-form__cancel {
   color: var(--color-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 0.2rem;
@@ -58,7 +58,7 @@
   border: 1px solid var(--color-line);
   background: transparent;
   color: var(--color-muted);
-  font-size: max(0.74rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
 }
@@ -93,7 +93,7 @@
   border: 1px solid var(--color-ink);
   background: var(--color-ink);
   color: var(--color-card);
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
 }
@@ -115,7 +115,7 @@
   border-bottom: 1px solid var(--color-line);
   background: transparent;
   color: var(--color-ink);
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
   text-align: left;
   cursor: pointer;
 }
@@ -125,12 +125,12 @@
 .plan-spot-search__empty {
   margin-top: 0.75rem;
   color: var(--color-muted);
-  font-size: max(0.74rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .plan-form__label {
   display: block;
   color: var(--color-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
   font-weight: 500;
   letter-spacing: 0.02em;
 }
@@ -160,7 +160,7 @@
   border: 1px solid var(--color-line);
   background: var(--color-paper);
   color: var(--color-ink);
-  font-size: 1rem;
+  font-size: var(--type-base);
 }
 /* <small> is the UA's "smaller" (0.8em); restated so the floor reaches it. */
 .plan-smart-search__bar button {
@@ -169,7 +169,7 @@
   border: 0;
   background: var(--primary-fill);
   color: var(--primary-ink);
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
   font-weight: 700;
   cursor: pointer;
   transition: transform var(--dur-press) var(--ease-settle);
@@ -184,13 +184,13 @@
 .plan-smart-search__error {
   margin-top: 0.65rem;
   color: var(--color-punch-text);
-  font-size: max(0.7rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 /* What the brief set, as one line of facts; a refusal note may follow. */
 .plan-smart-result {
   margin-top: 0.75rem;
   color: var(--color-muted);
-  font-size: max(0.75rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .plan-smart-result__facts {
   color: var(--color-ink);
@@ -217,7 +217,7 @@
   border: 0;
   background: transparent;
   color: var(--color-muted);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
 }
@@ -265,7 +265,7 @@
   border-radius: var(--radius-control);
   background: var(--color-card);
   color: var(--color-ink);
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease, color 150ms ease,
@@ -288,7 +288,7 @@
   border-radius: var(--radius-control);
   background: var(--color-card);
   color: var(--color-ink);
-  font-size: 1rem;
+  font-size: var(--type-base);
   font-weight: 600;
 }
 
@@ -309,7 +309,7 @@
   display: block;
   margin-top: 0.25rem;
   color: var(--color-muted);
-  font-size: max(0.7rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 
 .plan-custom-place__header > button,
@@ -319,7 +319,7 @@
   border-bottom: 1px solid var(--home-metal);
   background: transparent;
   color: var(--color-ink);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -337,7 +337,7 @@
 .plan-custom-place__error {
   margin-top: 0.6rem;
   color: var(--color-error);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 
 .plan-custom-place__editor {
@@ -360,7 +360,7 @@
 .plan-custom-place__editor label > span,
 .plan-custom-place__editor legend {
   color: var(--color-muted);
-  font-size: max(0.65rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 
@@ -373,7 +373,7 @@
   background: var(--color-card);
   color: var(--color-ink);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
 }
 
 .plan-custom-place__editor textarea {
@@ -395,7 +395,7 @@
   border-right-width: 0;
   background: transparent;
   color: var(--color-muted);
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   text-transform: capitalize;
   cursor: pointer;
 }
@@ -478,7 +478,7 @@
   align-self: flex-start;
   max-width: 100%;
   color: var(--color-punch-text);
-  font-size: max(0.66rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -502,13 +502,13 @@
 }
 .plan-deck__name {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: var(--type-section);
   font-weight: 700;
   line-height: 0.92;
 }
 .plan-deck__where {
   color: var(--color-muted);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
 }
 .plan-deck__band[data-photo] .plan-deck__where {
@@ -575,7 +575,7 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
   color: var(--color-muted);
-  font-size: max(0.65rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 
 .plan-constraints {
@@ -593,7 +593,7 @@
 
 .plan-constraints__heading small {
   color: var(--color-muted);
-  font-size: max(0.65rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .plan-constraints fieldset {
   min-width: 0;
@@ -604,7 +604,7 @@
   display: block;
   margin-bottom: 0.45rem;
   color: var(--color-muted);
-  font-size: max(0.65rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 
@@ -623,7 +623,7 @@
   border-right-width: 0;
   background: transparent;
   color: var(--color-muted);
-  font-size: max(0.63rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 650;
   cursor: pointer;
 }
@@ -649,7 +649,7 @@
   border-radius: 0;
   background: var(--color-card);
   color: var(--color-ink);
-  font-size: max(0.7rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .plan-location-fields fieldset:disabled {
   opacity: 0.38;
@@ -674,7 +674,7 @@
   background: var(--primary-fill);
   color: var(--primary-ink);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--type-base);
   font-weight: 700;
   cursor: pointer;
   transition: transform 260ms var(--ease-settle), box-shadow 150ms ease, opacity 150ms ease;
@@ -703,13 +703,13 @@
 .plan-form__error {
   margin-top: 0.8rem;
   color: var(--color-error);
-  font-size: 0.78rem;
+  font-size: var(--type-xs);
   font-weight: 600;
 }
 .plan-form__demo-note {
   margin-top: 0.75rem;
   color: var(--color-muted);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   line-height: 1.45;
 }
 .plan-form__demo-note a {
@@ -778,11 +778,11 @@
 }
 .kind-tile__label strong {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--type-section);
   font-weight: 500;
   line-height: 1.05;
 }
 .kind-tile__label span {
   color: var(--photo-body);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
 }

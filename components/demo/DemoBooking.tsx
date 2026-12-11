@@ -20,17 +20,17 @@ export default function DemoBooking({ winner, title, eventTime }: { winner: Spot
   return (
     <>
       <div className="mt-4 border-t border-line pt-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-muted">When</p>
+        <p className="text-sm font-semibold text-ink">When</p>
         <p className="mt-1 text-sm font-medium">{when}, Dubai time</p>
         <p className="mt-1 text-sm text-muted">29°C, clear, light breeze. Comfortable outdoors. <span className="text-xs">Sample forecast</span></p>
       </div>
 
       <div className="mt-4 border-t border-line pt-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-muted">Booking · sample, nothing is booked</p>
+        <p className="text-sm font-semibold text-ink">Booking · sample, nothing is booked</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {booking === "booked" ? (
             <>
-              <span className="vote-result__booked rounded-full bg-mint/15 px-3 py-1.5 text-sm font-bold text-mint">Booked by you</span>
+              <span className="vote-result__booked rounded-[var(--radius-control)] bg-mint/15 px-3 py-1.5 text-sm font-bold text-mint">Booked by you</span>
               <button type="button" onClick={() => setBooking("mine")} className={button}>Unmark booked</button>
             </>
           ) : booking === "mine" ? (

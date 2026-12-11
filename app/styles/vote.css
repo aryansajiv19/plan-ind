@@ -17,7 +17,7 @@
 
 /* The plan's title is the page's cover line. */
 .vote-shell h1 {
-  font-size: clamp(1.3rem, 2.6vw, 2.11rem);
+  font-size: var(--type-title);
   font-weight: 700;
   line-height: 0.92;
   letter-spacing: 0;
@@ -47,7 +47,7 @@
 }
 .vote-state__title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-size: var(--type-title);
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--color-ink);
@@ -56,7 +56,7 @@
 .vote-state__body {
   margin: 0.75rem auto 0;
   max-width: 34ch;
-  font-size: 0.95rem;
+  font-size: var(--type-sm);
   line-height: 1.5;
   color: var(--color-muted);
 }
@@ -88,7 +88,7 @@
 .invite-trust {
   margin: 0.9rem 0 0;
   color: var(--color-ink);
-  font-size: 1rem;
+  font-size: var(--type-base);
   font-weight: 600;
 }
 .invite-trust + .vote-state__note {
@@ -97,27 +97,25 @@
 .vote-state__note {
   margin: 0.75rem 0 0;
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: var(--type-sm);
 }
 
 .vote-round-label {
   margin-top: 0.75rem;
   color: var(--color-punch-text);
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .vote-plan-constraints {
   margin-top: 0.35rem;
   color: var(--color-muted);
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .vote-reopened {
   margin-top: 0.5rem;
   color: var(--color-ink);
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
   font-weight: 600;
 }
 
@@ -144,7 +142,7 @@
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-muted);
-  font-size: max(0.9rem, var(--type-floor));
+  font-size: var(--type-sm);
   font-weight: 600;
   cursor: pointer;
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
@@ -171,10 +169,8 @@
   min-height: 2.75rem;
   padding-inline: 0.5rem;
   color: var(--color-muted);
-  font-size: max(0.9rem, var(--type-floor));
+  font-size: var(--type-sm);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   transition: color 400ms var(--ease-settle);
 }
 .vote-pool-progress__final::before {
@@ -334,7 +330,7 @@
   border-radius: var(--radius-pill);
   background: var(--color-live);
   color: var(--color-paper);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 700;
   pointer-events: none;
   transition: opacity 180ms ease-out, transform 280ms var(--ease-spring);
@@ -369,10 +365,8 @@
   border: 1px solid var(--color-punch-text);
   background: var(--color-card);
   color: var(--color-punch-text);
-  font-size: max(0.58rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 /* What kind of place, in words; no hue (group hues are retired). */
@@ -387,10 +381,8 @@
 /* Leading is live state: the live accent, as text, no box. */
 .vote-option__leading {
   color: var(--color-live);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .vote-option h3 {
@@ -459,23 +451,14 @@
   }
 }
 .vote-option__name {
-  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-size: var(--type-title);
   line-height: 0.92;
 }
 .vote-option__where {
   margin-top: 0.3rem;
   color: var(--photo-body);
-  font-size: max(0.8rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
-}
-/* The winner's hairline, repeated over the band that covers the card's edge. */
-.vote-option--winner .vote-option__media::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  z-index: 3;
-  background: var(--color-punch);
 }
 /* "Selected" is your state: the live accent, not the outcome colour. */
 .vote-option__choice--selected {
@@ -492,7 +475,7 @@
   padding: 0.3rem 0.7rem;
   background: transparent;
   color: var(--color-ink);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
@@ -602,7 +585,7 @@
   min-height: 2.75rem;
   width: fit-content;
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
   cursor: pointer;
 }
@@ -628,7 +611,7 @@
   min-height: 2.75rem;
   padding-inline: 0.25rem;
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

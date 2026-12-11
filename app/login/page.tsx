@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { HERO_TILES } from "@/components/landing/heroTiles";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import AuthForm from "@/components/AuthForm";
@@ -34,31 +36,30 @@ export default async function LoginPage({
   return (
     <main className="auth-shell">
       <div className="auth-frame">
-        <section className="auth-intro" aria-labelledby="auth-title">
+        <section className="auth-intro auth-intro--photo" aria-labelledby="auth-title">
+          {/* A real Dubai night (licensed, credited on /credits), not an empty panel. */}
+          <Image src={HERO_TILES[0].photo} alt="" fill priority sizes="(min-width: 851px) 50vw, 100vw" />
           <Link href="/" className="auth-mark" aria-label="Dealt home">Dealt</Link>
           {planId ? (
             <>
-              <p className="auth-kicker">
-                {decided ? (host ? `${host}’s group has decided` : "The group has decided")
-                  : host ? `${host} wants your vote` : "A plan is waiting"}
-              </p>
               <h1 id="auth-title">
-                {planTitle
-                  ? <>{decided ? "Sign in to see" : "Sign in to vote on"}<br /><em>“{planTitle}”</em></>
-                  : <>Sign in to join<br /><em>this plan.</em></>}
+                {decided ? (host ? `${host}’s group has decided.` : "The group has decided.")
+                  : host ? `${host} wants your vote.` : "A plan is waiting for you."}
               </h1>
-              <p className="auth-copy">Continue with Google or get a code by email. It takes seconds, and you’ll land right back on the plan.</p>
+              <p className="auth-copy">
+                {planTitle ? `Sign in to ${decided ? "see" : "vote on"} “${planTitle}”. ` : ""}
+                Continue with Google or get a code by email, and you’ll land right back on the plan.
+              </p>
             </>
           ) : (
             <>
-              <p className="auth-kicker">Dubai, together</p>
-              <h1 id="auth-title">Plans happen<br /><em>together.</em></h1>
-              <p className="auth-copy">A calmer way to decide where the group is going next. Pick a feeling, share the shortlist, and let everyone choose.</p>
+              <h1 id="auth-title">Dubai plans, without the group chat.</h1>
+              <p className="auth-copy">Nine real places, three quick rounds, one plan. Start one, or join the one your friends sent you.</p>
             </>
           )}
         </section>
         <section className="auth-panel" aria-label="Sign in or create an account">
-          <div className="auth-panel__heading"><p>Welcome in</p><h2>Sign in or join</h2></div>
+          <div className="auth-panel__heading"><h2>Sign in or join</h2></div>
           <AuthForm pageError={pageError} next={next} />
         </section>
       </div>

@@ -31,7 +31,7 @@ export default function GettingThere({ plan, winner }: { plan: Pick<Plan, "origi
 
   return (
     <div className="mt-4 border-t border-line pt-4">
-      <p className="text-xs font-bold uppercase tracking-wide text-muted">Where</p>
+      <p className="text-sm font-semibold text-ink">Where</p>
       <p className="mt-1 text-sm">{winner.address ?? `${winner.area}, Dubai`}</p>
       {metro && <p className="mt-1 text-sm text-muted">{metro}</p>}
       {km != null && (

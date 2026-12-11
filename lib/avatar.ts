@@ -19,15 +19,7 @@ export function initialsOf(name: string): string {
   return letters.toUpperCase() || "?";
 }
 
-/**
- * A stable hue for a name. Hue only — saturation and lightness are fixed so
- * every avatar sits at the same weight against the ivory and obsidian grounds
- * and no single person's colour shouts louder than another's.
- *
- * This is deliberately NOT the live accent or champagne. Those two carry
- * meaning ("you and now", "the outcome"); avatar colour identifies a person
- * and must not read as state.
- */
+/** A stable number for a name: picks the same palette fill on every screen. */
 export function avatarHue(name: string): number {
   let hash = 0;
   for (let index = 0; index < name.length; index += 1) {
@@ -36,11 +28,18 @@ export function avatarHue(name: string): number {
   return hash % 360;
 }
 
-/** Inline style for an avatar chip. Kept here so the two callers cannot drift. */
+/**
+ * The owner's palette only (teal, copper, brown, sand): a rainbow of pastel
+ * hues read as a template. Text colour per fill keeps every pair >= 4.5:1.
+ */
+const AVATAR_FILLS = [
+  { background: "#0C657C", color: "#ffffff" },
+  { background: "#704121", color: "#ffffff" },
+  { background: "#AB6F44", color: "#1f1208" },
+  { background: "#d8c3a5", color: "#442816" },
+] as const;
+
+/** Inline style for an avatar chip. Kept here so the callers cannot drift. */
 export function avatarStyle(name: string): { background: string; color: string } {
-  const hue = avatarHue(name);
-  return {
-    background: `oklch(0.86 0.045 ${hue})`,
-    color: `oklch(0.34 0.06 ${hue})`,
-  };
+  return { ...AVATAR_FILLS[avatarHue(name) % AVATAR_FILLS.length] };
 }

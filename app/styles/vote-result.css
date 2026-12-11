@@ -50,7 +50,7 @@
      no-JavaScript render keeps. Real text either way: sharp at any device
      pixel ratio, where the canvas above it is a fixed 400x220 buffer
      stretched to the panel, roughly 5x on a retina phone. */
-  font-size: clamp(1.56rem, 4.55vw, 2.6rem);
+  font-size: var(--type-title);
   font-weight: 600;
   line-height: 1;
   text-align: center;
@@ -82,10 +82,8 @@
   border-radius: 999px;
   background: var(--primary-fill);
   color: var(--primary-ink);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   animation: lock-stamp 460ms var(--ease-settle) both;
 }
 @keyframes lock-stamp {
@@ -126,7 +124,7 @@
   border-radius: 50%;
   background: transparent;
   color: var(--color-punch-text);
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 
@@ -150,7 +148,7 @@
 .vote-action-hint {
   margin-top: 0.65rem;
   color: var(--color-muted);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   line-height: 1.45;
 }
 
@@ -162,7 +160,7 @@
 @media (min-width: 641px) {
   .vote-option__meta.text-xs,
   .vote-action-hint {
-    font-size: 0.8125rem;
+    font-size: var(--type-sm);
   }
   /* Decided: the reveal keeps its 42rem cap (uncapped, a name with no photo
      filled a 1100px x 600px card at 1440). The copy action sizes to its
@@ -180,7 +178,7 @@
 }
 .vote-rsvp-choices .vote-result__button {
   padding: 0.55rem 0.65rem;
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 /* R1: host-only delete. Quiet until armed; the armed state names the plan
    and its voters. Red is paired with the words, never the only signal. */
@@ -190,7 +188,7 @@
   column-gap: 1.25rem;
   align-items: center;
   margin-top: 1rem;
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
 }
 /* C5: edit before voting starts. Two fields and a save, on the round's own
    rail; the danger-free actions stay quiet like Delete's trigger. */
@@ -204,7 +202,7 @@
 .vote-edit label {
   display: grid;
   gap: 0.35rem;
-  font-size: max(0.75rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
 }
 .vote-edit input {
@@ -249,7 +247,7 @@
 .vote-edit__error {
   flex-basis: 100%;
   color: var(--color-error);
-  font-size: max(0.75rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .vote-delete button {
   min-height: 2.75rem;
@@ -292,13 +290,13 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.75rem;
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 .vote-carpool__seats select {
   min-height: 2.75rem;
   padding: 0 0.6rem;
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
 }
 
 @media (max-width: 640px) {
@@ -315,7 +313,7 @@
   }
   .vote-header h1 {
     max-width: 100%;
-    font-size: 1.65rem;
+    font-size: var(--type-title);
   }
   .vote-deadline {
     margin-left: auto;
@@ -347,7 +345,7 @@
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-muted);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   cursor: pointer;
 }
@@ -436,7 +434,7 @@
   align-items: center;
   gap: 0.5rem 0.9rem;
   color: var(--color-muted);
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
 }
 .route-map__origin button,
 .route-map > button,
@@ -447,7 +445,7 @@
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-ink);
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
   font-weight: 500;
   cursor: pointer;
   transition: background var(--dur-state) var(--ease-settle), transform var(--dur-press) var(--ease-spring);
@@ -540,7 +538,7 @@
   background: color-mix(in srgb, var(--color-punch) 6%, var(--color-card));
 }
 .tonight-panel h2 {
-  font-size: 1.6rem;
+  font-size: var(--type-title);
 }
 .tonight-panel dl {
   display: grid;
@@ -558,7 +556,7 @@
 }
 .tonight-panel__row dt {
   color: var(--color-muted);
-  font-size: max(0.8rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .tonight-panel__row dd {
   color: var(--color-ink);
@@ -582,7 +580,7 @@
 .vote-alone > p {
   margin-bottom: 0.6rem;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--type-section);
 }
 
 /* Share to story: a secondary action with a sand edge. */
@@ -612,7 +610,7 @@
 }
 .share-story > :not(button) {
   color: var(--color-muted);
-  font-size: max(0.8rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 
 .vote-live-paused {
@@ -621,7 +619,7 @@
   border-radius: var(--radius-pill);
   background: var(--color-accent-tint);
   color: var(--color-ink);
-  font-size: max(0.8rem, var(--type-floor));
+  font-size: var(--type-xs);
   justify-self: start;
 }
 
@@ -675,10 +673,8 @@
 .mini-map__district {
   fill: var(--map-ink);
   opacity: 0.55;
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: var(--type-xs);
   text-anchor: middle;
-  text-transform: uppercase;
   paint-order: stroke;
   stroke: var(--map-land);
   stroke-width: 3px;
@@ -723,7 +719,7 @@
 }
 .mini-map__label {
   fill: var(--map-ink);
-  font-size: 13px;
+  font-size: var(--type-sm);
   paint-order: stroke;
   stroke: var(--map-halo);
   stroke-width: 4px;
@@ -731,7 +727,7 @@
 .mini-map__label--venue {
   fill: var(--color-punch-text);
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: var(--type-lg);
 }
 .mini-map figcaption {
   display: flex;
@@ -740,7 +736,7 @@
   gap: 0.5rem 1rem;
   padding: 0.75rem 1rem;
   color: var(--color-muted);
-  font-size: max(0.85rem, var(--type-floor));
+  font-size: var(--type-sm);
 }
 .mini-map figcaption a {
   /* A 44px tap target that doesn't push the caption taller. */
@@ -785,13 +781,11 @@
 }
 .rate-game__kicker {
   color: var(--color-punch-text);
-  font-size: max(0.75rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .rate-game__place h3 {
-  font-size: 1.6rem;
+  font-size: var(--type-title);
 }
 .rate-game__area {
   color: var(--color-muted);
@@ -803,7 +797,7 @@
 .rate-game__ask {
   margin: 1rem 0 0.7rem;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--type-section);
 }
 .rate-game__buckets {
   display: grid;
@@ -824,7 +818,7 @@
   transition: transform var(--dur-press) var(--ease-spring), border-color var(--dur-state);
 }
 .rate-game__bucket span {
-  font-size: 2.2rem;
+  font-size: var(--type-title);
 }
 .rate-game__bucket:hover {
   border-color: var(--color-punch);
@@ -843,7 +837,7 @@
 .rate-game__or {
   color: var(--color-muted);
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: var(--type-section);
 }
 .rate-game__card {
   display: grid;
@@ -869,7 +863,7 @@
 }
 .rate-game__card strong {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: var(--type-lg);
 }
 .rate-game__chips {
   display: flex;
@@ -915,7 +909,7 @@
   animation: rate-score-pop 700ms var(--ease-spring) both;
 }
 .rate-game__score span {
-  font-size: 1.4rem;
+  font-size: var(--type-section);
   color: var(--color-muted);
 }
 @keyframes rate-step-in {
@@ -941,7 +935,7 @@
   color: var(--primary-ink);
   font-family: var(--font-body);
   font-style: normal;
-  font-size: 0.9rem;
+  font-size: var(--type-sm);
   vertical-align: middle;
 }
 .my-ranking__pending ul {
@@ -971,12 +965,12 @@
 .my-ranking__pending li span,
 .my-ranking__area {
   color: var(--color-muted);
-  font-size: max(0.8rem, var(--type-floor));
+  font-size: var(--type-xs);
 }
 .my-ranking__band h3 {
   margin: 1rem 0 0.4rem;
   color: var(--color-punch-text);
-  font-size: 1.2rem;
+  font-size: var(--type-lg);
 }
 .my-ranking__band ol {
   display: grid;
@@ -1010,7 +1004,7 @@
   border: 0;
   background: transparent;
   color: var(--color-muted);
-  font-size: 1.2rem;
+  font-size: var(--type-lg);
   cursor: pointer;
 }
 .went-here {
@@ -1072,7 +1066,7 @@
 }
 .route-journey__badge-text {
   fill: var(--primary-ink);
-  font-size: 11px;
+  font-size: var(--type-xs);
   font-weight: 700;
 }
 .route-journey__traveller {
@@ -1103,7 +1097,7 @@
   margin: 0;
   padding: 0 1rem 1rem 2.2rem;
   color: var(--color-ink);
-  font-size: max(0.9rem, var(--type-floor));
+  font-size: var(--type-sm);
 }
 @media (prefers-reduced-motion: reduce) {
   .route-journey__reveal {
@@ -1150,7 +1144,7 @@
   border-radius: 50%;
   background: var(--primary-fill);
   color: var(--primary-ink);
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
 }
 .route-journey__steps li[aria-current="step"] {
   color: var(--color-punch-text);

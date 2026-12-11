@@ -46,7 +46,7 @@
 }
 .wall-tile__name {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: var(--type-section);
   font-weight: 700;
   line-height: 0.95;
   text-wrap: balance;
@@ -54,14 +54,14 @@
 .wall-tile__meta {
   margin: 4px 0 0;
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .wall-tile__vibe {
   margin: 4px 0 0;
   color: var(--color-muted);
-  font-size: max(0.78rem, var(--type-floor));
+  font-size: var(--type-xs);
   line-height: 1.4;
   text-wrap: pretty;
 }
@@ -80,12 +80,12 @@
   padding: 18px;
 }
 .wall-tile--typographic .wall-tile__name {
-  font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem);
+  font-size: var(--type-title);
 }
 .wall-tile__code {
   margin-bottom: auto;
   color: var(--color-punch-text);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
 }
 /* Overlay chips describe WHAT HAPPENED — "Sara + 2 saved", "In Friday's
@@ -101,7 +101,7 @@
   border-radius: var(--radius-pill);
   background: rgba(14, 12, 14, 0.72);
   color: var(--photo-ink);
-  font-size: max(0.72rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 600;
 }
 .wall-tile__note--live {
@@ -135,7 +135,7 @@
   padding: 2.5rem 0;
   max-width: 44ch;
   color: var(--color-muted);
-  font-size: 0.92rem;
+  font-size: var(--type-sm);
   text-wrap: pretty;
 }
 

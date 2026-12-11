@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { HERO_TILES } from "@/components/landing/heroTiles";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getCurrentUser, planIdFromNext, safeNextPath } from "@/lib/auth";
@@ -30,15 +32,16 @@ export default async function OnboardingPage({
   return (
     <main className="auth-shell">
       <div className="auth-frame">
-        <section className="auth-intro" aria-labelledby="onboarding-title">
+        <section className="auth-intro auth-intro--photo" aria-labelledby="onboarding-title">
+          {/* A real Dubai night (licensed, credited on /credits), not an empty panel. */}
+          <Image src={HERO_TILES[0].photo} alt="" fill priority sizes="(min-width: 851px) 50vw, 100vw" />
           <Link href="/" className="auth-mark" aria-label="Dealt home">Dealt</Link>
-          <p className="auth-kicker">One quick detail</p>
-          <h1 id="onboarding-title">Suggestions that<br /><em>fit the group.</em></h1>
+          <h1 id="onboarding-title">Suggestions that fit the group.</h1>
           <p className="auth-copy">Some places in Dubai have an age requirement. Knowing your date of birth lets us leave those out instead of suggesting somewhere the group can&rsquo;t actually get into.</p>
-          {planTitle && <p className="auth-copy">Then straight on to <em>“{planTitle}”</em>.</p>}
+          {planTitle && <p className="auth-copy">Then straight on to “{planTitle}”.</p>}
         </section>
         <section className="auth-panel" aria-label="Add your date of birth">
-          <div className="auth-panel__heading"><p>Almost there</p><h2>When were you born?</h2></div>
+          <div className="auth-panel__heading"><h2>When were you born?</h2></div>
           <AgeForm next={next} suggestedName={suggestedName} />
         </section>
       </div>

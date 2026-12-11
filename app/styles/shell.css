@@ -19,7 +19,7 @@
 .home-appbar__hello {
   margin: 0.5rem 0 0;
   color: var(--color-muted);
-  font-size: 0.95rem;
+  font-size: var(--type-sm);
 }
 
 @media (max-width: 520px) {
@@ -176,7 +176,7 @@
   margin-left: -0.15rem; /* the initials stay whole: -0.4rem cut "MH" under "SC" */
   border: 1px solid var(--color-card);
   border-radius: 50%;
-  font-size: max(0.6rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -227,7 +227,7 @@
   display: grid;
   gap: 0.3rem;
   color: var(--color-muted);
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 .vote-seats__row {
@@ -243,7 +243,7 @@
   height: 1.75rem;
   border: 1px solid transparent;
   border-radius: 50%;
-  font-size: max(0.56rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 .vote-seat[data-open] > span[aria-hidden] {
@@ -256,7 +256,7 @@
 .vote-seats__summary {
   margin-top: 0.45rem;
   color: var(--color-muted);
-  font-size: max(0.68rem, var(--type-floor));
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 
@@ -342,7 +342,7 @@
   margin-top: 2.5rem;
   border-top: 1px solid var(--color-line);
   padding-top: 1rem;
-  font-size: 0.8rem;
+  font-size: var(--type-xs);
   font-weight: 500;
 }
 
@@ -359,11 +359,11 @@
 }
 .legal-page h1 {
   margin-top: 0.4rem;
-  font-size: clamp(1.3rem, 4.55vw, 2.27rem);
+  font-size: var(--type-title);
 }
 .legal-page h2 {
   margin-top: 2rem;
-  font-size: 1.15rem;
+  font-size: var(--type-lg);
 }
 .legal-page p {
   margin-top: 0.7rem;
@@ -375,7 +375,7 @@
   text-underline-offset: 0.2em;
 }
 .legal-page__date {
-  font-size: 0.85rem;
+  font-size: var(--type-sm);
 }
 .legal-page__notice {
   border: 1px solid var(--color-ink);
@@ -426,5 +426,5 @@
 }
 .credits-list li span {
   color: var(--color-muted);
-  font-size: max(0.82rem, var(--type-floor));
+  font-size: var(--type-sm);
 }

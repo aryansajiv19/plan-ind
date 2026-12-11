@@ -29,7 +29,7 @@ export default function WhenPoll({ planId, seatKey, roster }: { planId: string; 
 
   return (
     <section className="mt-4" aria-labelledby="when-poll-title">
-      <p id="when-poll-title" className="text-xs font-bold uppercase tracking-wide text-muted">Which times work for you?</p>
+      <p id="when-poll-title" className="text-sm font-semibold text-ink">Which times work for you?</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         {times.options.map((option, i) => {
           const seats = times.votes.filter((vote) => vote.option_id === option.id).map((vote) => vote.seat_key);

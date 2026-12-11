@@ -63,7 +63,7 @@ export default function SampleDecided({
 
         <div className="flex items-center gap-3">
           <div>
-            <p className="vote-kicker text-xs font-bold uppercase tracking-wide">Decided · you’re going</p>
+            <p className="vote-kicker text-xs font-bold">Decided · you’re going</p>
             <p className="mt-1 inline-flex items-center gap-2 text-sm text-muted">
               <span className="vote-face-stack" aria-hidden="true">
                 {finalVoters.map((name) => (
@@ -89,7 +89,7 @@ export default function SampleDecided({
         <DemoBooking winner={winner} title={title} eventTime={eventTime} />
 
         <div className="mt-4 border-t border-line pt-4">
-          <p className="text-xs font-bold uppercase tracking-wide text-muted">Who’s in and how they’re getting there · sample</p>
+          <p className="text-sm font-semibold text-ink">Who’s in and how they’re getting there · sample</p>
           <ul className="mt-2 grid gap-2 text-sm">
             {SAMPLE_WHOS_IN.map((person) => (
               <li key={person.name} className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export default function SampleDecided({
         <GettingThere plan={SAMPLE_START} winner={winner} />
 
         <details className="mt-4 border-t border-line pt-4">
-          <summary className="cursor-pointer text-xs font-medium uppercase tracking-wide text-muted">How the group got here</summary>
+          <summary className="cursor-pointer text-sm font-medium text-muted">How the group got here</summary>
           <ol className="mt-2 grid gap-1.5 text-sm">
             {finalists.map((id, index) => {
               const spot = pools[index].find((candidate) => candidate.id === id);
