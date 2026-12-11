@@ -14,7 +14,7 @@ export default function TermsPage() {
   const legal = getLegalConfig();
   return (
     <main className="legal-page">
-      <Link href="/" className="legal-page__back">Dealt</Link>
+      <Link href="/" className="legal-page__back inline-block min-w-11">Dealt</Link>
       <article>
         <h1>Terms of service</h1>
         <p className="legal-page__date">Effective 19 August 2026</p>
