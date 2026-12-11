@@ -75,13 +75,13 @@ export default function RoundActions({
           // so no "waiting" line contradicts it.
           stage === "final" && !hasCurrentSelection ? null : (
             <p className="flex-1 self-center text-sm font-medium text-muted">
-              {stage === "pool" ? "Waiting for the host to build the final shortlist" : "Waiting for the host to pick the winner"}
-              {movesOn ? `, or it moves on by itself ${movesOn}.` : "."}
+              {stage === "pool" ? "Waiting for everyone’s picks. The final opens once they’re all in" : "Waiting for everyone’s pick. The winner is chosen the moment the last one lands"}
+              {movesOn ? `, or ${movesOn} at the latest.` : "."}
               {hostNudgeHref && (
                 <>
                   {" "}
                   <a href={hostNudgeHref} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-4">
-                    Nudge the host
+                    Remind the group
                   </a>
                 </>
               )}
@@ -119,11 +119,11 @@ export default function RoundActions({
           : !isHost
             ? stage === "pool" && !allPoolsChosen
               ? `Round ${activePool} is set. Pick one in each round.`
-              : "Your picks are in. The host moves things along once everyone’s ready."
+              : "Your picks are in. It moves on by itself once everyone has picked."
             : stage === "pool" && activePool < poolCount
               ? `Round ${activePool} is set. Continue when you’re ready.`
               : stage === "pool"
-                ? "All rounds are set. Build the final shortlist when everyone has had a chance to vote."
+                ? "All rounds are set. It moves on by itself once everyone has picked, or build the shortlist now."
                 : "The final shortlist is ready. Choose the place the group should visit."}
       </p>
     </>

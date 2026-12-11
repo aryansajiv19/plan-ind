@@ -152,7 +152,7 @@ export default function VotePage() {
   if (stage === "gathering") return <Gathering plan={plan!} voterName={voterName} isHost={isHost} prefs={prefs} onDealt={() => void refetchPlan()} />;
 
   const {
-    voterCount, canEdit, roster, pickedThisRound, othersHere, winnerSpot, visibleSpots,
+    voterCount, canEdit, titleLocked, roster, pickedThisRound, othersHere, winnerSpot, visibleSpots,
     hasCurrentSelection, countFor, leaderId, agreement, poolsChosenByMe, allPoolsChosen,
   } = planView({
     votes, rsvps, ratings, presentNames, voterName, spots, planSpots, stage, activePool, poolCount, round, winnerId,
@@ -281,7 +281,7 @@ export default function VotePage() {
             planTitle={plan?.title ?? null}
           />
           {roster.length > 1 && <ShareActions title={plan?.title ?? null} />}
-          <HostPlanControls host={host} plan={plan} voterCount={voterCount} canEdit={canEdit} />
+          <HostPlanControls host={host} plan={plan} voterCount={voterCount} canEdit={canEdit} titleLocked={titleLocked} />
           </>
         ) : (
           winnerSpot && (

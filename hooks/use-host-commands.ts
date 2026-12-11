@@ -133,7 +133,7 @@ export function useHostCommands({
       }
       if (response.status === 404) { if (await planIsGone()) { setDeleted((d) => d ?? "remote"); return; } }
       setEditError(
-        payload.result === "voting_started" ? "Voting has started, so this plan can’t be edited."
+        payload.result === "voting_started" ? "Voting has started, so you can only move the close later."
           : payload.result === "invalid_title" ? "Give the plan a title."
             : payload.result === "invalid_deadline" ? "Pick a closing time in the future, within a year."
               : response.status === 403 ? "Only the person who started this plan can edit it."

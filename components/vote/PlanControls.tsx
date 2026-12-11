@@ -9,11 +9,14 @@ export function HostPlanControls({
   plan,
   voterCount,
   canEdit,
+  titleLocked,
 }: {
   host: HostCommands;
   plan: Plan | null;
   voterCount: number;
   canEdit: boolean;
+  /** Voting has started: only a later close can be saved (migration 101). */
+  titleLocked: boolean;
 }) {
   const { isHost, editing, setEditing, editPending, editError, setEditError, saveEdit, confirmDelete, setConfirmDelete, deciding, deletePlan } = host;
   return (
@@ -30,10 +33,10 @@ export function HostPlanControls({
         <form className="vote-edit" onSubmit={(event) => { event.preventDefault(); void saveEdit(); }}>
           <label>
             <span>Title</span>
-            <input value={editing.title} maxLength={60} onChange={(event) => setEditing({ ...editing, title: event.target.value })} />
+            <input value={editing.title} maxLength={60} disabled={titleLocked} onChange={(event) => setEditing({ ...editing, title: event.target.value })} />
           </label>
           <label>
-            <span>Voting closes, Dubai time</span>
+            <span>Voting closes, Dubai time{titleLocked ? " (you can only move it later now)" : ""}</span>
             <input type="datetime-local" value={editing.deadline} onChange={(event) => setEditing({ ...editing, deadline: event.target.value })} />
           </label>
           <div className="vote-edit__actions">
@@ -49,7 +52,7 @@ export function HostPlanControls({
         <div className="vote-delete">
           {isHost && canEdit && !editing && !confirmDelete && (
             <button type="button" onClick={() => { setEditError(null); setEditing({ title: plan!.title, deadline: plan!.deadline ? toDubaiInput(plan!.deadline) : "" }); }}>
-              Edit this plan
+              {titleLocked ? "Give the group more time" : "Edit this plan"}
             </button>
           )}
           {editError && !editing && <p role="alert" className="vote-edit__error">{editError}</p>}

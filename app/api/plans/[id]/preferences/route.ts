@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 // coordinates from its own list; this route only refuses what is off-list.
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const gate = await guard(request, "plan-command", "Sign in to answer.");
+  const gate = await guard(request, "plan-command", "Sign in to answer.", true);
   if (gate instanceof Response) return gate;
   const { supabase, body } = gate;
   const prefs = parsePrefs(body);

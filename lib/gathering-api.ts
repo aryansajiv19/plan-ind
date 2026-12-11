@@ -21,7 +21,7 @@ export function groupPrefsMissing(error: { code?: string } | null | undefined): 
 
 export const reply =(status: number, error: string) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 
-export async function guard(request: Request, scope: "plan-create" | "plan-command", signedInMessage: string):
+export async function guard(request: Request, scope: "plan-create" | "plan-command", signedInMessage: string, allowGuest = false):
   Promise<{ supabase: SupabaseClient; user: User; body: unknown } | Response> {
   let body: unknown;
   try {
@@ -35,7 +35,8 @@ export async function guard(request: Request, scope: "plan-create" | "plan-comma
   // signed-out caller sees 401, never a stray 429 (see /api/spots/deal).
   const [user, quota] = await Promise.all([sessionUser(supabase), consumeQuota(supabase, scope)]);
   if (user === "unavailable") return reply(503, AUTH_UNAVAILABLE_MESSAGE);
-  if (user === "signed-out" || user.is_anonymous) return reply(401, signedInMessage);
+  // A guest session may answer (the RPC checks it is a guest of THIS plan); it never hosts.
+  if (user === "signed-out" || (user.is_anonymous && !allowGuest)) return reply(401, signedInMessage);
   if (quota === "unavailable") {
     reportControlUnavailable(scope);
     return reply(503, CONTROL_UNAVAILABLE_MESSAGE);

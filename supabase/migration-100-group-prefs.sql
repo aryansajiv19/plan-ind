@@ -175,7 +175,8 @@ declare
   vibe_values text[] := '{}';
   avoid_values text[] := '{}';
 begin
-  if uid is null then
+  -- A permanent account, or an active guest of this very plan (099).
+  if uid is null or (not is_permanent_user() and not guest_may_act(p_plan_id)) then
     raise exception 'Sign in required' using errcode = '42501';
   end if;
   -- Take the plan row first (as 080 does) so a deal or a removal in flight
@@ -217,9 +218,10 @@ begin
     return jsonb_build_object('result', 'not_gathering');
   end if;
 
-  -- The name is the account's own profile name, never the request.
+  -- The name is the account's profile name or the guest's stored name, never the request.
   name_value := coalesce(
     nullif(clean_display_name((select pe.display_name from people pe where pe.auth_user_id = uid)), ''),
+    nullif(clean_display_name((select gs.display_name from guest_sessions gs where gs.user_id = uid)), ''),
     'Guest');
 
   insert into plan_preferences as pp (plan_id, user_id, voter_name, budget_cap, origin_value,

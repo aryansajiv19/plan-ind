@@ -116,8 +116,10 @@ export function planView<S extends { id: string }>({
   mine: Mine;
 }) {
   const voterCount = new Set(votes.map(seatKey)).size;
-  // Editable only before voting starts; the server enforces the same rule.
-  const canEdit = planOpen && stage === "pool" && votes.length === 0;
+  // Editable while voting (101); once anyone votes only the close may move,
+  // and only later. The server enforces the same rule.
+  const canEdit = planOpen && (stage === "pool" || stage === "final");
+  const titleLocked = stage === "final" || votes.length > 0;
   // Everyone the client can see on this plan, one seat per person, you first.
   const seats = new Map<string, Seat>();
   const seat = (row: PersonRow, you: boolean) => {
@@ -155,7 +157,7 @@ export function planView<S extends { id: string }>({
     .every((poolNumber) => poolsChosenByMe.has(poolNumber));
 
   return {
-    voterCount, canEdit, roster, pickedThisRound, othersHere, winnerSpot, visibleSpots,
+    voterCount, canEdit, titleLocked, roster, pickedThisRound, othersHere, winnerSpot, visibleSpots,
     hasCurrentSelection, countFor, leaderId, agreement, poolsChosenByMe, allPoolsChosen,
   };
 }
