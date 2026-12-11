@@ -106,7 +106,7 @@ async function readVoterCount(locator: import("@playwright/test").Locator): Prom
 // P2: a member who is not the host used to be told to wait after round one,
 // so the host alone picked two of the three finalists. Now each pick moves
 // them to the next round they haven't picked in, with no host action, and
-// "waiting for the host" appears only once every round has a pick. Its own
+// "waiting for everyone" appears only once every round has a pick. Its own
 // plan, so the exact counts in the test above stay exact.
 test("a signed-in friend picks in all three rounds without the host", async ({ page, context, baseURL }) => {
   test.skip(!ROUNDS_PLAN_ID, NO_FIXTURE_REASON);
@@ -120,7 +120,7 @@ test("a signed-in friend picks in all three rounds without the host", async ({ p
 
   await expect(roundLabel(1)).toBeVisible({ timeout: 20_000 });
   for (const round of [1, 2, 3]) {
-    await expect(page.getByText(/waiting for the host/i)).toHaveCount(0);
+    await expect(page.getByText(/waiting for everyone/i)).toHaveCount(0);
     const card = page.locator(".vote-options-grid .vote-option__choice").first();
     await card.click();
     // Rounds 1 and 2: the saved pick moves the page on by itself, which is
@@ -130,5 +130,5 @@ test("a signed-in friend picks in all three rounds without the host", async ({ p
     else await expect(card).toHaveAttribute("aria-pressed", "true");
   }
 
-  await expect(page.getByText(/waiting for the host to build the final shortlist/i)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText(/waiting for everyone’s picks/i)).toBeVisible({ timeout: 10_000 });
 });
