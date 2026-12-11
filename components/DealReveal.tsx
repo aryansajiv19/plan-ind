@@ -142,7 +142,7 @@ export default function DealReveal({
                           </>
                         ) : null}
                         <span className="pointer-events-none absolute inset-0 flex items-end bg-[image:var(--photo-scrim)] p-2 font-display text-sm leading-tight tracking-tight sm:p-3 sm:text-lg">
-                          <span className="line-clamp-3 min-w-0 [overflow-wrap:anywhere]">{card.name}</span>
+                          <span className="line-clamp-3 min-w-0 leading-[1.25] [overflow-wrap:anywhere]">{card.name}</span>
                         </span>
                       </span>
                       <span className="px-2.5 py-1.5">
