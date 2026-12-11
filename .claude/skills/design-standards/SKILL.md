@@ -29,14 +29,17 @@ retired. Do not restore them.
 2. **Blue and tan never carry text on the light ground.** Blue is 2.6:1 on white,
    tan 3.6:1. Blue is a tint or a fill with brown text; tan is a line. Text in
    those hues uses the deeper shades (`--color-live` `#4A6B8F`, `--color-muted`
-   `#6F5139`). State the measured ratio next to any token you change, in both
-   themes.
+   `#6F5139`). State the measured ratio next to any token you change.
 
-3. **Dark blocks need their own night shade.** Night's ground is brown, so a
-   brown block vanishes into it. Use `--color-block` (`#2A1707` at night).
+3. **One theme: white** (owner, 2026-12-11: "only white", "no dark theme").
+   No night palette, no toggle, no `[data-theme]` rules. Don't bring them back.
+   Dark blocks (footer, funnel, how-it-works) use `--color-block`.
 
-4. **Primary is brown by day, sand by night** (`--primary-fill`/`--primary-ink`).
-   A hard-coded brown button disappears at night.
+4. **Primary is brown with white text** (`--primary-fill`/`--primary-ink`).
+
+4a. **Moving parts earn attention** (owner, after the Reachwise template): the
+   landing shows the product working (toasts, the deal funnel, the radar).
+   Loops run only on screen and stand still under reduced motion.
 
 5. **Shapes**: pill for buttons and chips, 12px for fields and thumbs, 18px for
    cards, panels and photo frames. Avatars round.

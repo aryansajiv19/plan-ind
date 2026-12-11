@@ -53,6 +53,12 @@ export const viewport: Viewport = {
   themeColor: "#f2f2f2",
 };
 
+// Every page renders per request: proxy.ts issues a fresh CSP nonce on each
+// one, and a page prerendered at build time carries no nonce, so the browser
+// blocks all of its scripts. (The theme cookie read used to force this as a
+// side effect; with one theme it is said outright.)
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({
   children,
 }: Readonly<{

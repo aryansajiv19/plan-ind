@@ -41,21 +41,20 @@ which is a deliberate, restrained pulse, not a "system is online" light.
 > retired; do not restore them. Values and contrast live in
 > `app/styles/tokens.css`, measured when set.
 
-Two grounds, selected by the Dubai clock (`lib/dubai-phase.ts`,
-`components/ThemeSync.tsx`): day is the white ground with brown ink; night
-is the brown ground with white ink.
+One ground: white (owner, 2026-12-11, "only white"). No night theme and no
+toggle; the earlier day/night pair is retired and must not return.
 
-| Role | Token | Day | Night |
-|---|---|---|---|
-| Ground | `--color-paper` | `#F2F2F2` | `#3F230B` |
-| Surface | `--color-card` | `#FAFAF9` | `#4D2E14` |
-| Text | `--color-ink` | `#3F230B` | `#F2F2F2` |
-| Secondary text | `--color-muted` | `#6F5139` | `#DCC8B4` |
-| Lines and boundaries | `--color-line` | `#9F7652` | `#9F7652` |
-| Live / you / now | `--color-live` | `#4A6B8F` | `#7D9BBC` |
-| Accent fill (dots, icon tiles) | `--color-punch` | `#CE9963` | `#CE9963` |
-| Dark blocks (footer, tickets) | `--color-block` | `#3F230B` | `#2A1707` |
-| Primary button | `--primary-fill` / `--primary-ink` | brown / white | sand / brown |
+| Role | Token | Value |
+|---|---|---|
+| Ground | `--color-paper` | `#F2F2F2` |
+| Surface | `--color-card` | `#FAFAF9` |
+| Text | `--color-ink` | `#3F230B` |
+| Secondary text | `--color-muted` | `#6F5139` |
+| Lines and boundaries | `--color-line` | `#9F7652` |
+| Live / you / now | `--color-live` | `#4A6B8F` |
+| Accent fill (dots, icon tiles) | `--color-punch` | `#CE9963` |
+| Dark blocks (footer, tickets) | `--color-block` | `#3F230B` |
+| Primary button | `--primary-fill` / `--primary-ink` | brown / white |
 
 **Blue (2.6:1 on white) and tan (3.6:1) never carry text on the light
 ground.** Blue is a tint or a fill with brown text on it; tan is a line.
@@ -241,8 +240,8 @@ a typed name is everything the app knows about them.
 
 - Use motion purposefully: entrances, short repeated-element staggers,
   expansion/collapse, state transitions, and action feedback.
-- **Bounded ambient motion is permitted in the night ground, and only
-  there.** It must satisfy all four:
+- **Bounded ambient motion is permitted** (the radar sweep, the area
+  ticker). It must satisfy all four:
   - it is *light* — a sheen, a glow, a slow drift. Never bounce, never
     scale, never anything that moves layout;
   - its period is **6 seconds or longer**, so it reads as atmosphere

@@ -28,9 +28,8 @@ before using an App Router API you have not verified in this tree.
 4. **Always `removeChannel` on unmount.** Every Realtime subscription, filtered by
    `plan_id`. A leaked channel keeps firing into a dead component.
 
-5. **Theme is scoped, not global.** `.vote-experience--night` and
-   `.home-experience--night` redefine tokens for their subtree. New night styles
-   go under the right scope; they never redefine a token at `:root`.
+5. **One theme, set once.** White only (owner, 2026-12-11): tokens live in
+   `app/styles/tokens.css`; no component redefines them and no night styles exist.
 
 6. **Script-driven animation must check `prefers-reduced-motion` itself.** The
    global `transition-duration: 0.001ms` override cannot reach a

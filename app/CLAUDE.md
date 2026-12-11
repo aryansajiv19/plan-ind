@@ -36,8 +36,7 @@ Not hypotheticals — every one of these shipped a bug in this repo.
   global rule is `outline: 2px solid currentColor; outline-offset: -2px` —
   `currentColor`, because an ink ring inset into an ink-FILLED button is
   invisible, which is what every primary button had. Don't add a
-  per-component ring: the global one already wins in night and is identical
-  in day. Inline prose links are the only exception (`outline-offset: 1px`).
+  per-component ring: the global one already covers it. Inline prose links are the only exception (`outline-offset: 1px`).
 - **Define colours in `@theme` in `app/styles/tokens.css`, not per-component.** The
   old palette survived for weeks because `.home-experience` and
   `.vote-experience` each redefined every token locally, so any screen outside

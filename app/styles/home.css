@@ -32,7 +32,7 @@
   width: min(100% - 2rem, 72.5rem);
   min-height: 4rem;
   margin: 0.75rem auto 0;
-  padding: 0 0.5rem 0 1.125rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.125rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -346,7 +346,7 @@
   background: rgba(31, 17, 5, 0.35);
   backdrop-filter: blur(14px);
 }
-.cover__fact { display: flex; flex-direction: column-reverse; padding: 1rem 1.75rem; }
+.cover__fact { display: flex; flex-direction: column-reverse; gap: 0.45rem; padding: 1rem 1.75rem; }
 .cover__fact + .cover__fact { border-left: 1px solid rgba(255, 255, 255, 0.16); }
 .cover__fact dd { font-size: clamp(1.75rem, 2.6vw, 2.4rem); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
 .cover__fact dt { color: rgba(255, 255, 255, 0.74); font: 500 var(--type-xs) / 1.2 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -765,10 +765,10 @@
 @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
 
 /* ── Moving parts (components/landing/Interactive.tsx) ── */
-.cover__title mark { padding: 0 0.12em; border-radius: 0.14em; background: var(--color-punch); color: #3f230b; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cover__title mark { padding: 0.1em 0.12em; border-radius: 0.14em; background: var(--color-punch); color: #3f230b; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .hero-toasts { position: absolute; top: 7.5rem; right: clamp(1.25rem, 4vw, 3.5rem); z-index: 1; }
 .hero-toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem; border-radius: var(--radius-pill); background: rgba(250, 250, 249, 0.92); color: #3f230b; font-size: var(--type-sm); font-weight: 500; box-shadow: 0 12px 30px -12px rgba(31, 17, 5, 0.45); backdrop-filter: blur(10px); white-space: nowrap; }
-.hero-toast small { font: 500 0.625rem / 1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; color: #6f5139; }
+.hero-toast small { font: 500 0.75rem / 1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; color: #6f5139; }
 .hero-toast__dot { display: inline-block; width: 7px; height: 7px; margin-right: 0.5rem; border-radius: 50%; background: var(--color-punch); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-punch) 25%, transparent); }
 .hero-toast .hero-toast__dot { margin-right: 0; }
 @media (max-width: 760px) { .hero-toasts { display: none; } }
