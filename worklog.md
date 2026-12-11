@@ -287,3 +287,15 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
 - CI caught: overlapping fan text, fan overflow at 851px, hidden phone
   theme toggle. All fixed; baselines regenerated; live, no runtime errors.
 - Next: vote screens still get only the token pass, not the full treatment.
+
+## 2026-12-11 — Every page in the Oryvia system, owner's five colours
+
+- Owner: copy Oryvia's design ~95% (design only, not content), in their
+  palette #7D9BBC #F2F2F2 #CE9963 #9F7652 #3F230B; "sleek and chic, not
+  playful". Navy/teal retired; brown night ground with `--color-block`.
+- Pill buttons/chips, brown primary (sand at night), headings 500 and
+  nothing above 600, mono `.eyebrow` label on every page/section head,
+  dark footer with giant wordmark, place page as detail + sticky pass.
+- Standards doc colour/type sections and the design-standards skill were
+  stale (champagne, five-group hues): rewritten to what ships.
+- CI green, baselines regenerated, live; no runtime errors.
