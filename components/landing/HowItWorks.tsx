@@ -29,8 +29,8 @@ export default function HowItWorks() {
               const i = round * 3 + slot - 4;
               return (
                 <span key={spot.id} className="how__deal-card" style={{ "--r": `${i * 5}deg`, "--y": `${Math.abs(i) * 4}px` } as React.CSSProperties}>
-                  <small>Round {round + 1}</small>
-                  <b>{spot.name}</b>
+                  <VenuePhoto spot={spot} sizes="6rem" />
+                  {i === 4 && <b>{spot.name}</b>}
                 </span>
               );
             }))}

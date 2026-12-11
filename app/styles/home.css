@@ -511,13 +511,16 @@
   flex: none;
   width: 5.5rem;
   aspect-ratio: 3 / 4;
-  display: grid;
-  align-content: space-between;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
   padding: 0.45rem;
-  margin-left: -4rem;
+  margin-left: -4.6rem;
+  overflow: hidden;
+  border: 2px solid #f5f1ec;
   border-radius: var(--radius-control);
-  background: #f5f1ec;
-  color: #2a1709;
+  background: #174050;
+  color: #fff;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
   transform: translateY(var(--y)) rotate(var(--r));
   transform-origin: 50% 120%;
@@ -525,8 +528,8 @@
 }
 .how__deal-card:first-child { margin-left: 0; }
 .how__deal-card:hover { transform: translateY(calc(var(--y) - 0.75rem)) rotate(var(--r)); }
-.how__deal-card small { color: #8a5530; font-size: var(--type-xs); font-weight: 600; }
-.how__deal-card b { font-size: var(--type-xs); font-weight: 600; line-height: 1.15; }
+.how__deal-card img { object-fit: cover; }
+.how__deal-card b { position: relative; font-size: var(--type-xs); font-weight: 600; line-height: 1.15; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
 .how__picked {
   color: var(--color-muted);
 }
