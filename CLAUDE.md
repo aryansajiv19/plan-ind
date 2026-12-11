@@ -60,9 +60,12 @@ not after.
 - **RLS is membership-scoped.** Reads go through `plan_access`;
   `votes`/`rsvps`/`ratings` have no direct write policy — writes go through
   security-definer RPCs. Never add one.
-- **Identity is a permanent Supabase Auth account** — joining or voting on a
-  plan requires sign-in (owner decision 2026-09-25, migration 064). Age
-  comes from server-owned `member_ages`, never a request body or `user_metadata`.
+- **Identity is a permanent Supabase Auth account**, except a voter may be a
+  guest: an anonymous session bound to one plan (migration 099, live; shown only
+  with `NEXT_PUBLIC_GUEST_VOTING=on`). Guests vote, RSVP and answer group
+  questions; hosting, rating, Luna and everything else stay account-only. Age
+  comes from server-owned `member_ages` (a guest counts as 13), never a request
+  body or `user_metadata`.
 - **`status` is exactly `'open' | 'decided'`.**
 - **The publishable/anon key is public by design.** No service-role key exists;
   if one is ever added it is server-only. Nothing secret in `NEXT_PUBLIC_*`.
