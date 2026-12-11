@@ -265,3 +265,12 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
 - Docs: README (guests, stall-proof rounds, what's next), PRIORITIES rewritten
   with the owner's ten-minute switch-on list, privacy text (self-serve delete).
 - Turnstile already fails loudly after 12 s (the audit's claim was wrong).
+
+## 2026-12-11 — Renamed to Dealt; guest voting live
+
+- Product renamed Planind → **Dealt** (owner pick): wordmark, D icon, metadata,
+  share filenames, legal pages, README. Domain and internal storage keys unchanged.
+- Owner turned on anonymous sign-ins + CAPTCHA and set `NEXT_PUBLIC_GUEST_VOTING=on`.
+  Verified: auth settings `anonymous_users: true`; token-less sign-up `captcha_failed`;
+  production plan bundle renders the guest join card for signed-out visitors.
+- CI green on lane/rename-dealt (visual baselines regenerated), fast-forwarded to main.

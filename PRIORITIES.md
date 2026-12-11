@@ -28,8 +28,8 @@ The product is built end to end. What kept a real group from using it:
 
 | # | Where | Do |
 |---|---|---|
-| O1 | Supabase → Authentication | Anonymous sign-ins **ON** (guests need it; the old "turn it off" note is void) and CAPTCHA ON with the Turnstile secret |
-| O2 | Vercel → Environment | `NEXT_PUBLIC_GUEST_VOTING=on`, confirm `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, redeploy |
+| O1 | Supabase → Authentication | **Done 2026-12-11.** Anonymous sign-ins on; CAPTCHA verified (token-less sign-up returns `captcha_failed`) |
+| O2 | Vercel → Environment | **Done 2026-12-11.** `NEXT_PUBLIC_GUEST_VOTING=on`; live bundle compiles the guest card in |
 | O3 | Supabase → Authentication → Providers | Google (one-tap sign-in beats an emailed code) |
 | O4 | Google Cloud | Browser key (Maps JS + Routes, referrer-locked) and a Map ID → the styled route map |
 | O5 | Email provider (e.g. Resend) | An API key, if plan-moved emails are wanted; not built until then |
