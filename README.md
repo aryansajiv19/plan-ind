@@ -14,6 +14,7 @@ After a winner is chosen the plan continues into RSVPs, carpools, calendar invit
 
 ## Highlights
 
+- **Plans can't stall.** When a new pick completes a round for every member, the database pulls the close in (ten minutes for the pool rounds, three for the final). A `pg_cron` sweep moves any overdue plan on, so a plan finishes even if nobody keeps the page open.
 - **Votes are enforced by the database.** Every ballot goes through a PostgreSQL function; concurrent duplicate votes resolve to a single row, verified by race-condition tests.
 - **Search indexed for the slow case.** A trigram index cut venue searches that match nothing from 2.26 ms to 0.07 ms on a 5,082-venue benchmark dataset.
 - **Hardened external fetching.** Importing a venue from a user-supplied URL is protected against SSRF, including DNS rebinding.
@@ -23,7 +24,7 @@ After a winner is chosen the plan continues into RSVPs, carpools, calendar invit
 
 1. The host creates a plan with a budget, maximum drive and outing type.
 2. Nine venues are dealt into three rounds of three, filtered by those constraints and opening hours in Dubai time.
-3. Members open the shared link, sign in and vote. Each round produces a finalist, and a final round picks the winner.
+3. Members open the shared link and vote, either signed in or as a guest bound to that one plan. Each round produces a finalist, and a final round picks the winner. Once everyone is in, the round closes in minutes instead of waiting for the host.
 4. Presence and tallies stream to every participant through Supabase Realtime.
 5. The plan moves into coordination: attendance, drivers, calendar events, directions and weather.
 
@@ -61,7 +62,9 @@ The Next.js app reads plan data directly under row-level security and writes vot
 
 **Votes as database functions, not client writes.** A ballot must respect several rules at once: the round is open, the voter is a member, and they have not already voted. Encoding these in a PostgreSQL function makes them atomic under concurrency, at the cost of logic that lives outside the TypeScript codebase and needs its own database test suite.
 
-**Mandatory sign-in for voting.** Guest voting was originally allowed to reduce friction. Testing showed a private browsing window could cast a second ballot, so voting now requires an account. One vote per account was judged more important than zero-friction entry.
+**Guests, without double votes.** Guest voting was originally open. Testing showed that a private browsing window could cast a second ballot, so voting moved to accounts only. That cost real groups their friends, though: the vote sat six screens and an emailed code behind the link. Guests came back as anonymous sessions bound to a single plan. Each guest is gated by bot protection, capped at 20 per plan and expires after 14 days, and is treated as under 18, so adults-only plans refuse them. A guest who later signs in merges their ballots into the account through a one-time token. Each session still gets exactly one vote, enforced by the same unique index.
+
+**Closing a round when everyone is in.** Deciding the moment the last member votes would lock out friends who haven't opened the link yet. Waiting for the deadline leaves a finished group idle for hours. The vote function locks the plan row, so the ballots on one plan run one at a time. It also checks whether a *new* pick completed the round for every member, and if so moves the close to a short window ahead. Re-tapping or switching a pick never re-triggers it, so a host who then extends the deadline keeps the extension. The trade-off is that votes on a single plan are serialised, which costs nothing at group sizes.
 
 **Realtime through the database provider.** Live tallies needed push updates without running a separate WebSocket service. Supabase Realtime kept the architecture to one backend, with the trade-off of tighter coupling to the provider.
 
@@ -123,11 +126,11 @@ scripts/      Load testing, AI evaluation, data backfill
 docs/         Product flow, design standards, security, deployment
 ```
 
-## Future work
+## What's next
 
-- Server-side round deadlines, so rounds close on time without any participant online.
+- Email when a plan moves on (final round open, decided, time to rate). It needs a transactional email provider. Today an open tab gets a title change and an optional browser notification.
 - Live opening hours and routing from Google Places in place of the curated data.
-- Self-service account deletion from settings.
+- Photos for the catalogue places that are hidden until they have one.
 
 ---
 

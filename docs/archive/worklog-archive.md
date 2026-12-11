@@ -4799,3 +4799,65 @@ drop it, since the Google photo is credited and free of doubt. Estimate to "all 
 - **Demo:** /demo opens on the app's first screen with "See a sample vote",
   not the landing pitch; deck tiles get distinct covers or category art.
 
+
+## 2026-09-30 — Premium polish pass (lead + vote lane, merged)
+
+Owner brief: coherence, not a redesign. No features, palette, DB or voting changes.
+- **One name: Planind.** Metadata, manifest, OG cards, nav, footer, share text,
+  legal and error pages. D/03 retired (owner picked wordmark only); favicon is an
+  italic P on sand. Storage keys, `deal-three-theme` cookie, calendar UID, domain
+  and repo name unchanged on purpose.
+- **Composer:** no card around it (fill, radius, shadow gone); describe-the-night
+  is the one tinted surface; the UA fieldset border inside it reset.
+- **Describe the night** replaces "Luna" in the UI; the result is one line of what
+  the form took (`intentFacts`, lib/composer-intent.ts). Model and route unchanged.
+- **Vote card (lane V):** cuisine chip in words, one fact line (price, distance,
+  Leading), description/hours/metro/reasons behind "More"; unpicked cards recede;
+  the next-round button sticks above the phone tab bar once the round has a pick.
+- **Photo-less places:** CategoryArt prints the kind in the display serif instead
+  of the desert-moon scene (Discover was a wall of identical moons).
+- **Landing:** the sample group's faces under the hero CTAs. **Winner:** particles
+  700 ms; the demo's decided screen leads with when, booking, who's in, getting there.
+- Nav and wall notes solid (no backdrop blur). App CSS net -33 lines.
+- Open: the landing group line sits below the fold on phones (the mosaic comes
+  first there); docs/FRONTEND_DESIGN_STANDARDS.md colour/type tables are stale
+  (Newsreader, palette v3); two demo fixture sets spell Maya/Omar differently.
+
+## 2026-09-30 — Quiet refinement pass (reference-led: Beli, Apple Invites, Luma, Dorsia)
+
+Only screens that failed "would Beli or Apple need this box?"; vote, hero,
+composer, winner and nav left alone.
+- **Friends:** leaderboard and crew match are ranked rows on the page (hairlines,
+  numerals, your row tinted), not bordered panels of filled pills.
+- **Been:** 17 districts as a two-column list, no dashed boxes (~1,100px to ~450px
+  on a phone); every visit card alike; a plain upload target.
+- **Discover:** photo-less tiles are short printed bands; generic cuisines
+  (Restaurant, International, Regional, Multi) print the kind of night.
+- **Saved:** one filled action per screen; "Plan from this board" is an outline.
+- **Place page:** "Plan a night here" under the description; hero chip in words.
+- **Test:** lead-features route replay raced a sub-100 ms blank caption (failed on
+  main's code too, by time of day); it now asserts the reset to step 1 after the
+  run passes step 1, which fails without Replay (checked on production).
+
+
+## 2026-09-30 — Navigation and the last vibe-coded tells (impeccable critique, 20/40)
+
+- **Hero bug:** the landing hero now follows the theme (day paper and night navy),
+  so it no longer sits dark under a light nav. The day headline accent is copper
+  (3.7:1).
+- **Two actions, two names everywhere:** "Try the demo" (filled, /demo/vote) and
+  "Start a plan".
+- **Phones:** `--type-floor` is 0.75rem on every screen (tab labels were 9.9px).
+  The banner link and the mini-map link now have 44px targets.
+- **Tiles:** the category chip only shows over a real photo; before, it printed
+  over CategoryArt's own word.
+- **Folds (native `<details>`, `components/Fold.tsx`):**
+  - Friends list people first; the leaderboard and crew match fold behind one
+    line each.
+  - Been: "Your Dubai" folds; "Add to collection" folds per visit.
+  - Discover shows 24 places, then "Show more".
+- **Quieter:** one-line hero band, one sample banner instead of per-heading
+  suffixes, no-bounce press curve, 2px progress lines on no track, and
+  placeholder and caret colours from the palette.
+- Open: PRODUCT.md still says "Deal three" and describes Luna (report only).
+

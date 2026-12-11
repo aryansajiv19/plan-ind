@@ -109,69 +109,8 @@ ratings.
 
 ## Archived history
 
-`docs/archive/worklog-archive.md` holds everything before go-live (through
-the 2026-09-27 go-live checkpoint). Read it only when chasing *why*.
-
-## 2026-09-30 — Premium polish pass (lead + vote lane, merged)
-
-Owner brief: coherence, not a redesign. No features, palette, DB or voting changes.
-- **One name: Planind.** Metadata, manifest, OG cards, nav, footer, share text,
-  legal and error pages. D/03 retired (owner picked wordmark only); favicon is an
-  italic P on sand. Storage keys, `deal-three-theme` cookie, calendar UID, domain
-  and repo name unchanged on purpose.
-- **Composer:** no card around it (fill, radius, shadow gone); describe-the-night
-  is the one tinted surface; the UA fieldset border inside it reset.
-- **Describe the night** replaces "Luna" in the UI; the result is one line of what
-  the form took (`intentFacts`, lib/composer-intent.ts). Model and route unchanged.
-- **Vote card (lane V):** cuisine chip in words, one fact line (price, distance,
-  Leading), description/hours/metro/reasons behind "More"; unpicked cards recede;
-  the next-round button sticks above the phone tab bar once the round has a pick.
-- **Photo-less places:** CategoryArt prints the kind in the display serif instead
-  of the desert-moon scene (Discover was a wall of identical moons).
-- **Landing:** the sample group's faces under the hero CTAs. **Winner:** particles
-  700 ms; the demo's decided screen leads with when, booking, who's in, getting there.
-- Nav and wall notes solid (no backdrop blur). App CSS net -33 lines.
-- Open: the landing group line sits below the fold on phones (the mosaic comes
-  first there); docs/FRONTEND_DESIGN_STANDARDS.md colour/type tables are stale
-  (Newsreader, palette v3); two demo fixture sets spell Maya/Omar differently.
-
-## 2026-09-30 — Quiet refinement pass (reference-led: Beli, Apple Invites, Luma, Dorsia)
-
-Only screens that failed "would Beli or Apple need this box?"; vote, hero,
-composer, winner and nav left alone.
-- **Friends:** leaderboard and crew match are ranked rows on the page (hairlines,
-  numerals, your row tinted), not bordered panels of filled pills.
-- **Been:** 17 districts as a two-column list, no dashed boxes (~1,100px to ~450px
-  on a phone); every visit card alike; a plain upload target.
-- **Discover:** photo-less tiles are short printed bands; generic cuisines
-  (Restaurant, International, Regional, Multi) print the kind of night.
-- **Saved:** one filled action per screen; "Plan from this board" is an outline.
-- **Place page:** "Plan a night here" under the description; hero chip in words.
-- **Test:** lead-features route replay raced a sub-100 ms blank caption (failed on
-  main's code too, by time of day); it now asserts the reset to step 1 after the
-  run passes step 1, which fails without Replay (checked on production).
-
-
-## 2026-09-30 — Navigation and the last vibe-coded tells (impeccable critique, 20/40)
-
-- **Hero bug:** the landing hero now follows the theme (day paper and night navy),
-  so it no longer sits dark under a light nav. The day headline accent is copper
-  (3.7:1).
-- **Two actions, two names everywhere:** "Try the demo" (filled, /demo/vote) and
-  "Start a plan".
-- **Phones:** `--type-floor` is 0.75rem on every screen (tab labels were 9.9px).
-  The banner link and the mini-map link now have 44px targets.
-- **Tiles:** the category chip only shows over a real photo; before, it printed
-  over CategoryArt's own word.
-- **Folds (native `<details>`, `components/Fold.tsx`):**
-  - Friends list people first; the leaderboard and crew match fold behind one
-    line each.
-  - Been: "Your Dubai" folds; "Add to collection" folds per visit.
-  - Discover shows 24 places, then "Show more".
-- **Quieter:** one-line hero band, one sample banner instead of per-heading
-  suffixes, no-bounce press curve, 2px progress lines on no track, and
-  placeholder and caret colours from the palette.
-- Open: PRODUCT.md still says "Deal three" and describes Luna (report only).
+`docs/archive/worklog-archive.md` holds everything through the 2026-09-30
+polish passes. Read it only when chasing *why*.
 
 ## 2026-10-01 — Full UI audit after the owner found bugs by hand
 
@@ -297,3 +236,28 @@ group in minutes, not "flashy features". Lanes, integrated on lane/focus-integra
   anonymous sign-ins ON + CAPTCHA with the Turnstile secret; Vercel:
   `NEXT_PUBLIC_TURNSTILE_SITE_KEY`; `gh auth refresh -s workflow` for the guest-join
   CI step and E2E timeout.
+
+## 2026-12-11 — Finish line: a real group can get from link to place
+
+Owner brief: take it from "built" to "usable by real groups". Audit: 6 plans
+ever, 3 voters; CI green; zero Vercel runtime errors. The gaps were in the
+loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-papert-*.md`.
+- **101 (everyone voted):** `cast_plan_vote` locks the plan row (votes on a
+  plan serialise). When a pick completes the round for every member (2+), the
+  close comes in to 10 min (pools) / 3 min (final), once per stage
+  (`plans.closed_early_stage`), so no re-pick undoes a host's extension.
+  `edit_plan`: the host may move the close LATER after votes, pool or final.
+  `expire_due_plans` skips `gathering` (50 abandoned asked-first plans would
+  have starved every real deadline). `tests/everyone-voted.dbtest.ts` (11).
+- **100 fixed in place (unapplied):** guests answer group questions under
+  their stored name; plan row locked before the guest row (deadlock order).
+- **Security review** (subagent): safe to apply 099 → 100 → 101; Lows 1, 2, 4
+  fixed; L3 (vote spam slows one plan) recorded.
+- **UI:** "waiting on Sara, Omar" under the seats; waiting copy no longer
+  blames the host; "Give the group more time"; background-tab title + opt-in
+  browser notification when the plan moves on (`hooks/use-plan-alerts.ts`).
+- **Focus (owner):** leaderboards, crew match, personality and Wrapped show
+  only with data (a visit / a friend / three visits). Code and tables kept.
+- Docs: README (guests, stall-proof rounds, what's next), PRIORITIES rewritten
+  with the owner's ten-minute switch-on list, privacy text (self-serve delete).
+- Turnstile already fails loudly after 12 s (the audit's claim was wrong).
