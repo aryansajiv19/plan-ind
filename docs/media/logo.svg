@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" width="440" height="160" role="img" aria-label="Dealt">
+  <!-- The nav's mark: a brown tile with a sand dot, then the name set wide. -->
+  <rect x="24" y="32" width="96" height="96" rx="26" fill="#3f230b"/>
+  <circle cx="72" cy="80" r="15" fill="#ce9963"/>
+  <text x="152" y="102" fill="#3f230b" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="14">DEALT</text>
+  <text x="154" y="134" fill="#9f7652" font-family="'Geist Mono', 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="3">GROUP PLANS FOR DUBAI</text>
+</svg>

@@ -1,8 +1,23 @@
-# Dealt
+<p align="center">
+  <img src="docs/media/logo.svg" alt="Dealt" width="420">
+</p>
 
-A real-time group planning app for Dubai: the host sets constraints, the app shortlists venues, and the group votes through elimination rounds to a decision.
+<p align="center">
+  A real-time group planning app for Dubai: the host sets constraints, the app shortlists venues, and the group votes through elimination rounds to a decision.
+</p>
 
-[Live app](https://plan-ind.vercel.app) · [Demo, no account required](https://plan-ind.vercel.app/demo)
+<p align="center">
+  <a href="https://plan-ind.vercel.app"><b>Live app</b></a> ·
+  <a href="https://plan-ind.vercel.app/demo">Demo, no account required</a>
+</p>
+
+<p align="center">
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-3f230b">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-3f230b">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20Realtime-ce9963">
+  <img alt="Tailwind v4" src="https://img.shields.io/badge/Tailwind-v4-7d9bbc">
+  <img alt="Vercel" src="https://img.shields.io/badge/deployed-Vercel-9f7652">
+</p>
 
 https://github.com/user-attachments/assets/b4d43a6f-cfd2-4ab5-9c11-1d6dfedcd3f4
 
@@ -10,7 +25,9 @@ https://github.com/user-attachments/assets/b4d43a6f-cfd2-4ab5-9c11-1d6dfedcd3f4
 
 Most planning tools help once a group has already decided. Dealt targets the step before that, when a group chat has six suggestions and no decision. A host picks a budget, a travel radius and the kind of outing; the app deals nine venues from a curated Dubai catalogue, each with the reason it qualified, and participants vote live.
 
-After a winner is chosen the plan continues into RSVPs, carpools, calendar invites, directions, weather and post-visit ratings.
+After a winner is chosen the plan continues into RSVPs, carpools, calendar invites, directions (on an embedded Google map), weather and post-visit ratings.
+
+The front page shows the product working rather than describing it: a sample vote playing out in the hero, every catalogue place narrowing to nine, three, then one, and a radar of Dubai's areas. One white theme, in a five-colour Dubai palette.
 
 ## Highlights
 
