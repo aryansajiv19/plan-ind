@@ -116,33 +116,6 @@ ratings.
 `docs/archive/worklog-archive.md` holds everything through the 2026-09-30
 polish passes. Read it only when chasing *why*.
 
-## 2026-10-01 — Full UI audit after the owner found bugs by hand
-
-Owner: half the places had no image, text touched borders, the map was dots.
-Cause: pages were checked at one width and green CI was trusted; baselines had
-been regenerated from the broken screens.
-- **Bug scanner** (`tests/e2e/ui-scan.ts`, `ui-bugs.spec.ts`): fails on text
-  within 5px of its box edge, overlapping or cut text, text under 11.5px, broken
-  images, headings under the nav. Runs every public page, every sample-vote
-  step, a new account's six views and real voting/decided plans (CI only), at
-  1440/768/390, day and night. 750 findings became 0. Also run against live.
-  Endpoint contract tests in `endpoints.spec.ts`.
-- **Fixed:** decided panel padding (dropped in the 2026-09-30 polish pass), lock
-  chip over the art word, giant photo-less winner name, headings under the nav
-  (`scroll-padding-top` on html), double sign-in error, clipped category chips, a
-  mistyped plan link claiming "this link works".
-- **Type:** the device's system font (SF Pro / Roboto / Segoe), no italics, a
-  small scale (`--type-title` 34px, `--type-section` 24px); no web fonts load.
-- **Photos only** (owner decision): a curated place is listed or dealt only with
-  a photo_url or google_place_id (`REAL_PHOTO_FILTER`, `lib/venue-photo.ts`);
-  455 of 556 stay, every kind of night keeps at least 3. 101 places have no
-  source (migration 095's rows); 454 of the 455 still depend on Google's per-view
-  photo, which can fail on quota. Plans, visits and boards keep their places.
-- **Map:** a drawn Dubai basemap from OSM (coast, Palm, creek, roads, districts).
-- Open: source photos for the 101 hidden places; an empty family now 503s in
-  `readFamily` instead of "too few" (cannot happen today); PRODUCT.md is
-  gitignored (updated locally only).
-
 ## 2026-10-01 — Guest voting backend (lane/guest-vote), migration 099 STAGED
 
 Owner direction: voters no longer need an account. NOT applied anywhere; the
@@ -299,3 +272,23 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
 - Standards doc colour/type sections and the design-standards skill were
   stale (champagne, five-group hues): rewritten to what ships.
 - CI green, baselines regenerated, live; no runtime errors.
+
+## 2026-12-11 — Oryvia layout, live moving parts, white only, Google Maps
+
+- Owner: "you just recoloured it": landing rebuilt in Oryvia's own sections
+  (intro with framed photos, place cards, numbered list, FAQ, footer
+  columns), Geist + Geist Mono. After the Reachwise template ("capture
+  interest immediately"): hero toasts, the deal funnel (all → 9 → 3 → 1),
+  a Dubai radar, kinds-of-night columns. Loops only on screen; still
+  under reduced motion.
+- One theme: white. Dark mode, the toggle, ThemeSync and every night rule
+  deleted. Root layout now `force-dynamic` outright: the theme cookie read
+  had been what kept pages per-request, and a prerendered page has no CSP
+  nonce (CI caught /privacy and /terms with every script blocked).
+- Maps: Google's keyless embed (venue only, no referrer) on the place page
+  and the route; our SVG map, basemap data and its tests deleted. Privacy
+  page says so.
+- Vercel ignore step diffed HEAD^: a merge whose parent held the code read
+  as README-only and production skipped the build. Now diffs against
+  VERCEL_GIT_PREVIOUS_SHA (missing → build runs).
+- CI green after Geist metric fixes; baselines regenerated; live.
