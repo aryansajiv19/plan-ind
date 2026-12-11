@@ -101,6 +101,8 @@ export interface Plan {
   intelligence_model: string | null;
   /** 098 (staged): what the group deal used; null unless dealt from group preferences. */
   group_summary?: PlanGroupSummary | null;
+  /** 101: the stage whose close was pulled in once everyone voted (server bookkeeping). */
+  closed_early_stage?: PlanStage | null;
   created_at: string; // ISO timestamp
 }
 // NOTE: the host token hash is deliberately absent. It lives in

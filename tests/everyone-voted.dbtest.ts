@@ -131,7 +131,7 @@ describe("101 a round moves on once everyone has voted", { skip: SKIP }, () => {
     assert.equal(await psql(`select status || '/' || winner_spot_id from plans where id='${p.id}'`), `decided/${f1}`);
   });
 
-  test("a re-tap never re-triggers it: the host's extension after everyone voted stands", async () => {
+  test("once per stage: no re-tap, switch or re-pick undoes the host's extension", async () => {
     const p = await plan(2);
     const [host, b] = p.people;
     for (const u of p.people) await votePools(u, p);
@@ -139,6 +139,8 @@ describe("101 a round moves on once everyone has voted", { skip: SKIP }, () => {
     assert.equal(await as(host, `select edit_plan('${p.id}', null, null, now() + interval '5 hours')->>'result'`), "edited");
     assert.equal(await vote(b, p.id, p.pools[0][0], "pool", 1), "false", "same pick again");
     assert.equal(await vote(b, p.id, p.pools[0][1], "pool", 1), "false", "a switch");
+    await vote(b, p.id, p.pools[0][1], "pool", 1, false); // take it back...
+    assert.equal(await vote(b, p.id, p.pools[0][2], "pool", 1), "false", "...and pick again");
     assert.equal(await psql(`select deadline > now() + interval '4 hours' from plans where id='${p.id}'`), "t");
   });
 

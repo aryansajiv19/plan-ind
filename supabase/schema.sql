@@ -9188,6 +9188,9 @@ grant execute on function start_group_plan(uuid, uuid[], jsonb) to authenticated
 -- ── Migration 101: a round moves on once everyone has voted ──────────────
 
 
+-- The stage whose close was already pulled in; internal, no client grant.
+alter table plans add column if not exists closed_early_stage text;
+
 -- Every member of the plan (at least two) has a pick in every round of p_phase.
 create or replace function plan_everyone_voted(p_plan_id uuid, p_phase text, p_pool_count integer)
 returns boolean language sql stable security definer set search_path = public, pg_temp as $$
@@ -9214,7 +9217,6 @@ declare
     (select gs.display_name from guest_sessions gs where gs.user_id = auth.uid()), p_voter_name));
   caller uuid := auth.uid();
   everyone boolean := false;
-  fresh boolean := false;
   window_len interval;
 begin
   -- 101: plan row first, then (inside guest_may_act) the guest row -- the
@@ -9266,15 +9268,17 @@ begin
     values (p_plan_id, p_spot_id, clean_name, true, p_phase, p_pool_number, p_participant_token_hash, caller)
     on conflict (plan_id, user_id, phase, pool_number) where user_id is not null
       do update set spot_id = excluded.spot_id, voter_name = excluded.voter_name,
-                    value = true, participant_token_hash = excluded.participant_token_hash
-    returning (xmax = 0) into fresh; -- true for an insert, false for a re-tap or switch
+                    value = true, participant_token_hash = excluded.participant_token_hash;
 
-    -- 101: a new pick that completes the round for everyone pulls the close in.
-    if fresh then
+    -- 101: the pick that completes the round for everyone pulls the close
+    -- in, once per stage.
+    if target.closed_early_stage is distinct from p_phase then
       everyone := plan_everyone_voted(p_plan_id, p_phase, target.pool_count);
       window_len := case when p_phase = 'final' then interval '3 minutes' else interval '10 minutes' end;
-      if everyone and (target.deadline is null or target.deadline > now() + window_len) then
-        update plans set deadline = now() + window_len where id = p_plan_id;
+      if everyone then
+        update plans set closed_early_stage = p_phase,
+          deadline = case when deadline is null or deadline > now() + window_len then now() + window_len else deadline end
+        where id = p_plan_id;
       end if;
     end if;
   else
