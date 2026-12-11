@@ -31,20 +31,12 @@
 }
 
 @media (max-width: 850px) {
-  /* A phone stacks the cover: the line and the action first, so both are on
-     the first screen, then a strip of three photos. */
-  .home-hero {
-    min-height: 0;
-    grid-template-rows: auto auto;
-  }
-  .cover__mosaic {
-    grid-row: 2;
-    margin-left: 0;
-    height: 24svh;
-    grid-template-rows: 1fr;
-  }
-  .cover__tile:first-child { grid-column: auto; grid-row: auto; }
-  .cover__tile:nth-child(n + 4) { display: none; }
+  .cover__frame { min-height: 0; padding-top: 7rem; }
+  .cover__facts { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .cover__fact { padding: 0.8rem 1rem; }
+  .cover__fact:nth-child(3) { border-left: 0; }
+  .cover__fact:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .cover__live { width: 100%; }
   .home-nav {
     padding-bottom: 0.75rem;
   }
@@ -128,23 +120,10 @@
 }
 
 @media (max-width: 520px) {
-  .home-title__line {
-    white-space: normal;
-  }
-  .home-deck {
-    margin-top: 1.5rem;
-    font-size: var(--type-base);
-  }
-  .home-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .home-primary-cta {
-    width: 100%;
-  }
-  .home-secondary-cta {
-    text-align: center;
-  }
+  .cover__deck { font-size: var(--type-base); }
+  .cover__frame::before { background: linear-gradient(0deg, rgba(7, 22, 29, 0.82) 0%, rgba(7, 22, 29, 0.55) 60%, rgba(7, 22, 29, 0.35) 100%); }
+  .cover__actions { flex-direction: column; align-items: stretch; }
+  .home-primary-cta, .home-secondary-cta { justify-content: space-between; }
   .home-plan-section {
     width: min(100% - 1.5rem, 68rem);
     padding-block: 5.5rem;

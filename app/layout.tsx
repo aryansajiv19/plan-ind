@@ -1,8 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { Instrument_Serif } from "next/font/google";
 import ThemeSync from "@/components/ThemeSync";
 import { cookies } from "next/headers";
 import { THEME_COOKIE, readPreference, resolveGround } from "@/lib/dubai-phase";
 import "./globals.css";
+
+// The one web font: an italic serif for the accent phrase of a heading
+// (owner, 2026-12-11, Oryvia direction). Everything else is the system font.
+const accentSerif = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin"], variable: "--font-accent", display: "swap" });
 
 const DESCRIPTION = "Stop deciding, start doing. Pick a vibe, deal three spots, vote, let the app call it.";
 
@@ -67,7 +72,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-theme={ground}
-      className="h-full"
+      className={`h-full ${accentSerif.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <ThemeSync serverGround={ground} />

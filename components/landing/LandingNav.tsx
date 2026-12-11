@@ -18,12 +18,12 @@ function dubaiClock(now: Date): string {
 // app's tabs (open on /home), the Dubai clock, "Start a plan". Signed out, a
 // visitor has no app yet, so only the wordmark, the theme, "Sign in" and one
 // filled action: "Try the demo", or "Start a plan" once already in it.
-export default function LandingNav({ signedIn = false }: { signedIn?: boolean }) {
+export default function LandingNav({ signedIn = false, floating = false }: { signedIn?: boolean; floating?: boolean }) {
   const now = useMinuteClock(); // null during SSR, so the clock never mismatches
   const inDemo = usePathname()?.startsWith("/demo") ?? false;
   if (!signedIn) {
     return (
-      <header className="home-nav">
+      <header className={floating ? "home-nav home-nav--float" : "home-nav"}>
         <Link href="/" className="home-logo" aria-label="Dealt home">Dealt</Link>
         <div className="home-nav__right">
           <ThemeToggle />

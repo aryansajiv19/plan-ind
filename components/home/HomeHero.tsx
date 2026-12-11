@@ -1,66 +1,77 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import WeightRise from "@/components/WeightRise";
 import { HERO_TILES } from "@/components/landing/heroTiles";
 import { avatarStyle, initialsOf } from "@/lib/avatar";
 import { SAMPLE_FRIENDS, SAMPLE_VOTER } from "@/components/demo/sampleDecision";
 
-// The sample group from /demo/vote, mid-decision: friends deciding together on
-// the first screen. Labelled as sample data (house rule 1); no usage numbers.
+// The sample group from /demo/vote, mid-decision. Labelled as sample (house
+// rule 1); the facts strip states how the product works, never usage numbers.
 const SAMPLE_GROUP = [...SAMPLE_FRIENDS, SAMPLE_VOTER];
-const first = (name: string) => name.split(" ")[0];
-const GROUP_LINE = `${first(SAMPLE_FRIENDS[0])}, ${first(SAMPLE_FRIENDS[1])} + ${SAMPLE_GROUP.length - 2} deciding Thursday dinner · Round 2, 4 of ${SAMPLE_GROUP.length} voted`;
+const FACTS = [
+  ["9", "places dealt"],
+  ["3", "quick rounds"],
+  ["1", "plan, decided"],
+  ["0", "group chats"],
+] as const;
+
+function Arrow() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 /**
- * The cover: the line and the one action first, then a hand-picked set of our
- * own photographs (components/landing/heroTiles.ts). On a phone the words come
- * before the pictures, so the headline and "Try the demo" are on the first
- * screen; on a desktop the photos take the right half.
+ * The cover: one licensed Dubai photograph edge to edge in a rounded frame,
+ * the line set on it, the two actions, a glass strip of how it works, and a
+ * live-looking sample vote in the corner (Oryvia direction, owner 2026-12-11).
  */
 export default function HomeHero() {
   return (
-    <section id="top" className="home-hero" aria-labelledby="home-title">
-      <div className="home-hero__copy">
-        <h1 id="home-title" className="home-title" aria-label="Dubai plans without the group chat." data-ui-ok="tight display leading: lines are 0.95 apart on purpose; glyphs do not touch">
-          <span className="home-title__line home-title__line--one">Dubai plans,</span>
-          <span className="home-title__line home-title__line--two">without the</span>
-          <span className="home-title__line home-title__line--three">
-            {/* Only the last line rises: the weight change is the emphasis. */}
-            <strong><WeightRise delay={0.51}>group chat.</WeightRise></strong>
-          </span>
-        </h1>
+    <section id="top" className="cover" aria-labelledby="home-title">
+      <div className="cover__frame">
+        <Image src={HERO_TILES[0].photo} alt="" fill priority sizes="100vw" className="cover__photo" />
 
-        <p className="home-deck">
-          Dinner in DIFC or padel in Al Quoz. Set a budget, and the group picks from nine places in three quick rounds.
-        </p>
-
-        <div className="home-actions">
-          {/* The product without an email leads: /demo/vote plays the whole
-              journey on sample data, no account. Planning for real follows. */}
-          <Link href="/demo/vote" className="home-primary-cta">Try the demo</Link>
-          <a href="#plan-lab" className="home-secondary-cta">Start a plan</a>
+        <div className="cover__body">
+          <h1 id="home-title" className="cover__title">
+            Dubai plans, <span className="accent">without the group chat.</span>
+          </h1>
+          <p className="cover__deck">
+            Dinner in DIFC or padel in Al Quoz. Set a budget, and the group picks from nine real places in three quick rounds.
+          </p>
+          <div className="cover__actions">
+            {/* The product without an email leads: /demo/vote plays the whole journey on sample data. */}
+            <Link href="/demo/vote" className="home-primary-cta">
+              Try the demo <span className="cover__icon"><Arrow /></span>
+            </Link>
+            <a href="#plan-lab" className="home-secondary-cta">Start a plan</a>
+          </div>
         </div>
 
-        <Link href="/demo/vote" className="home-hero__group">
-          <span className="vote-face-stack" aria-hidden="true">
-            {SAMPLE_GROUP.map((name) => <span key={name} style={avatarStyle(name)}>{initialsOf(name)}</span>)}
-          </span>
-          <span><strong>Sample group</strong> · {GROUP_LINE}</span>
-        </Link>
-      </div>
+        <div className="cover__foot">
+          <dl className="cover__facts">
+            {FACTS.map(([value, label]) => (
+              <div key={label} className="cover__fact"><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
 
-      <div className="cover__mosaic" aria-hidden="true">
-        {HERO_TILES.map((tile, index) => (
-          <div key={tile.id} className="cover__tile">
-            {/* The first is the desktop LCP: fetched first, never lazy; the rest load lazily. */}
-            {/* The right half, three columns: the lead tile spans two (~34vw), the rest one (~17vw); a phone shows three across. */}
-            <Image src={tile.photo} alt="" fill sizes={index === 0 ? "34vw" : "(min-width: 851px) 17vw, 34vw"}
-              loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} />
-            <span className="cover__tile-name">{tile.name}</span>
-          </div>
-        ))}
+          <Link href="/demo/vote" className="cover__live" aria-label="Open the sample vote">
+            <span className="cover__live-photo">
+              <Image src={HERO_TILES[1].photo} alt="" fill sizes="5rem" />
+            </span>
+            <span className="cover__live-text">
+              <small>Sample vote · round 2</small>
+              <strong>Where are we eating Thursday?</strong>
+              <span className="cover__live-meta">
+                <span className="vote-face-stack" aria-hidden="true">
+                  {SAMPLE_GROUP.map((name) => <span key={name} style={avatarStyle(name)}>{initialsOf(name)}</span>)}
+                </span>
+                4 of {SAMPLE_GROUP.length} have picked
+              </span>
+            </span>
+          </Link>
+        </div>
       </div>
     </section>
   );

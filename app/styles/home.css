@@ -257,165 +257,140 @@
   }
 }
 
-/* ── The cover ─────────────────────────────────────────────────────
-   A cover line at poster scale and one action, beside six hand-picked
-   photographs (components/landing/heroTiles.ts). The cover takes the page's
-   own ground and ink in both themes. */
-.home-hero {
+/* ── The cover (Oryvia direction, owner 2026-12-11) ───────────────
+   One photograph edge to edge in a rounded frame, the line on it, a glass
+   facts strip and a sample vote card along the bottom. Text is white in
+   both themes: it always sits on the photo's shade. */
+.cover { padding: 0.75rem 0.75rem 0; }
+.cover__frame {
   position: relative;
   isolation: isolate;
-  min-height: min(calc(100svh - 4.5rem), 54rem);
-  display: grid;
-  grid-template-rows: 1fr;
-  /* The page's own ground and ink, so nav and cover are one surface in both
-     themes (a fixed navy here left a white nav over a navy cover by day). */
-  background: var(--color-paper);
-  color: var(--color-ink);
   overflow: hidden;
-}
-
-/* The mosaic owns the right half of the cover, edge to edge, no fade. */
-.cover__mosaic {
-  position: relative;
-  z-index: 0; /* its own stack: the fade and credits stay under the cover line */
-  grid-row: 1;
-  grid-column: 1;
-  margin-left: 50%;
+  min-height: min(calc(100svh - 0.75rem), 58rem);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: 3px;
+  align-content: end;
+  gap: clamp(2.5rem, 7vh, 4.5rem);
+  padding: 8rem clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: var(--radius-panel);
+  background: #0a1f28;
+  color: #fff;
 }
-.cover__tile {
-  position: relative;
-  overflow: hidden;
-  background: #174050;
-}
-.cover__tile:first-child { grid-column: span 2; grid-row: span 2; }
-.cover__tile-name {
-  position: absolute;
-  z-index: 1;
-  inset: auto 0.7rem 0.6rem auto;
-  max-width: calc(100% - 1.4rem);
-  color: var(--photo-body);
-  font-weight: 600;
-  font-size: var(--type-title);
-  line-height: 0.95;
-  text-align: right;
-}
-.cover__tile img {
-  object-fit: cover;
-}
-/* Each name sits on its own shade of the photo, legible on sand or sky. */
-.cover__tile::after {
+.cover__photo { z-index: -2; object-fit: cover; }
+.cover__frame::before {
   content: "";
   position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(0deg, rgba(7, 22, 29, 0.62), transparent);
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 22, 29, 0.78) 0%, rgba(7, 22, 29, 0.4) 45%, rgba(7, 22, 29, 0) 75%),
+    linear-gradient(0deg, rgba(7, 22, 29, 0.7) 0%, rgba(7, 22, 29, 0) 45%);
 }
-.home-hero__copy {
-  position: relative;
-  z-index: 1;
-  grid-row: 1;
-  grid-column: 1;
-  align-self: center;
-  width: min(100%, 64rem);
-  padding: clamp(2rem, 6vh, 4rem) var(--page-gutter) clamp(2.5rem, 7vh, 4.5rem);
-}
-
-.home-title {
-  margin-top: 0.6rem;
-  font-size: clamp(2.6rem, 5.4vw, 5.6rem);
+.cover__title {
+  max-width: 12ch;
+  font-size: clamp(3rem, 6.6vw, 6.25rem);
   font-weight: 600;
   line-height: 0.95;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
-
-/* The hero's entrance runs from first paint, in CSS. It used to wait for a
-   class set after hydration, which kept the whole hero, the page's LCP, at
-   opacity 0 until the JS had booted (LCP 9.6s on Lighthouse mobile). */
-.home-title__line {
-  display: block;
-  white-space: nowrap;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .home-title__line { animation: home-rise-line 850ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .home-title__line--one { animation-delay: 260ms; }
-  .home-title__line--two { animation-delay: 390ms; }
-  .home-title__line--three { animation-delay: 510ms; }
-}
-@keyframes home-rise-line { from { transform: translateY(1.15em); opacity: 0; } 60% { opacity: 1; } }
-
-/* Sand by night; by day the sand fill is 2.3:1 on paper, so the copper
-   line tone (3.7:1, large display text) carries the gold. */
-.home-title strong {
-  color: var(--color-line);
-  font-weight: 700;
-}
-[data-theme="night"] .home-title strong {
-  color: var(--color-punch);
-}
-
-.home-deck {
+.cover__title .accent { display: block; color: var(--color-punch); font-size: 1.08em; }
+.cover__deck {
   max-width: 34rem;
-  margin-top: 1.6rem;
-  color: var(--color-muted);
+  margin-top: 1.4rem;
+  color: rgba(255, 255, 255, 0.86);
   font-size: var(--type-lg);
   line-height: 1.5;
 }
-
-.home-actions {
-  margin-top: 1.9rem;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-}
-
-/* One line of the sample group mid-vote: faces first, so "friends deciding
-   together" reads on the first screen. */
-.home-hero__group {
-  margin-top: 1.5rem;
-  min-height: 2.75rem;
+.cover__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.home-primary-cta, .home-secondary-cta {
+  min-height: 3.25rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--color-muted);
-  font-size: var(--type-xs);
-  text-decoration: none;
-}
-.home-hero__group strong {
-  color: var(--color-ink);
-  font-weight: 500;
-}
-.home-hero__group:hover > span:last-child {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.home-primary-cta {
-  min-height: 3.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.8rem 1.6rem;
   border-radius: var(--radius-control);
-  background: var(--primary-fill);
-  color: var(--primary-ink);
   font-weight: 600;
   font-size: var(--type-base);
-  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.home-primary-cta {
+  gap: 1rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.25rem;
+  background: var(--color-punch);
+  color: #1f1208;
   transition: transform 260ms var(--ease-settle);
 }
-
+.cover__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #0f2a36;
+  color: #fff;
+}
 .home-secondary-cta {
-  padding: 0.75rem 0.25rem;
-  color: var(--color-ink);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--color-punch);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  padding: 0 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  color: #fff;
+}
+.cover__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.cover__facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-panel);
+  background: rgba(7, 22, 29, 0.35);
+  backdrop-filter: blur(14px);
+}
+.cover__fact { display: flex; flex-direction: column-reverse; padding: 1rem 1.75rem; }
+.cover__fact + .cover__fact { border-left: 1px solid rgba(255, 255, 255, 0.16); }
+.cover__fact dd { font-size: clamp(1.75rem, 2.6vw, 2.4rem); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.cover__fact dt { color: rgba(255, 255, 255, 0.74); font-size: var(--type-xs); }
+.cover__live {
+  width: min(100%, 23rem);
+  display: grid;
+  grid-template-columns: 4.75rem 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  border-radius: var(--radius-panel);
+  background: #f5f1ec;
+  color: #2a1709;
+  text-decoration: none;
+  box-shadow: var(--elevation-card);
+  transition: transform 260ms var(--ease-settle);
+}
+.cover__live:hover { transform: translateY(-2px); }
+.cover__live-photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-control); }
+.cover__live-photo img { object-fit: cover; }
+.cover__live-text { display: grid; gap: 0.2rem; }
+.cover__live small { color: #8a5530; font-size: var(--type-xs); font-weight: 600; }
+.cover__live strong { font-size: var(--type-sm); line-height: 1.3; }
+.cover__live-meta { display: flex; align-items: center; gap: 0.5rem; color: #6b5444; font-size: var(--type-xs); }
+
+/* The serif accent phrase of a heading: one per heading, never body copy. */
+.accent { font-family: var(--font-accent), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+/* On the landing the nav floats over the cover as a rounded glass bar. */
+.home-nav--float {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  width: min(100% - 3rem, 72rem);
+  padding: 0.45rem 0.45rem 0.45rem 1.25rem;
+  transform: translateX(-50%);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--elevation-card);
+}
+
+@media (max-width: 850px) {
+  .home-nav--float { top: 0.75rem; width: calc(100% - 1.5rem); padding-left: 1rem; }
+}
+@media (max-width: 520px) {
+  .home-nav--float .home-nav__right > :first-child { display: none; } /* the theme toggle: no room */
 }
 
 /* Real vote UI outside the vote page (LiveVoteLoop, HowItWorks): the vote
@@ -482,74 +457,79 @@
   color: var(--color-muted);
 }
 
-/* How it works (landing and /demo): three steps, each with a real UI crop. */
+/* How it works: a navy block on the page, the three steps inside it. */
 .how {
-  width: min(100% - 2 * var(--page-gutter), 76rem);
-  margin-inline: auto;
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid var(--color-line);
+  width: calc(100% - 1.5rem);
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 5rem);
+  border-radius: var(--radius-panel);
+  background: #0f2a36;
+  color: #fff;
 }
-/* Section heads sit in a souk-gold field, the magazine's section tabs. */
 .how h2,
 .home-plan-section h2,
 .home-wall-section h2 {
   max-width: none;
   margin-top: 0;
   color: var(--color-ink);
-  font-size: var(--type-title);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
   font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.035em;
 }
+.how h2, .how__step h3 { color: #fff; }
+.how .live-vote__meta { color: rgba(255, 255, 255, 0.7); }
+.how h2 .accent { color: var(--color-punch); }
 .how__note,
 .how__step > p {
   margin-top: 0.4rem;
-  color: var(--color-muted);
+  color: rgba(255, 255, 255, 0.72);
   font-size: var(--type-sm);
   line-height: 1.5;
 }
 .how__steps {
   display: grid;
   /* The live vote (the middle step) needs room for three cards. */
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr) minmax(0, 0.9fr);
   gap: clamp(1.25rem, 3vw, 2.5rem);
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   padding: 0;
   list-style: none;
 }
 .how__step h3 {
-  font-size: var(--type-title);
+  font-size: var(--type-section);
 }
 .how__deal,
 .how__card,
 .how__decided {
   margin-top: 1.1rem;
 }
-.how__deal,
-.how__deal-row {
-  display: grid;
-  gap: 3px;
+/* Nine cards fanned from one point, like a hand just dealt. */
+.how__deal {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 0 1rem;
 }
-.how__deal-row {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-/* A dealt place as a small listing: the name at the foot of a square. Too
-   small to carry a photo's credit, so no photo. */
 .how__deal-card {
+  flex: none;
+  width: 5.5rem;
+  aspect-ratio: 3 / 4;
   display: grid;
-  align-content: end;
-  gap: 0.15rem;
-  aspect-ratio: 1;
+  align-content: space-between;
   padding: 0.45rem;
-  background: var(--color-card);
-  font-size: var(--type-xs);
+  margin-left: -4rem;
+  border-radius: var(--radius-control);
+  background: #f5f1ec;
+  color: #2a1709;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transform: translateY(var(--y)) rotate(var(--r));
+  transform-origin: 50% 120%;
+  transition: transform 260ms var(--ease-settle);
 }
-.how__deal-card b {
-  font-weight: 600;
-  line-height: 1.05;
-}
-.how__deal-card span {
-  color: var(--color-muted);
-}
+.how__deal-card:first-child { margin-left: 0; }
+.how__deal-card:hover { transform: translateY(calc(var(--y) - 0.75rem)) rotate(var(--r)); }
+.how__deal-card small { color: #8a5530; font-size: var(--type-xs); font-weight: 600; }
+.how__deal-card b { font-size: var(--type-xs); font-weight: 600; line-height: 1.15; }
 .how__picked {
   color: var(--color-muted);
 }
@@ -561,7 +541,6 @@
   min-height: 15rem;
   padding: 1.1rem;
   overflow: hidden;
-  border: 2px solid var(--color-punch);
   border-radius: var(--radius-panel);
   background: var(--color-card);
   color: var(--photo-ink);
@@ -703,3 +682,5 @@
   font-weight: 600;
   text-decoration: none;
 }
+.home-plan-section h2 .accent, .home-wall-section h2 .accent { color: #8a5530; }
+[data-theme="night"] .home-plan-section h2 .accent, [data-theme="night"] .home-wall-section h2 .accent { color: var(--color-punch); }

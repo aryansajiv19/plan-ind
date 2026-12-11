@@ -271,7 +271,7 @@ export default function HomeExperience({
         </div>
       </header>
       ) : (
-        <LandingNav />
+        <LandingNav floating={demoMode && !fixtures} />
       )}
 
       {/* Every screen in the demo is invented people and history, so the label
@@ -308,7 +308,7 @@ export default function HomeExperience({
           a second big heading beside the form said the same thing again. */}
       <section id="plan-lab" className={`home-plan-section${demoMode && !fixtures ? "" : " home-plan-section--app"}`}>
         <div className="home-plan-section__intro">
-          {demoMode && !fixtures && <h2>What does the group feel like doing?</h2>}
+          {demoMode && !fixtures && <h2>What does the group <span className="accent">feel like doing?</span></h2>}
           <p className={`home-plan-steps__lede${demoMode && !fixtures ? " home-plan-steps__lede--pitch" : ""}`}>Pick a kind of night, pin a place if one is calling, and deal nine across three quick rounds.</p>
         </div>
 
@@ -329,7 +329,7 @@ export default function HomeExperience({
           and it is what the handoff asks for rather than padding the page. */}
       <section id="right-now" className="home-wall-section" aria-labelledby="right-now-title">
         <div className="home-plan-section__intro">
-          <h2 id="right-now-title">Somewhere to put on the list</h2>
+          <h2 id="right-now-title">Somewhere to put <span className="accent">on the list.</span></h2>
           {counts && (
             <p className="home-wall-counts">
               {counts.places} curated places{counts.categories ? ` across ${counts.categories} categories` : ""}, all in Dubai.

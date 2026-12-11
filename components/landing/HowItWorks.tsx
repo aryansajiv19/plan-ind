@@ -15,7 +15,7 @@ export default function HowItWorks() {
   return (
     <section id="how" className="how" aria-labelledby="how-title">
       <div className="how__intro">
-        <h2 id="how-title">From nine places to one plan</h2>
+        <h2 id="how-title">From nine places <span className="accent">to one plan.</span></h2>
         <p className="how__note">Shown with the sample group from the demo.</p>
       </div>
 
@@ -23,17 +23,17 @@ export default function HowItWorks() {
         <li className="how__step">
           <h3>Nine places, dealt</h3>
           <p>Pick a category, a budget and a distance. The nine fit all three, three to a round.</p>
+          {/* The nine as a dealt hand: fanned, one card per place, round on the corner. */}
           <div className="how__deal" aria-hidden="true">
-            {SAMPLE_POOLS.map((pool, round) => (
-              <div key={round} className="how__deal-row">
-                {pool.map((spot) => (
-                  <span key={spot.id} className="how__deal-card">
-                    <b>{spot.name}</b>
-                    <span>{spot.area}</span>
-                  </span>
-                ))}
-              </div>
-            ))}
+            {SAMPLE_POOLS.flatMap((pool, round) => pool.map((spot, slot) => {
+              const i = round * 3 + slot - 4;
+              return (
+                <span key={spot.id} className="how__deal-card" style={{ "--r": `${i * 5}deg`, "--y": `${Math.abs(i) * 4}px` } as React.CSSProperties}>
+                  <small>Round {round + 1}</small>
+                  <b>{spot.name}</b>
+                </span>
+              );
+            }))}
           </div>
         </li>
 
