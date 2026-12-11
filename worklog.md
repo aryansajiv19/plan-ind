@@ -274,3 +274,16 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
   Verified: auth settings `anonymous_users: true`; token-less sign-up `captcha_failed`;
   production plan bundle renders the guest join card for signed-out visitors.
 - CI green on lane/rename-dealt (visual baselines regenerated), fast-forwarded to main.
+
+## 2026-12-11 — Design pass (Oryvia direction) and Next 16.5.1
+
+- Owner: site "looks vibecoded"; reference Framer template Oryvia. Shipped:
+  six-step type scale + `--type-display`, two radii, no all-caps labels,
+  palette avatars; photo cover landing, floating glass nav on every page
+  (solid on phones: a backdrop-filter traps the fixed tab bar), Instrument
+  Serif italic accent phrase per headline (owner reversed the italic ban),
+  navy how-it-works with a photo "dealt hand", framed place hero.
+- Next 16.4.4 → 16.5.1: `npm audit` moderate (use-cache leaks, SVG bypass) → 0.
+- CI caught: overlapping fan text, fan overflow at 851px, hidden phone
+  theme toggle. All fixed; baselines regenerated; live, no runtime errors.
+- Next: vote screens still get only the token pass, not the full treatment.
