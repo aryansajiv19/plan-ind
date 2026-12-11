@@ -387,7 +387,7 @@
   .home-nav { padding-left: 1rem; }
 }
 @media (max-width: 520px) {
-  .home-nav--float .home-nav__right > :first-child { display: none; } /* the theme toggle: no room */
+  .home-nav--float .home-nav__right { gap: 0.35rem; }
 }
 
 /* Real vote UI outside the vote page (LiveVoteLoop, HowItWorks): the vote
