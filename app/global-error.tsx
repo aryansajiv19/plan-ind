@@ -2,7 +2,7 @@
 
 // SPECS.md §16.1: only fires when the ROOT layout itself throws, so it
 // replaces <html>/<body> entirely — it must supply both and cannot lean on
-// globals.css, the loaded fonts, or ThemeSync, since any of those could be
+// globals.css, or the loaded fonts, since any of those could be
 // what crashed. Plain inline styles, system fonts, no theming.
 export default function GlobalError({
   reset,

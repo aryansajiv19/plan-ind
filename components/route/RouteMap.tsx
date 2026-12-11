@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import DubaiMiniMap from "@/components/map/DubaiMiniMap";
-import RouteJourney from "@/components/map/RouteJourney";
+import GoogleMapEmbed from "@/components/map/GoogleMapEmbed";
 import { leaveBy, LEAVE_BY_SPARE_MIN, type MappableVenue } from "@/lib/directions";
 import type { Coordinates } from "@/lib/dubai-areas";
 import { loadMaps, onMapsAuthFailure, type MapsApi, type MapsMap, type MapsMarker, type MapsOverlay, type RoutesRoute } from "@/lib/maps-loader";
@@ -13,8 +12,8 @@ import { useLivePosition } from "@/hooks/use-live-position";
 // The decided plan's live route: Google's own steps (Routes library,
 // Route.computeRoutes) for transit, driving and walking, from the viewer's
 // live position, else where they said they're coming from, else the plan's
-// start. With no browser key, a refused key, or a failed call it shows the
-// lib/dubai-metro.ts estimate and our own SVG map (components/map) instead.
+// start. Until then (and with no browser key, a refused key, or a failed
+// call) it shows the lib/dubai-metro.ts estimate over Google's embedded map.
 //
 // Cost: nothing from Google loads until "Show the route" is tapped, and each
 // mode is computed once per ~100 m of a chosen origin, or ~1 km while
@@ -115,7 +114,6 @@ export default function RouteMap({ venue, planOrigin, eventTime = null }: { venu
   const result = requestKey ? results[requestKey] : undefined;
   const fallback = metroEstimate(origin, venue);
   const showFallback = !usable || result === "failed";
-  const ours = origin != null && venue.latitude != null && venue.longitude != null;
   const modeButtons = (
     <div role="group" aria-label="How you’re getting there" className="route-map__modes">
       {MODES.map(([value, label]) => (
@@ -149,33 +147,27 @@ export default function RouteMap({ venue, planOrigin, eventTime = null }: { venu
         </p>
       )}
 
-      {/* Our animated map leads whenever the route can be drawn. Google's exact
-          directions sit behind a button and always on Google's own map, since
-          Google's terms don't allow its routes on a non-Google map. */}
-      {ours ? (
-        <>
-          {modeButtons}
-          <RouteJourney venue={venue} origin={origin} mode={mode} />
-        </>
-      ) : showFallback && (
+      {/* The estimate over Google's map of the venue; Google's exact,
+          billed directions sit behind a button. */}
+      {showFallback && (
         <>
           {fallback && fallback.steps.length > 0 && (
             <ol className="route-map__steps">{fallback.steps.map((step) => <li key={step}>{step}</li>)}</ol>
           )}
           {fallback?.driveMin != null && <p className="route-map__total">≈ {fallback.driveMin} min drive (estimate)</p>}
-          <DubaiMiniMap venue={venue} />
         </>
       )}
+      {!shown && <GoogleMapEmbed venue={venue} />}
 
       {usable && !shown && (
         <button type="button" className="route-map__google" onClick={() => setShown(true)}>
-          {ours ? "Exact directions from Google" : "Show the route"}
+          Exact directions from Google
         </button>
       )}
 
       {usable && shown && (
         <>
-          {ours ? <p className="route-map__google-head">Exact directions from Google</p> : modeButtons}
+          {modeButtons}
           <div ref={canvas} className="route-map__canvas" style={{ minHeight: "18rem" }} />
           {result && result !== "failed" && (
             <>
@@ -184,7 +176,7 @@ export default function RouteMap({ venue, planOrigin, eventTime = null }: { venu
             </>
           )}
           {!result && origin && <p role="status">Finding the route…</p>}
-          {result === "failed" && <p role="status">Google couldn’t route this right now. The map above is our estimate.</p>}
+          {result === "failed" && <p role="status">Google couldn’t route this right now. The steps above are our estimate.</p>}
         </>
       )}
     </section>

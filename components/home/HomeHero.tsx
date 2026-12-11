@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HERO_TILES } from "@/components/landing/heroTiles";
+import { HeroToasts } from "@/components/landing/Interactive";
 import { avatarStyle, initialsOf } from "@/lib/avatar";
 import { SAMPLE_FRIENDS, SAMPLE_VOTER } from "@/components/demo/sampleDecision";
 
@@ -32,11 +33,12 @@ export default function HomeHero() {
     <section id="top" className="cover" aria-labelledby="home-title">
       <div className="cover__frame">
         <Image src={HERO_TILES[0].photo} alt="" fill priority sizes="100vw" className="cover__photo" />
+        <HeroToasts />
 
         <div className="cover__body">
           <p className="eyebrow eyebrow--glass">Dubai · group plans</p>
           <h1 id="home-title" className="cover__title">
-            Dubai plans, <span className="accent">without the group chat.</span>
+            Dubai plans, <span className="accent">without the <mark>group chat.</mark></span>
           </h1>
           <p className="cover__deck">
             Dinner in DIFC or padel in Al Quoz. Set a budget, and the group picks from nine real places in three quick rounds.

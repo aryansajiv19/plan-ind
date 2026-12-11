@@ -34,7 +34,7 @@ h3,
   border-radius: var(--radius-pill);
   background: var(--color-fill-quiet);
   color: var(--color-ink);
-  font: 500 var(--type-xs) / 1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  font: 500 var(--type-xs) / 1.2 var(--font-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -112,36 +112,13 @@ em {
   outline-offset: -2px;
 }
 
-/* Night's focus ring is two bands, because no single colour clears 3:1 on
-   every ground a control can sit on (navy card, sand fill, photo scrim):
-   light outside, ink inside, each band separating from the other. */
-[data-theme="night"] {
-  --ring-outer: #f2f2f2;
-  --ring-inner: #3f230b;
-}
-/* `:root[...]` is load-bearing: (0,3,0) beats the per-component
-   :focus-visible rules, so night's two-band ring replaces them. */
-:root[data-theme="night"] :focus-visible {
-  /* Transparent, not removed. In forced-colors / Windows High Contrast the
-     box-shadow below is dropped entirely, and a transparent outline is
-     re-coloured by the OS — so this line is the ring for exactly the users
-     most likely to need it. */
-  outline: 2px solid transparent;
-  outline-offset: -2px;
-  /* Inset (never clipped, follows the radius). It REPLACES box-shadow:
-     a surface that gains an outer shadow must append to it instead. */
-  box-shadow:
-    inset 0 0 0 2px var(--ring-outer),
-    inset 0 0 0 4px var(--ring-inner);
-}
-
 /* Text selection from the palette, not the browser's default blue. */
 ::selection {
   background: color-mix(in srgb, var(--color-punch) 35%, transparent);
   color: var(--color-ink);
 }
 /* Placeholders and the caret from the palette too: the browser's faint grey
-   placeholder was 4.4:1 on the night ground. */
+   placeholder failed contrast. */
 ::placeholder {
   color: var(--color-muted);
   opacity: 1;

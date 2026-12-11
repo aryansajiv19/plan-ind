@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif } from "next/font/google";
-import ThemeSync from "@/components/ThemeSync";
-import { cookies } from "next/headers";
-import { THEME_COOKIE, readPreference, resolveGround } from "@/lib/dubai-phase";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-// The one web font: an italic serif for the accent phrase of a heading
-// (owner, 2026-12-11, Oryvia direction). Everything else is the system font.
+// Oryvia's type (owner, 2026-12-11): a geometric sans for everything, a mono
+// for labels, and an italic serif for one accent phrase per heading.
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 const accentSerif = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin"], variable: "--font-accent", display: "swap" });
 
 const DESCRIPTION = "Stop deciding, start doing. Pick a vibe, deal three spots, vote, let the app call it.";
@@ -51,31 +50,20 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f1ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f2a36" },
-  ],
+  themeColor: "#f2f2f2",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Stamped server-side so the first paint is already the right ground: the
-  // Dubai clock (day until 17:00) unless a ground was chosen with the nav
-  // toggle, which lives in a cookie for exactly this reason. ThemeSync then
-  // handles the 17:00 turnover for a tab left open.
-  const ground = resolveGround(readPreference((await cookies()).get(THEME_COOKIE)?.value));
-
   return (
     <html
       lang="en"
-      data-theme={ground}
-      className={`h-full ${accentSerif.variable}`}
+      className={`h-full ${sans.variable} ${mono.variable} ${accentSerif.variable}`}
     >
       <body className="min-h-full flex flex-col">
-        <ThemeSync serverGround={ground} />
         <div className="relative z-10 flex flex-1 flex-col">{children}</div>
       </body>
     </html>

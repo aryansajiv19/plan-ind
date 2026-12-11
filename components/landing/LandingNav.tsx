@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { TAB_VIEWS, VIEW_LABELS } from "@/lib/home-views";
 import { dubaiMinuteOfDay } from "@/lib/dubai-phase";
 import { useMinuteClock } from "@/hooks/use-minute-clock";
-import ThemeToggle from "@/components/ThemeToggle";
+import { ArrowIcon } from "@/components/landing/LandingSections";
+
+const Tile = () => <span className="cover__icon"><ArrowIcon /></span>;
 
 // "Dubai · 7:42 pm", on the Dubai clock whatever the visitor's own zone.
 function dubaiClock(now: Date): string {
@@ -16,7 +18,7 @@ function dubaiClock(now: Date): string {
 
 // The shared top nav for every page outside /home's own. Signed in: the
 // app's tabs (open on /home), the Dubai clock, "Start a plan". Signed out, a
-// visitor has no app yet, so only the wordmark, the theme, "Sign in" and one
+// visitor has no app yet, so only the wordmark, "Sign in" and one
 // filled action: "Try the demo", or "Start a plan" once already in it.
 export default function LandingNav({ signedIn = false, floating = false }: { signedIn?: boolean; floating?: boolean }) {
   const now = useMinuteClock(); // null during SSR, so the clock never mismatches
@@ -25,12 +27,19 @@ export default function LandingNav({ signedIn = false, floating = false }: { sig
     return (
       <header className={floating ? "home-nav home-nav--float" : "home-nav"}>
         <Link href="/" className="home-logo" aria-label="Dealt home">Dealt</Link>
+        {floating && (
+          <nav className="home-nav__links" aria-label="On this page">
+            <a href="#how">How it works</a>
+            <a href="#right-now">Places</a>
+            <a href="#faq">FAQ</a>
+            <Link href="/demo">Demo</Link>
+          </nav>
+        )}
         <div className="home-nav__right">
-          <ThemeToggle />
           <Link href="/login" className="home-nav__login">Sign in</Link>
           {inDemo
-            ? <Link href="/#plan-lab" className="home-nav__signin">Start a plan</Link>
-            : <Link href="/demo/vote" className="home-nav__signin">Try the demo</Link>}
+            ? <Link href="/#plan-lab" className="home-nav__signin">Start a plan <Tile /></Link>
+            : <Link href="/demo/vote" className="home-nav__signin">Try the demo <Tile /></Link>}
         </div>
       </header>
     );
@@ -51,9 +60,8 @@ export default function LandingNav({ signedIn = false, floating = false }: { sig
 
       <div className="home-nav__right">
         {now && <span className="home-nav__clock">Dubai · {dubaiClock(now)}</span>}
-        <ThemeToggle />
         <Link href="/home" className="home-nav__signin">
-          Start a plan
+          Start a plan <Tile />
         </Link>
       </div>
     </header>

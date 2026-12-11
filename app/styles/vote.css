@@ -1,6 +1,6 @@
 /* app/styles/vote.css — Shared-plan voting: states, rounds, gravity, option cards, actions. */
 
-/* No local palette (it would beat [data-theme]); --vote-metal is an alias. */
+/* No local palette (it would beat the tokens); --vote-metal is an alias. */
 .vote-experience {
   --vote-metal: var(--color-punch);
   position: relative;

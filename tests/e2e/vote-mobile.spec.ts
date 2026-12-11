@@ -1,7 +1,6 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
 import { planIdFor, NO_FIXTURE_REASON } from "./fixture";
 import { signInAsMember } from "./local-stack";
-import { pinGround } from "./page-helpers";
 
 // The vote screen, on a phone.
 //
@@ -162,35 +161,5 @@ test.describe("the vote screen", () => {
         message: `controls under ${TOUCH_FLOOR}px`,
       })
       .toEqual([]);
-  });
-
-  test("keyboard focus draws the dark two-band ring", async ({ page, context, baseURL }) => {
-    await pinGround(page, baseURL!, "night");
-    await openVoteScreen(page, context, baseURL!);
-
-    // A REAL key press. SPECS.md §23.7 records that a scripted `.focus()`
-    // reports a false negative here — :focus-visible is a modality heuristic,
-    // so driving it programmatically does not prove what a keyboard user sees.
-    await page.keyboard.press("Tab");
-
-    const focused = await page.evaluate(() => {
-      const el = document.activeElement as HTMLElement | null;
-      if (!el || el === document.body) return null;
-      const cs = getComputedStyle(el);
-      return {
-        theme: document.documentElement.dataset.theme,
-        outlineColor: cs.outlineColor,
-        insetBands: (cs.boxShadow.match(/inset/g) ?? []).length,
-      };
-    });
-
-    expect(focused, "Tab moved focus to something").not.toBeNull();
-    // Dark supersedes the graphite outline with two inset bands. The outline
-    // stays present but transparent: forced-colors drops box-shadow entirely
-    // and re-colours the outline, so it is the ring for the users most likely
-    // to need it, and asserting it is transparent is asserting it is still there.
-    expect(focused!.theme).toBe("night");
-    expect(focused!.outlineColor).toBe("rgba(0, 0, 0, 0)");
-    expect(focused!.insetBands).toBe(2);
   });
 });

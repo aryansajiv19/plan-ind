@@ -103,56 +103,15 @@ test.describe("the decided sample plan", () => {
     await expect(page.locator(".winner-reveal__when")).not.toBeEmpty();
   });
 
-  test("draws the route with a badge per step, survives every mode, and replays", async ({ page }) => {
+  test("shows the way there on Google's map of the winner, with a way out to Google Maps", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await voteToWinner(page);
-
-    const route = page.locator("figure.route-journey");
-    await route.scrollIntoViewIfNeeded();
-    await expect(route).toBeVisible({ timeout: 20_000 });
-    const badges = route.locator(".route-journey__note");
-    const steps = route.locator(".route-journey__steps li");
-    await expect(badges).toHaveCount(await steps.count());
-    expect(await steps.count()).toBeGreaterThan(0);
-
-    const modes = page.getByRole("group", { name: "How you’re getting there" });
-    for (const mode of ["Drive", "Walk", "Metro", "Drive"]) {
-      await modes.getByRole("button", { name: mode }).click();
-      await expect(modes.getByRole("button", { name: mode })).toHaveAttribute("aria-pressed", "true");
-      await expect(badges).toHaveCount(await steps.count());
-      await page.waitForTimeout(400); // let the step timers fire into the new route
-    }
-    // Driving ends at the door: parking, or a drop-off.
-    await expect(steps.last()).toHaveText(/^(Park: .+|Drop off at the entrance)$/);
-
-    // Replay: the run starts again from step 1. Wait until it has moved past
-    // step 1 first, or a mode change's own restart would pass for a replay.
-    // (The caption's blank moment between runs is under 100 ms, too short to
-    // assert on reliably; the reset to 1 is the behaviour that matters.)
-    const now = route.locator(".route-journey__now");
-    await expect(now).toBeVisible({ timeout: 10_000 });
-    await expect(now.locator("span")).not.toHaveText("1", { timeout: 15_000 });
-    await route.getByRole("button", { name: "Replay" }).click();
-    await expect(now.locator("span")).toHaveText("1", { timeout: 5_000 });
+    const map = page.locator(".route-map figure.gmap");
+    await map.scrollIntoViewIfNeeded();
+    await expect(map.locator("iframe")).toHaveAttribute("title", /^Map: .+ on Google Maps$/, { timeout: 20_000 });
+    await expect(map.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\//);
     expect(errors).toEqual([]);
-  });
-
-  test("under reduced motion the whole route is simply shown: every badge, no caption", async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: "reduce" });
-    const page = await context.newPage();
-    try {
-      await voteToWinner(page);
-      const route = page.locator("figure.route-journey");
-      await route.scrollIntoViewIfNeeded();
-      const badges = route.locator(".route-journey__note");
-      await expect(badges.first()).toBeVisible({ timeout: 20_000 });
-      for (const badge of await badges.all()) await expect(badge).toBeVisible();
-      await page.waitForTimeout(1500);
-      await expect(route.locator(".route-journey__now")).toHaveCount(0);
-    } finally {
-      await context.close();
-    }
   });
 });
 

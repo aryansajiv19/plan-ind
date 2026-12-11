@@ -4,7 +4,7 @@ The route map (components/route/RouteMap.tsx) is a Google map painted in the
 app's desert-night palette. Google's terms allow our own look on a Google
 map; they don't allow Google routes on a non-Google map, which is why the
 route map stays Google underneath. Without these steps it shows Google's
-stock style; the place page always shows our own SVG map (DubaiMiniMap).
+stock style; the place page and the route show Google's keyless embed (GoogleMapEmbed).
 
 1. Google Cloud console → Google Maps Platform → **Map styles** → Create
    style → **Import JSON** → paste the JSON below → Save.

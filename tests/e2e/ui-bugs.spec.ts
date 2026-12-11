@@ -17,7 +17,7 @@ const VIEWPORTS = [
   { width: 768, height: 1024 },
   { width: 390, height: 844 },
 ];
-const THEMES = ["day", "night"] as const;
+const THEMES = ["day"] as const; // one theme: white (owner, 2026-12-11)
 
 const PAGES = [
   "/",
@@ -60,7 +60,6 @@ test.describe("ui bug scan", () => {
       test(`pages: ${tag}`, async ({ browser, baseURL }) => {
         test.setTimeout(180_000); // 15 pages, a real server
         const context = await browser.newContext({ viewport });
-        await context.addCookies([{ name: "deal-three-theme", value: theme, url: baseURL! }]);
         const page = await context.newPage();
         const problems: string[] = [];
         for (const path of PAGES) {
@@ -76,7 +75,6 @@ test.describe("ui bug scan", () => {
         test.skip(!canProvision(), "needs the local stack to mint an account");
         test.setTimeout(150_000);
         const context = await browser.newContext({ viewport });
-        await context.addCookies([{ name: "deal-three-theme", value: theme, url: baseURL! }]);
         const page = await context.newPage();
         const stamp = Date.now();
         const member = await signInAsMember(context, baseURL!, `Scan ${stamp}`);
@@ -137,7 +135,6 @@ test.describe("ui bug scan", () => {
         test.skip(!HAS_TURNSTILE_KEY, NO_KEY_REASON);
         test.setTimeout(120_000);
         const context = await browser.newContext({ viewport });
-        await context.addCookies([{ name: "deal-three-theme", value: theme, url: baseURL! }]);
         const problems: string[] = [];
         for (const refusal of REFUSALS) {
           const page = await context.newPage();
@@ -157,7 +154,6 @@ test.describe("ui bug scan", () => {
       test(`sample vote, every step: ${tag}`, async ({ browser, baseURL }) => {
         test.setTimeout(120_000);
         const context = await browser.newContext({ viewport });
-        await context.addCookies([{ name: "deal-three-theme", value: theme, url: baseURL! }]);
         const page = await context.newPage();
         const problems: string[] = [];
         const at = async (step: string) => { await settle(page); problems.push(...(await check(page, `${tag} /demo/vote ${step}`))); };

@@ -14,10 +14,11 @@ import PhotoWall, { type WallItem } from "@/components/PhotoWall";
 import HomeHero from "@/components/home/HomeHero";
 import LandingNav from "@/components/landing/LandingNav";
 import HowItWorks from "@/components/landing/HowItWorks";
+import { AreaTicker, Faq, LandingIntro, PlaceRow, Promises } from "@/components/landing/LandingSections";
+import { DealFunnel, DubaiRadar, KindColumns } from "@/components/landing/Interactive";
 import YourPlans, { type PlanSummary } from "@/components/home/YourPlans";
 import { TAB_VIEWS, VIEW_LABELS, WALL_SIZE, viewFromParam, type AppView } from "@/lib/home-views";
 import NearViewport from "@/components/home/NearViewport";
-import ThemeToggle from "@/components/ThemeToggle";
 import { greetingFor } from "@/lib/right-now";
 
 // The account tabs are most of this component's weight and the signed-out
@@ -257,7 +258,6 @@ export default function HomeExperience({
           <div className="home-nav__search" style={{ maxWidth: "18rem" }}>
             <ActionSearchBar age={age} onQuickAction={showView} />
           </div>
-          <ThemeToggle />
           <button type="button" className="home-nav__link" onClick={() => showView("plan")}>Start a plan</button>
           <button
             type="button"
@@ -303,7 +303,7 @@ export default function HomeExperience({
           {fixtures && <Link href="/demo/vote" className="home-appbar__sample">Try the vote</Link>}
         </section>
       )}
-      {demoMode ? !fixtures && <HowItWorks /> : <YourPlans plans={myPlans} unavailable={myPlansUnavailable} />}
+      {demoMode ? !fixtures && <><AreaTicker /><LandingIntro /><DealFunnel places={counts?.places ?? null} /><PlaceRow spots={spots} /><KindColumns /><HowItWorks /><DubaiRadar /><Promises /></> : <YourPlans plans={myPlans} unavailable={myPlansUnavailable} />}
 
       {/* Signed in, "What are we doing?" above is already the page's headline;
           a second big heading beside the form said the same thing again. */}
@@ -344,6 +344,7 @@ export default function HomeExperience({
           emptyMessage="No places in the catalog yet. Once spots are seeded they show up here, newest first."
         />
       </section>
+      {demoMode && !fixtures && <Faq />}
       </div>
       ) : (
         <div id="workspace">
@@ -380,13 +381,21 @@ export default function HomeExperience({
       )}
 
       <footer className="home-footer">
-        <span>Dealt · Made by Aryan Sajiv in Dubai</span>
-        <nav className="home-footer__links" aria-label="About Dealt">
+        <div className="home-footer__about">
+          <strong>Dealt</strong>
+          <span>Group plans for Dubai, decided in three rounds. Made by Aryan Sajiv in Dubai.</span>
+        </div>
+        <nav className="home-footer__links" aria-label="Product">
+          <small className="mono">Product</small>
+          <Link href="/demo/vote">Try the demo</Link>
+          <Link href="/login">Sign in</Link>
           <a href="https://github.com/aryansajiv19/plan-ind" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <nav className="home-footer__links" aria-label="About Dealt">
+          <small className="mono">Legal</small>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/credits">Photo credits</Link>
-          <a href="#top">Back to top</a>
         </nav>
         <p className="home-footer__mark" aria-hidden="true">Dealt</p>
       </footer>

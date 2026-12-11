@@ -1,14 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
-import { nearestStation } from "@/lib/dubai-metro";
 import { canProvision, SEEDED } from "./plan-factory";
 import { localAdmin } from "./local-stack";
 
-// /place/[id]: the venue map is OUR OWN (components/map/DubaiMiniMap.tsx,
-// wave 1c): an SVG of the Dubai Metro, the nearest station lit, the walk and
-// the venue pin, with "Open in Google Maps" for turn-by-turn. No Google
-// iframe and no key. The hours line reads the listing against the Dubai clock
-// (OpenStatus.tsx).
+// /place/[id]: the venue map is Google's own embed (components/map/
+// GoogleMapEmbed.tsx, owner 2026-12-11), with "Open in Google Maps" for
+// turn-by-turn. Only the venue goes in the frame's URL. The hours line reads
+// the listing against the Dubai clock (OpenStatus.tsx).
 //
 // The clock is FIXED per test (page.clock.setFixedTime), so "Closes in 20
 // min" is deterministic. Only Date is frozen; timers still run.
@@ -22,7 +20,7 @@ const dubai = (hhmm: string) => new Date(`2026-09-25T${hhmm}:00+04:00`);
 // the seed has no coordinates, and the map needs them.
 const AT = { latitude: 25.1925, longitude: 55.2625 };
 
-test("the map is ours: metro, the nearest station, the walk, the pin, and a way out to Google Maps", async ({ page }) => {
+test("the map is Google's, pinned on the venue's coordinates, with a way out to Google Maps", async ({ page }) => {
   const admin = localAdmin();
   const id = randomUUID();
   const { error } = await admin.from("spots").insert({
@@ -32,27 +30,21 @@ test("the map is ours: metro, the nearest station, the walk, the pin, and a way 
   if (error) throw new Error(`provisioning the map spot failed: ${error.message}`);
   try {
     await page.goto(`/place/${id}`);
-    const map = page.locator("figure.mini-map");
-    await expect(map).toBeVisible({ timeout: 20_000 });
-    const near = nearestStation(AT.latitude, AT.longitude)!;
-    await expect(map.getByRole("img")).toHaveAttribute("aria-label",
-      `Map: E2E Map Spot, ${near.walkMin} min walk from ${near.station.name} metro`);
-    await expect(map.locator("path.mini-map__pin")).toHaveCount(1);
-    await expect(map.locator("circle.mini-map__near")).toHaveCount(1);
-    await expect(map.locator("figcaption")).toContainText(`≈ ${near.walkMin} min walk from ${near.station.name}`);
-    const out = map.getByRole("link", { name: "Open in Google Maps" });
+    const frame = page.locator("figure.gmap iframe");
+    await expect(frame).toHaveAttribute("title", "Map: E2E Map Spot on Google Maps");
+    const src = new URL((await frame.getAttribute("src"))!);
+    expect(`${src.origin}${src.pathname}`).toBe("https://www.google.com/maps");
+    expect(src.searchParams.get("q")).toBe(`${AT.latitude},${AT.longitude} (E2E Map Spot)`);
+    expect(src.searchParams.get("output")).toBe("embed");
+    const out = page.locator("figure.gmap").getByRole("link", { name: "Open in Google Maps" });
     const href = new URL((await out.getAttribute("href"))!);
-    expect(`${href.origin}${href.pathname}`).toBe("https://www.google.com/maps/search/");
     expect(href.searchParams.get("query")).toBe(`${AT.latitude},${AT.longitude}`);
-    // No Google embed anywhere on the page any more.
-    await expect(page.locator("iframe")).toHaveCount(0);
   } finally {
     await admin.from("spots").delete().eq("id", id);
   }
 });
 
-test("a place without coordinates gets the whole-city metro map, its area named, never a blank", async ({ page }) => {
-  // Its own coordinate-less spot: a stack with the full catalogue has 3Fils mapped.
+test("a place without coordinates is found on Google by name and area, never a blank", async ({ page }) => {
   const admin = localAdmin();
   const id = randomUUID();
   const { error } = await admin.from("spots").insert({
@@ -62,13 +54,8 @@ test("a place without coordinates gets the whole-city metro map, its area named,
   if (error) throw new Error(`provisioning the unmapped spot failed: ${error.message}`);
   try {
     await page.goto(`/place/${id}`);
-    const map = page.locator("figure.mini-map");
-    await expect(map).toBeVisible({ timeout: 20_000 });
-    await expect(map.locator("svg polyline").first()).toBeVisible();
-    await expect(map.locator("path.mini-map__pin")).toHaveCount(0); // no pin: the spot itself isn't mapped
-    await expect(map.locator("figcaption")).toContainText("Jumeirah · the exact spot isn’t mapped yet");
-    await expect(map.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\//);
-    await expect(page.locator("iframe")).toHaveCount(0);
+    const src = new URL((await page.locator("figure.gmap iframe").getAttribute("src"))!);
+    expect(src.searchParams.get("q")).toBe("E2E Unmapped Spot, Jumeirah, Dubai");
   } finally {
     await admin.from("spots").delete().eq("id", id);
   }
