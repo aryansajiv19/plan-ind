@@ -352,6 +352,7 @@
 }
 .friends-panel__head h2 {
   font-size: var(--type-title);
+  line-height: 1.2; /* Geist's box is taller than a tighter line */
 }
 /* Inviting is this section's action, not the page's: an outline. */
 .friends-panel .demo-primary-action {
