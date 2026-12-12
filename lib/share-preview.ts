@@ -54,6 +54,9 @@ export function parseSharePreview(value: unknown): PlanSharePreview | null {
     event_time: typeof v.event_time === "string" ? v.event_time : null,
     winner_name: winnerName,
     winner_area: winnerName ? oneLine(v.winner_area, 40) : null,
+    photos: Array.isArray(v.photos)
+      ? v.photos.filter((path): path is string => typeof path === "string" && /^\/venues\/[0-9a-f-]{36}\.\w+$/i.test(path)).slice(0, 3)
+      : [],
   };
 }
 

@@ -3,10 +3,10 @@
  * and app/plan/[id]/opengraph-image.tsx). `_og` is a private folder: nothing
  * here is a route.
  *
- * Night palette, copied from app/globals.css's dark ground because ImageResponse
- * (Satori) cannot read CSS variables. Change them there, change them here.
- * Fonts: Satori reads TTF/OTF/WOFF, not WOFF2, so the display face ships as a
- * static Latin TTF (Plus Jakarta Sans 700) beside the site's variable woff2.
+ * The site's one white ground and the owner's palette, copied from
+ * app/styles/tokens.css because ImageResponse (Satori) cannot read CSS
+ * variables. Change them there, change them here. Fonts: Satori reads
+ * TTF/OTF/WOFF, not WOFF2, so Geist ships as a static TTF in public/fonts.
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -14,85 +14,86 @@ import type { ReactNode } from "react";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-export const NIGHT = {
-  paper: "#051822", // canvas
-  card: "#0b2836",
-  ink: "#d4c9c7", // 7.43 on canvas
-  muted: "#969a9e",
-  punch: "#aa7452", // tan: fill and rule only, never text
-  punchText: "#bf977d", // 4.54 on canvas
+export const PALETTE = {
+  paper: "#f2f2f2",
+  ink: "#3f230b", // brown: text and the dark tiles
+  muted: "#6f5139",
+  punch: "#ce9963", // sand: fills only
+  line: "#9f7652",
+  blue: "#7d9bbc",
 };
 
 const font = (file: string) => readFile(join(process.cwd(), "public/fonts", file));
 
 export async function ogFonts() {
-  const [display, body, bodyBold] = await Promise.all([
-    font("plus-jakarta-sans-700-latin.ttf"),
-    font("hanken-grotesk-500.ttf"),
-    font("hanken-grotesk-700.ttf"),
-  ]);
-  return [
-    { name: "Jakarta", data: display, weight: 700 as const, style: "normal" as const },
-    { name: "Hanken", data: body, weight: 500 as const, style: "normal" as const },
-    { name: "Hanken", data: bodyBold, weight: 700 as const, style: "normal" as const },
-  ];
+  return [{ name: "Geist", data: await font("geist-400.ttf"), weight: 400 as const, style: "normal" as const }];
 }
 
-/** The wordmark from the front-door nav, at share-card scale. */
+/** The nav's logo: a brown tile with a sand dot, then the wordmark. */
 function Mark() {
   return (
-    <div style={{ display: "flex", fontFamily: "Jakarta", fontWeight: 700, fontSize: 46, letterSpacing: -1, color: NIGHT.ink }}>
-      Dealt
+    <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 12, background: PALETTE.ink }}>
+        <div style={{ display: "flex", width: 16, height: 16, borderRadius: 8, background: PALETTE.punch }} />
+      </div>
+      <div style={{ display: "flex", fontSize: 30, letterSpacing: 5, color: PALETTE.ink }}>DEALT</div>
     </div>
   );
 }
 
-export function OgFrame({ kicker, children, footer }: { kicker: string; children: ReactNode; footer: string }) {
+/** Up to three photos, fanned like a dealt hand. Data URIs only (see og-photo). */
+function Hand({ photos }: { photos: string[] }) {
+  const tilt = photos.length === 1 ? [0] : photos.length === 2 ? [-5, 5] : [-8, 0, 8];
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        padding: "64px 76px",
-        background: NIGHT.paper,
-        color: NIGHT.ink,
-        fontFamily: "Hanken",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-        <Mark />
-        <div
+    <div style={{ display: "flex", position: "relative", width: 470, height: 630, alignItems: "center", justifyContent: "center" }}>
+      {photos.map((src, i) => (
+        // eslint-disable-next-line @next/next/no-img-element -- Satori draws <img>, not next/image
+        <img
+          key={src.slice(-40) + i}
+          src={src}
+          width={250}
+          height={340}
+          alt=""
           style={{
-            display: "flex",
-            fontSize: 24,
-            fontWeight: 500,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-            color: NIGHT.punchText,
+            position: "absolute",
+            left: 90 + (i - (photos.length - 1) / 2) * 100,
+            top: 130 + (i === 1 ? -20 : 10),
+            objectFit: "cover",
+            borderRadius: 24,
+            border: "6px solid #fafaf9",
+            transform: `rotate(${tilt[i]}deg)`,
+            boxShadow: "0 20px 40px rgba(63, 35, 11, 0.28)",
           }}
-        >
-          {kicker}
+        />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The card: logo and a chip on top, the headline, a footer pill. With photos
+ * the text takes the left and the hand the right; without, the text spans.
+ */
+export function OgFrame({ kicker, children, footer, photos = [], credit }: { kicker: string; children: ReactNode; footer: string; photos?: string[]; credit?: string }) {
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", background: PALETTE.paper, color: PALETTE.ink, fontFamily: "Geist" }}>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, minWidth: 0, padding: photos.length ? "56px 0 52px 64px" : "56px 64px 52px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+          <Mark />
+          <div style={{ display: "flex", alignItems: "center", gap: 12, alignSelf: "flex-start", padding: "10px 20px", borderRadius: 999, background: "#e4e9ef", fontSize: 22, letterSpacing: 2, textTransform: "uppercase" }}>
+            <div style={{ display: "flex", width: 10, height: 10, borderRadius: 5, background: PALETTE.punch }} />
+            {kicker}
+          </div>
+        </div>
+        {children}
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ display: "flex", alignSelf: "flex-start", padding: "16px 28px", borderRadius: 16, background: PALETTE.ink, color: PALETTE.paper, fontSize: 28 }}>
+            {footer}
+          </div>
+          {credit && <div style={{ display: "flex", maxWidth: 600, fontSize: 14, color: PALETTE.muted }}>{credit}</div>}
         </div>
       </div>
-      {children}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          borderTop: `2px solid ${NIGHT.punch}`,
-          paddingTop: 26,
-          fontSize: 26,
-          fontWeight: 500,
-          color: NIGHT.muted,
-        }}
-      >
-        <span>{footer}</span>
-        <span style={{ color: NIGHT.ink, fontWeight: 700 }}>plan-ind.vercel.app</span>
-      </div>
+      {photos.length > 0 && <Hand photos={photos} />}
     </div>
   );
 }

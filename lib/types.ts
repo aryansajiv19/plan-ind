@@ -178,6 +178,8 @@ export interface PlanSharePreview {
   /** The winning spot, only when status is 'decided'; null otherwise. */
   winner_name: string | null;
   winner_area: string | null;
+  /** 102: up to three of the plan's own venue photos (/venues/ paths); [] before 102. */
+  photos: string[];
 }
 
 // After the decision: who's actually coming. A vote is an opinion; an RSVP

@@ -105,3 +105,10 @@ test("the host's final-round nudge names the plan and carries the link (P31)", (
   );
   assert.equal(finalRoundMessage("   ", "u"), "The final round is open. Three places left, pick one:\nu");
 });
+
+test("photos: only our own /venues/ paths, at most three, [] when absent (before 102)", () => {
+  const ok = "/venues/a0000000-0000-0000-0000-000000000003.webp";
+  const parsed = parseSharePreview({ ...open, photos: [ok, "https://evil.example/x.jpg", "/venues/../../etc/passwd", 7, ok, ok, ok] });
+  assert.deepEqual(parsed?.photos, [ok, ok, ok]);
+  assert.deepEqual(parseSharePreview(open)?.photos, []);
+});
