@@ -3578,64 +3578,6 @@ create policy "read permitted visit photo files" on storage.objects for select t
     select 1 from public.visit_photos photo where photo.storage_path = name
   ));
 
--- 062: plan share preview for link crawlers (WhatsApp unfurls). A keyless
--- caller holding a plan id gets title, status, stage, deadline, the host's
--- first name, the spot count, the event time and -- only once decided -- the
--- winning spot's name and area, and (102) up to three credit-free venue photos. Nothing else. The v4 id is the capability;
--- see supabase/migration-062-plan-share-preview.sql for the full reasoning.
-create or replace function public.plan_share_preview(p_plan_id uuid)
-returns jsonb
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select jsonb_build_object(
-    'title', p.title,
-    'status', p.status,
-    'stage', p.stage,
-    'deadline', p.deadline,
-    'host_first_name', (
-      select nullif(left(split_part(btrim(h.display_name), ' ', 1), 24), '')
-      from public.people h
-      where p.created_by_user_id is not null
-        and h.auth_user_id = p.created_by_user_id
-      limit 1
-    ),
-    'spot_count', (select count(*) from public.plan_spots s where s.plan_id = p.id),
-    'event_time', p.event_time,
-    'winner_name', w.name,
-    'winner_area', w.area,
-    -- 102
-    'photos', coalesce((
-      select jsonb_agg(ph.photo_url order by ph.rank)
-      from (
-        select s.photo_url,
-               row_number() over (order by (p.status = 'decided' and s.id = p.winner_spot_id) desc, ps.pool_number, s.id) as rank
-        from public.plan_spots ps
-        join public.spots s on s.id = ps.spot_id
-        where ps.plan_id = p.id
-          and s.source = 'curated'
-          and s.photo_source = 'venue_site'
-          and s.photo_url like '/venues/%'
-          -- An 18+/21+ plan shows no shortlist photos: a link holder too
-          -- young to join (claim_plan_access refuses them) sees text only.
-          and public.plan_required_age(p.id) < 18
-      ) ph
-      where ph.rank <= 3
-    ), '[]'::jsonb)
-  )
-  from public.plans p
-  left join lateral (
-    select nullif(left(btrim(s.name), 80), '') as name,
-           nullif(left(btrim(s.area), 40), '') as area
-    from public.spots s
-    where p.status = 'decided' and s.id = p.winner_spot_id
-  ) w on true
-  where p_plan_id is not null and p.id = p_plan_id
-$$;
-revoke all on function public.plan_share_preview(uuid) from public, anon, authenticated;
-grant execute on function public.plan_share_preview(uuid) to anon, authenticated;
 
 -- 063: Google place ids. One spot per place (partial, nulls never collide),
 -- and readable like every other public spot column (051's column grants).
@@ -4143,6 +4085,66 @@ returns integer language sql stable set search_path = public, pg_temp as $$
 $$;
 -- Internal: only definer functions and this migration call it.
 revoke all on function plan_required_age(uuid) from public, anon, authenticated;
+
+-- 062: plan share preview for link crawlers (WhatsApp unfurls). A keyless
+-- Defined after plan_required_age, which its photo filter calls (102).
+-- caller holding a plan id gets title, status, stage, deadline, the host's
+-- first name, the spot count, the event time and -- only once decided -- the
+-- winning spot's name and area, and (102) up to three credit-free venue photos. Nothing else. The v4 id is the capability;
+-- see supabase/migration-062-plan-share-preview.sql for the full reasoning.
+create or replace function public.plan_share_preview(p_plan_id uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'title', p.title,
+    'status', p.status,
+    'stage', p.stage,
+    'deadline', p.deadline,
+    'host_first_name', (
+      select nullif(left(split_part(btrim(h.display_name), ' ', 1), 24), '')
+      from public.people h
+      where p.created_by_user_id is not null
+        and h.auth_user_id = p.created_by_user_id
+      limit 1
+    ),
+    'spot_count', (select count(*) from public.plan_spots s where s.plan_id = p.id),
+    'event_time', p.event_time,
+    'winner_name', w.name,
+    'winner_area', w.area,
+    -- 102
+    'photos', coalesce((
+      select jsonb_agg(ph.photo_url order by ph.rank)
+      from (
+        select s.photo_url,
+               row_number() over (order by (p.status = 'decided' and s.id = p.winner_spot_id) desc, ps.pool_number, s.id) as rank
+        from public.plan_spots ps
+        join public.spots s on s.id = ps.spot_id
+        where ps.plan_id = p.id
+          and s.source = 'curated'
+          and s.photo_source = 'venue_site'
+          and s.photo_url like '/venues/%'
+          -- An 18+/21+ plan shows no shortlist photos: a link holder too
+          -- young to join (claim_plan_access refuses them) sees text only.
+          and public.plan_required_age(p.id) < 18
+      ) ph
+      where ph.rank <= 3
+    ), '[]'::jsonb)
+  )
+  from public.plans p
+  left join lateral (
+    select nullif(left(btrim(s.name), 80), '') as name,
+           nullif(left(btrim(s.area), 40), '') as area
+    from public.spots s
+    where p.status = 'decided' and s.id = p.winner_spot_id
+  ) w on true
+  where p_plan_id is not null and p.id = p_plan_id
+$$;
+revoke all on function public.plan_share_preview(uuid) from public, anon, authenticated;
+grant execute on function public.plan_share_preview(uuid) to anon, authenticated;
 
 create or replace function execute_plan_command(
   p_plan_id uuid,
