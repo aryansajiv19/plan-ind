@@ -115,7 +115,7 @@ export default function FeedPost({
             const author = comment.person?.display_name ?? "Someone"; // a friend of theirs you are not friends with
             return (
               <li key={comment.id} className="flex items-start gap-2 text-sm leading-snug">
-                <Avatar name={author} size="h-7 w-7 text-[0.7rem]" />
+                <Avatar name={author} size="h-8 w-8 text-xs" />
                 <p className="min-w-0 flex-1 pt-1 [overflow-wrap:anywhere]">
                   <strong className="font-semibold">{author}</strong> {comment.body}
                 </p>
