@@ -295,4 +295,7 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
   only where the visit is readable; bodies cleaned by trigger, column
   grants, unfriending removes reactions. Feed hides on PGRST200 before 103.
   /demo Friends shows a sample feed.
-- Next in the owner's order: streaks + badges, then monthly challenges.
+- Streak + badges on the profile (lib/badges.ts): week streak and eight
+  badges counted from the visit log, no table. Self-logged visits can be
+  faked; count only plan visits if badges ever go social.
+- Next in the owner's order: monthly challenges.
