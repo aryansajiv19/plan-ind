@@ -8,6 +8,7 @@ import type { PlannedWith } from "@/lib/social";
 import type { PersonCard, ProfileVisit, Spot } from "@/lib/types";
 import Leaderboards from "@/components/leaderboard/Leaderboards";
 import CrewMatch from "@/components/crew/CrewMatch";
+import FriendFeed from "@/components/social/FriendFeed";
 import { friendPlanPrefill, type PlanPrefill } from "@/lib/board-plan";
 
 export default function FriendsTab({
@@ -41,6 +42,13 @@ export default function FriendsTab({
       </header>
 
       {personId && <FriendsPanel personId={personId} friends={friends} unavailable={friendsUnavailable} onChanged={() => router.refresh()} />}
+
+      {personId && (
+        <section aria-labelledby="feed-title" className="grid gap-4">
+          <h2 id="feed-title" className="friends-panel__subhead">What your friends got up to</h2>
+          <FriendFeed me={personId} />
+        </section>
+      )}
 
       <h2 className="friends-panel__subhead">People you’ve been out with</h2>
       {plannedWithUnavailable ? (

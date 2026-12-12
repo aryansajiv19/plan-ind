@@ -11,8 +11,9 @@
 -- then the first round's spots.
 --
 -- What a link holder learns: which catalogue venues are in the plan, as
--- pictures. The link is already the capability to open the plan and see them
--- by name (062's reasoning), so this widens nothing about who sees what.
+-- pictures. Since 064/067 the link alone no longer opens a plan (a permanent
+-- account of the right age does), so an 18+/21+ plan returns no photos: a
+-- holder too young to join learns nothing new (security review, 2026-12-12).
 --
 -- create or replace keeps the ACL; the revoke/grant pair is repeated anyway
 -- so the file reads complete (supabase/CLAUDE.md).
@@ -52,6 +53,9 @@ as $$
           and s.source = 'curated'
           and s.photo_source = 'venue_site'
           and s.photo_url like '/venues/%'
+          -- An 18+/21+ plan shows no shortlist photos: a link holder too
+          -- young to join (claim_plan_access refuses them) sees text only.
+          and public.plan_required_age(p.id) < 18
       ) ph
       where ph.rank <= 3
     ), '[]'::jsonb)

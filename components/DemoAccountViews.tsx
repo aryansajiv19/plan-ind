@@ -1,5 +1,6 @@
 "use client";
 
+import DemoFeed from "@/components/demo/DemoFeed";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import PlaceLinkImporter from "@/components/PlaceLinkImporter";
@@ -199,6 +200,11 @@ export default function DemoAccountViews({
           <div><p className="eyebrow">Friends</p><h1 id="friends-title">The people you <span className="accent">actually go out with.</span></h1></div>
           <button type="button" className="demo-primary-action" onClick={() => onStartPlan()}>Start a plan</button>
         </header>
+
+        <section aria-labelledby="demo-feed-title" className="grid gap-4">
+          <h2 id="demo-feed-title" className="friends-panel__subhead">What your friends got up to</h2>
+          <DemoFeed />
+        </section>
 
         <div className="demo-friend-layout">
           <div className="demo-friend-list">

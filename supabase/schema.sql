@@ -72,6 +72,8 @@ drop table if exists place_imports cascade;
 drop table if exists place_collections cascade;
 drop table if exists moodboard_items cascade;
 drop table if exists moodboards cascade;
+drop table if exists visit_comments cascade;
+drop table if exists visit_likes cascade;
 drop table if exists visit_photos cascade;
 drop table if exists visit_collection_items cascade;
 drop table if exists visit_collections cascade;
@@ -3616,6 +3618,9 @@ as $$
           and s.source = 'curated'
           and s.photo_source = 'venue_site'
           and s.photo_url like '/venues/%'
+          -- An 18+/21+ plan shows no shortlist photos: a link holder too
+          -- young to join (claim_plan_access refuses them) sees text only.
+          and public.plan_required_age(p.id) < 18
       ) ph
       where ph.rank <= 3
     ), '[]'::jsonb)
@@ -9411,3 +9416,51 @@ end; $$;
 -- Run by pg_cron as the owner only.
 revoke all on function expire_due_plans(integer) from public, anon, authenticated;
 
+-- 103: likes and comments on visits. See supabase/migration-103-visit-reactions.sql.
+create table if not exists public.visit_likes (
+  visit_id   uuid not null references public.visits(id) on delete cascade,
+  person_id  uuid not null references public.people(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (visit_id, person_id)
+);
+create index if not exists visit_likes_person_idx on public.visit_likes (person_id);
+
+create table if not exists public.visit_comments (
+  id         uuid primary key default gen_random_uuid(),
+  visit_id   uuid not null references public.visits(id) on delete cascade,
+  person_id  uuid not null references public.people(id) on delete cascade,
+  body       text not null check (char_length(btrim(body)) between 1 and 280),
+  created_at timestamptz not null default now()
+);
+create index if not exists visit_comments_visit_idx on public.visit_comments (visit_id, created_at);
+create index if not exists visit_comments_person_idx on public.visit_comments (person_id);
+
+alter table public.visit_likes enable row level security;
+alter table public.visit_comments enable row level security;
+
+revoke all on public.visit_likes, public.visit_comments from anon, authenticated;
+grant select, insert, delete on public.visit_likes to authenticated;
+grant select, insert, delete on public.visit_comments to authenticated;
+
+create policy "read likes on visible visits" on public.visit_likes for select to authenticated using (
+  public.is_permanent_user() and exists (select 1 from public.visits v where v.id = visit_likes.visit_id)
+);
+create policy "like visible visits" on public.visit_likes for insert to authenticated with check (
+  public.is_permanent_user() and person_id = (select auth.uid())
+  and exists (select 1 from public.visits v where v.id = visit_likes.visit_id)
+);
+create policy "unlike own" on public.visit_likes for delete to authenticated using (
+  person_id = (select auth.uid())
+);
+
+create policy "read comments on visible visits" on public.visit_comments for select to authenticated using (
+  public.is_permanent_user() and exists (select 1 from public.visits v where v.id = visit_comments.visit_id)
+);
+create policy "comment on visible visits" on public.visit_comments for insert to authenticated with check (
+  public.is_permanent_user() and person_id = (select auth.uid())
+  and exists (select 1 from public.visits v where v.id = visit_comments.visit_id)
+);
+create policy "delete own or on own visit" on public.visit_comments for delete to authenticated using (
+  person_id = (select auth.uid())
+  or exists (select 1 from public.visits v where v.id = visit_comments.visit_id and v.person_id = (select auth.uid()))
+);

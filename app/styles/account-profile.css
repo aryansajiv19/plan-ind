@@ -531,7 +531,7 @@
   max-width: 60ch;
   color: var(--color-muted);
 }
-.demo-collection-empty button {
+.demo-collection-empty :is(button, a) {
   margin-top: 0.5rem;
   min-height: var(--btn-h-md);
   padding: var(--btn-pad-md);

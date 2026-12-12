@@ -300,6 +300,20 @@ export interface VisitPhoto {
   created_at: string;
 }
 
+// 103: a friend's reaction to a visit. Readable only where the visit is.
+export interface VisitLike {
+  visit_id: string;
+  person_id: string;
+  created_at: string;
+}
+export interface VisitComment {
+  id: string;
+  visit_id: string;
+  person_id: string;
+  body: string;
+  created_at: string;
+}
+
 // Discover moodboards (migration 036, design-system/SPECS.md §15.3). Same
 // free-form user-named-collection shape as VisitCollection, not
 // PlaceCollection's fixed-default-pair model.
