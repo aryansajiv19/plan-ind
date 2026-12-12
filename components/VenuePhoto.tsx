@@ -23,14 +23,24 @@ export function useGooglePhotos() {
 }
 
 // One request per spot per page view, shared by every card that shows it. A
-// refusal (signed out, quota, no photo) resolves null and is not retried.
+// refusal resolves null. Only a rate-limit refusal (X-Quota: limited) is
+// retried: the visitor limit is per minute (40), so scrolling Discover fast
+// spent it and every later card kept its category art for good. The server
+// refuses before calling Google, so a retry costs nothing billable.
 const requests = new Map<string, Promise<PlacePhoto | null>>();
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+async function fetchPhoto(spotId: string, tries = 3): Promise<PlacePhoto | null> {
+  const response = await fetch(`/api/spots/${spotId}/photo`);
+  if (response.ok && response.headers.get("X-Quota") === "limited" && tries > 1) {
+    await wait(20_000 + Math.random() * 20_000); // spread the retries across the next minute
+    return fetchPhoto(spotId, tries - 1);
+  }
+  return response.ok ? ((await response.json()) as PlacePhoto | null) : null;
+}
 function googlePhoto(spotId: string): Promise<PlacePhoto | null> {
   let request = requests.get(spotId);
   if (!request) {
-    request = fetch(`/api/spots/${spotId}/photo`)
-      .then((response) => (response.ok ? (response.json() as Promise<PlacePhoto>) : null))
-      .catch(() => null);
+    request = fetchPhoto(spotId).catch(() => null);
     requests.set(spotId, request);
   }
   return request;

@@ -360,11 +360,11 @@
 .vote-option__winner-label {
   position: absolute;
   right: 0.7rem;
-  top: -0.65rem;
+  top: 0.7rem; /* inside the photo: above the card's edge the photo painted over it */
+  z-index: 2;
   padding: 0.28rem 0.45rem;
-  border: 1px solid var(--color-punch-text);
-  background: var(--color-card);
-  color: var(--color-punch-text);
+  background: var(--color-ink);
+  color: var(--color-paper);
   font-size: var(--type-xs);
   font-weight: 500;
 }

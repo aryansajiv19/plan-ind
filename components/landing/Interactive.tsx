@@ -135,7 +135,7 @@ export function DubaiRadar() {
           {[5, 10, 20, 30].map((km) => (
             <g key={km}>
               <circle cx="260" cy="260" r={km * KM} className="radar__ring" />
-              <text x={262} y={260 - km * KM + 14} className="radar__km">{km} KM</text>
+              <text x={256} y={260 - km * KM + 14} textAnchor="end" className="radar__km">{km} KM</text>
             </g>
           ))}
           <path d="M260 20V500M20 260H500" className="radar__ring" />

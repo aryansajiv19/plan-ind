@@ -53,6 +53,7 @@
   gap: 2rem;
   align-items: end;
 }
+.demo-view__header > button { justify-self: end; } /* a grid cell stretched it to half the page */
 
 /* Every account view speaks in the cover voice: the title at headline size. */
 .demo-view :is(h1, h2, h3) {

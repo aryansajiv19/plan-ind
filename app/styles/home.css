@@ -770,7 +770,8 @@
 @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
 
 /* ── Moving parts (components/landing/Interactive.tsx) ── */
-.cover__title mark { padding: 0.1em 0.12em; border-radius: 0.14em; background: var(--color-punch); color: #3f230b; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* The highlight hugs the letters: a solid fill takes the serif's tall content box and ran over the line above and the deck below. */
+.cover__title mark { padding: 0 0.12em; background: linear-gradient(transparent 22%, var(--color-punch) 22% 94%, transparent 94%); color: #3f230b; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .hero-toasts { position: absolute; top: 7.5rem; right: clamp(1.25rem, 4vw, 3.5rem); z-index: 1; }
 .hero-toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem; border-radius: var(--radius-pill); background: rgba(250, 250, 249, 0.92); color: #3f230b; font-size: var(--type-sm); font-weight: 500; box-shadow: 0 12px 30px -12px rgba(31, 17, 5, 0.45); backdrop-filter: blur(10px); white-space: nowrap; }
 .hero-toast small { font: 500 0.75rem / 1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; color: #6f5139; }
@@ -824,5 +825,6 @@
   .kind { flex: none; height: 4.5rem; }
   .kind[aria-expanded="true"] { height: 20rem; }
   .kind__label { writing-mode: horizontal-tb; rotate: none; left: 1.25rem; translate: 0 0; }
+  .kind .kind__index, .kind[aria-expanded="true"] .kind__index { left: auto; right: 1rem; translate: 0 0; } /* centred, it sat on the label */
 }
 @media (prefers-reduced-motion: reduce) { .radar__sweep { animation: none; } }

@@ -73,10 +73,13 @@ export default function Turnstile({
     const fail = () => { setError(true); report("failed"); };
     const timer = window.setTimeout(() => {
       if (solved) return;
-      // An iframe in the container means the challenge reached the visitor —
-      // whether it auto-solves or waits for a click is then their business,
-      // and NOT a failure. No iframe means nobody can act on anything.
-      if (!widgetId || !containerRef.current?.querySelector("iframe")) fail();
+      // A painted challenge means it reached the visitor: whether it
+      // auto-solves or waits for a click is then their business, NOT a
+      // failure. Judged by size, not by finding an iframe: Cloudflare now
+      // draws the widget inside a closed shadow root, where querySelector
+      // sees nothing, so a visible "Verify you are human" box was being
+      // called a failure under it (live /login, 2026-12-12).
+      if (!widgetId || (containerRef.current?.getBoundingClientRect().height ?? 0) < 20) fail();
     }, LOAD_TIMEOUT_MS);
 
     const render = () => {
