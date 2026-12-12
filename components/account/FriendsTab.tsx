@@ -43,12 +43,7 @@ export default function FriendsTab({
 
       {personId && <FriendsPanel personId={personId} friends={friends} unavailable={friendsUnavailable} onChanged={() => router.refresh()} />}
 
-      {personId && (
-        <section aria-labelledby="feed-title" className="grid gap-4">
-          <h2 id="feed-title" className="friends-panel__subhead">What your friends got up to</h2>
-          <FriendFeed me={personId} />
-        </section>
-      )}
+      {personId && <FriendFeed me={personId} />}
 
       <h2 className="friends-panel__subhead">People you’ve been out with</h2>
       {plannedWithUnavailable ? (

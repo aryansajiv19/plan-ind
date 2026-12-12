@@ -42,15 +42,19 @@ interface RawFeedRow {
   comments: FeedComment[] | null;
 }
 
-/** Newest first. `me` marks which likes are the caller's. */
-export async function getFriendFeed(me: string, limit = 30, db: Db = getSupabase()): Promise<ListRead<FeedItem>> {
+/**
+ * Newest first. `me` marks which likes are the caller's. `missing` is true
+ * when 103 is not applied yet (PostgREST knows no visit_likes relation):
+ * the feed hides itself rather than reporting a failure nobody can fix.
+ */
+export async function getFriendFeed(me: string, limit = 30, db: Db = getSupabase()): Promise<ListRead<FeedItem> & { missing: boolean }> {
   const { data, error } = await db
     .from("visits")
     .select(FEED_SELECT)
     .order("visited_at", { ascending: false })
     .order("id", { ascending: false })
     .limit(limit);
-  if (error) return { rows: [], failed: true };
+  if (error) return { rows: [], failed: error.code !== "PGRST200", missing: error.code === "PGRST200" };
   const rows = (data as unknown as RawFeedRow[]).map((row) => ({
     id: row.id,
     person: row.person,
@@ -62,7 +66,7 @@ export async function getFriendFeed(me: string, limit = 30, db: Db = getSupabase
     liked: Boolean(row.likes?.some((like) => like.person_id === me)),
     comments: [...(row.comments ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at)),
   }));
-  return { rows, failed: false };
+  return { rows, failed: false, missing: false };
 }
 
 /** Like or unlike. True when the database took it (a 0-row write is a refusal). */

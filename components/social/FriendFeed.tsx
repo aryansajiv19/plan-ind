@@ -15,11 +15,13 @@ import { addVisitComment, deleteVisitComment, getFriendFeed, setVisitLike, type 
 export default function FriendFeed({ me }: { me: string }) {
   const [items, setItems] = useState<FeedItem[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     let live = true;
     void getFriendFeed(me).then((read) => {
       if (!live) return;
+      setMissing(read.missing);
       setFailed(read.failed);
       setItems(read.rows);
     });
@@ -35,36 +37,46 @@ export default function FriendFeed({ me }: { me: string }) {
     if (!(await setVisitLike(item.id, me, liked))) patch(item.id, flip(!liked));
   }
 
-  if (failed) return <UnavailableState what="feed" />;
-  if (!items) return <p className="text-sm text-muted" role="status">Loading the feed…</p>;
-  if (items.length === 0) {
+  if (missing) return null; // 103 not applied yet: no feed, and no section around it
+  return (
+    <section aria-labelledby="feed-title" className="grid gap-4">
+      <h2 id="feed-title" className="friends-panel__subhead">What your friends got up to</h2>
+      {feedBody()}
+    </section>
+  );
+
+  function feedBody() {
+    if (failed) return <UnavailableState what="feed" />;
+    if (!items) return <p className="text-sm text-muted" role="status">Loading the feed…</p>;
+    if (items.length === 0) {
+      return (
+        <div className="demo-collection-empty">
+          <strong>Nothing in the feed yet.</strong>
+          <p>Log a night out and it shows here for your friends to like and comment on. Theirs show up here too.</p>
+          <Link href="/home?view=been">Log a visit</Link>
+        </div>
+      );
+    }
     return (
-      <div className="demo-collection-empty">
-        <strong>Nothing in the feed yet.</strong>
-        <p>Log a night out and it shows here for your friends to like and comment on. Theirs show up here too.</p>
-        <Link href="/home?view=been">Log a visit</Link>
+      <div className="grid max-w-[38rem] gap-5">
+        {items.map((item) => (
+          <FeedPost
+            key={item.id}
+            item={item}
+            me={me}
+            ownsVisit={item.person?.id === me}
+            onLike={(liked) => void like(item, liked)}
+            onComment={async (body) => {
+              const comment = await addVisitComment(item.id, me, body);
+              if (comment) patch(item.id, (row) => ({ ...row, comments: [...row.comments, comment] }));
+              return Boolean(comment);
+            }}
+            onDeleteComment={async (comment) => {
+              if (await deleteVisitComment(comment.id)) patch(item.id, (row) => ({ ...row, comments: row.comments.filter((c) => c.id !== comment.id) }));
+            }}
+          />
+        ))}
       </div>
     );
   }
-  return (
-    <div className="grid max-w-[38rem] gap-5">
-      {items.map((item) => (
-        <FeedPost
-          key={item.id}
-          item={item}
-          me={me}
-          ownsVisit={item.person?.id === me}
-          onLike={(liked) => void like(item, liked)}
-          onComment={async (body) => {
-            const comment = await addVisitComment(item.id, me, body);
-            if (comment) patch(item.id, (row) => ({ ...row, comments: [...row.comments, comment] }));
-            return Boolean(comment);
-          }}
-          onDeleteComment={async (comment) => {
-            if (await deleteVisitComment(comment.id)) patch(item.id, (row) => ({ ...row, comments: row.comments.filter((c) => c.id !== comment.id) }));
-          }}
-        />
-      ))}
-    </div>
-  );
 }
