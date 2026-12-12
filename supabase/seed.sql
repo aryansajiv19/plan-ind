@@ -140,11 +140,11 @@ update public.spots set photo_url = '/venues/81000000-0000-0000-0000-00000000000
 -- photo-less one. Seeded, not inserted by the spec: the deal pool is cached
 -- for an hour, so rows a spec inserts may never reach it.
 insert into spots (id, name, category, area, cuisine, price_band, min_spend, open_till, vibe, photo_url) values
-  ('e2e00000-0000-0000-0000-000000000001', 'E2E water photo 1', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/icon.svg'),
-  ('e2e00000-0000-0000-0000-000000000002', 'E2E water photo 2', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/icon.svg'),
-  ('e2e00000-0000-0000-0000-000000000003', 'E2E water photo 3', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/icon.svg'),
-  ('e2e00000-0000-0000-0000-000000000004', 'E2E water photo 4', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/icon.svg'),
-  ('e2e00000-0000-0000-0000-000000000005', 'E2E water photo 5', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/icon.svg'),
+  ('e2e00000-0000-0000-0000-000000000001', 'E2E water photo 1', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/venues/70000000-0000-0000-0000-000000000001.webp'),
+  ('e2e00000-0000-0000-0000-000000000002', 'E2E water photo 2', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/venues/70000000-0000-0000-0000-000000000001.webp'),
+  ('e2e00000-0000-0000-0000-000000000003', 'E2E water photo 3', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/venues/70000000-0000-0000-0000-000000000001.webp'),
+  ('e2e00000-0000-0000-0000-000000000004', 'E2E water photo 4', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/venues/70000000-0000-0000-0000-000000000001.webp'),
+  ('e2e00000-0000-0000-0000-000000000005', 'E2E water photo 5', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', '/venues/70000000-0000-0000-0000-000000000001.webp'),
   ('e2e00000-0000-0000-0000-000000000006', 'E2E water bare 6', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', null),
   ('e2e00000-0000-0000-0000-000000000007', 'E2E water bare 7', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', null),
   ('e2e00000-0000-0000-0000-000000000008', 'E2E water bare 8', 'water', 'JBR', 'Water park', '$$', 0, '', 'E2E fixture spot', null);
@@ -167,6 +167,7 @@ update spots set photo_url = '/venues/50000000-0000-0000-0000-000000000001.webp'
   where id = '50000000-0000-0000-0000-000000000001' and photo_url is null;
 update spots set photo_url = '/venues/50000000-0000-0000-0000-000000000003.webp', photo_source = 'wikimedia', photo_attribution = 'Francisco Anzola / Wikimedia Commons / CC BY 3.0'
   where id = '50000000-0000-0000-0000-000000000003' and photo_url is null;
-update spots set photo_url = '/icon.svg'
+-- A real venue photo, not the app icon: the icon read as a big "D" card in every screenshot.
+update spots set photo_url = '/venues/70000000-0000-0000-0000-000000000001.webp'
   where source = 'curated' and photo_url is null and google_place_id is null
     and id::text not like 'e2e00000-%'; -- the photo-less fixtures stay photo-less
