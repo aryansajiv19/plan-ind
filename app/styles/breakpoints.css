@@ -4,7 +4,7 @@
 .home-footer {
   width: calc(100% - 1.5rem);
   margin: clamp(3rem, 6vw, 5rem) auto 0.75rem;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem) 0;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem);
   overflow: hidden;
   border-radius: var(--radius-panel);
   background: var(--color-block);
@@ -19,19 +19,6 @@
 .home-footer__about { display: grid; align-content: start; gap: 0.75rem; max-width: 22rem; line-height: 1.6; }
 .home-footer__about strong { color: #f2f2f2; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .home-footer .mono { color: var(--color-punch); }
-.home-footer__mark {
-  grid-column: 1 / -1;
-  /* line-height near the font's own box, so the glyphs stay inside it (the
-     scanner measures that box); the negative bottom crops the empty
-     descender space against the block's edge. */
-  margin: 1rem 0 -0.24em;
-  color: #f2f2f2;
-  font-size: clamp(6rem, 25vw, 22rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 1.15;
-  text-align: center;
-}
 .home-footer__links {
   display: grid;
   align-content: start;

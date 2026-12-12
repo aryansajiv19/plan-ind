@@ -397,7 +397,6 @@ export default function HomeExperience({
           <Link href="/terms">Terms</Link>
           <Link href="/credits">Photo credits</Link>
         </nav>
-        <p className="home-footer__mark" aria-hidden="true">Dealt</p>
       </footer>
     </main>
     </>
