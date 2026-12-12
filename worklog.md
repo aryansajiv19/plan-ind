@@ -102,6 +102,8 @@ Apply in order. Every migration is additive and re-run safe unless noted.
 | 099 | `migration-099-guest-vote.sql` | **yes — applied live 2026-12-11 (owner approved after tests + security review).** Pre-apply: live remove_plan_member/delete_my_account/cast_plan_vote/set_plan_rsvp hashes equalled 080/078/067/067. Applied with comments inside function bodies stripped (logic identical), so live prosrc hashes differ from the file. Guests stay OFF until the owner turns on anonymous sign-ins + CAPTCHA and sets NEXT_PUBLIC_GUEST_VOTING=on. |
 | 100 | `migration-100-group-prefs.sql` | **yes — applied live 2026-12-11 (verbatim, as fixed in place: guests answer, plan-then-guest lock order).** |
 | 101 | `migration-101-everyone-voted.sql` | **yes — applied live 2026-12-11 (verbatim).** Pre-apply: edit_plan hash equalled 067; live expire_due_plans was 084 minus one comment. Verified: anon cannot vote, plan_everyone_voted not client-executable, closed_early_stage present, 0 direct write policies on votes/rsvps/ratings. |
+| 102 | `migration-102-share-preview-photos.sql` | **yes — applied live 2026-12-12 via Supabase MCP (owner: "yes", after CI + security review).** Only 062 defined the function before. Verified: anon RPC answers; 2 of 6 plans return photos (55 spots qualify). |
+| 103 | `migration-103-visit-reactions.sql` | **yes — applied live 2026-12-12 via Supabase MCP (same approval).** Verified: 6 policies, 2 triggers, anon read/insert refused (42501), drop_reactions_on_unfriend not anon-executable, still 0 write policies on votes/rsvps/ratings. |
 | 087 | `migration-087-plan-create-cap.sql` (lane/platform-plan-cap) | **no — STAGED, security-reviewed (no Critical/High/Medium).** 50 plan creates per account per Dubai day, enforced in the database. |
 | 049 / 051 | `migration-049-hide-voter-user-id.sql`, `migration-051-hide-creator-user-id.sql` | **yes — applied live 2026-09-19 13:20Z via Supabase MCP (T0), owner-approved.** Confirmed 2026-09-26 by `list_migrations` (`migration_049_hide_voter_user_id`, `migration_051_hide_creator_user_id`). This row said "NOT applied" for a week because the entry recording it lived only on the unpushed `ai-engineering`. |
 
@@ -115,23 +117,6 @@ ratings.
 
 `docs/archive/worklog-archive.md` holds everything through the 2026-09-30
 polish passes. Read it only when chasing *why*.
-
-## 2026-10-01 — Guest voting backend (lane/guest-vote), migration 099 STAGED
-
-Owner direction: voters no longer need an account. NOT applied anywhere; the
-apply is the owner's call. Design and threat table: `docs/GUEST_VOTE.md`.
-- **099 (+ security fixes):** `guest_sessions` (anonymous session bound to one plan, 14-day expiry,
-  20 per plan), `join_plan_as_guest` / `consume_guest_limit` (control secret),
-  `issue_guest_merge_token` / `merge_guest_into_me`, `is_active_guest`; plan
-  reads, presence and `cast_plan_vote` / `set_plan_rsvp` admit an active guest of
-  that plan. A guest counts as age 13: adults-only plans refuse it. No new write
-  policy. Mirrored in `schema.sql`; `lib/types.ts` gains the RPC result types.
-- **Code:** `lib/guest.ts`, `POST /api/guest/join`, `lib/security/controls.ts`.
-- **Tests:** `tests/guest-vote.dbtest.ts` (25), `tests/guest-join.test.ts`; 20
-  sed mutants on a throwaway DB, all killed. Plain-Postgres shim only, not the
-  Supabase stack.
-- **Not done:** `proxy.ts` and the plan UI still send a guest to /login; the
-  root `CLAUDE.md` identity invariant changes when 099 is applied.
 
 ## 2026-10-01 — Group preferences, database layer (migration 100, STAGED, not applied)
 
@@ -292,3 +277,22 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
   as README-only and production skipped the build. Now diffs against
   VERCEL_GIT_PREVIOUS_SHA (missing → build runs).
 - CI green after Geist metric fixes; baselines regenerated; live.
+
+## 2026-12-12 — UI bug pass, sign-in fixed, share cards, friends' feed
+
+- UI scan + a 20-step click-through on local and prod: hero highlight,
+  phone kind index, radar labels, winner label, Turnstile false error
+  (it now renders in a closed shadow root), rate-limited photos retry.
+  Giant footer wordmark removed (owner). Test seed stand-in is a neutral
+  gradient, not /icon.svg (the "big D" cards were test-only).
+- Sign-in: Supabase Site URL was localhost and prod was not allow-listed,
+  so every link fell back to localhost; owner fixed it in the dashboard.
+- Share cards (Satori): brand redesign with the plan's own venue photos
+  (sharp → JPEG data URIs; Satori cannot draw WebP). 102 adds `photos` to
+  plan_share_preview; 18+ plans stay text-only (security review).
+- Beli-style ranking already existed (RateGame, rank_place); no rebuild.
+- Friends' feed: visits as posts with likes and comments (103). Reactions
+  only where the visit is readable; bodies cleaned by trigger, column
+  grants, unfriending removes reactions. Feed hides on PGRST200 before 103.
+  /demo Friends shows a sample feed.
+- Next in the owner's order: streaks + badges, then monthly challenges.
