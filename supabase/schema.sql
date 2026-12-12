@@ -9429,7 +9429,7 @@ create table if not exists public.visit_comments (
   id         uuid primary key default gen_random_uuid(),
   visit_id   uuid not null references public.visits(id) on delete cascade,
   person_id  uuid not null references public.people(id) on delete cascade,
-  body       text not null check (char_length(btrim(body)) between 1 and 280),
+  body       text not null check (char_length(body) between 1 and 280),
   created_at timestamptz not null default now()
 );
 create index if not exists visit_comments_visit_idx on public.visit_comments (visit_id, created_at);
@@ -9439,8 +9439,40 @@ alter table public.visit_likes enable row level security;
 alter table public.visit_comments enable row level security;
 
 revoke all on public.visit_likes, public.visit_comments from anon, authenticated;
-grant select, insert, delete on public.visit_likes to authenticated;
-grant select, insert, delete on public.visit_comments to authenticated;
+-- Column grants: the client never sets id or created_at (a future-dated
+-- comment would pin itself to the top of the preview; security review).
+grant select, delete on public.visit_likes, public.visit_comments to authenticated;
+grant insert (visit_id, person_id) on public.visit_likes to authenticated;
+grant insert (visit_id, person_id, body) on public.visit_comments to authenticated;
+
+-- Bodies are cleaned like every other user text (bidi/control characters,
+-- trim, 280 cap) before the CHECK sees them, so padding cannot bypass it.
+create or replace function public.clean_visit_comment()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  new.body := public.clean_app_text(new.body, 280);
+  new.created_at := now();
+  return new;
+end; $$;
+revoke all on function public.clean_visit_comment() from public, anon, authenticated;
+create trigger visit_comments_clean before insert on public.visit_comments
+  for each row execute function public.clean_visit_comment();
+
+-- Unfriending takes each side's likes and comments off the other's visits:
+-- afterwards neither can see those visits, so neither could delete them.
+-- The friendship mirror deletes both directions, so this fires for each.
+create or replace function public.drop_reactions_on_unfriend()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.visit_comments c using public.visits v
+   where c.visit_id = v.id and v.person_id = old.person_id and c.person_id = old.friend_id;
+  delete from public.visit_likes l using public.visits v
+   where l.visit_id = v.id and v.person_id = old.person_id and l.person_id = old.friend_id;
+  return old;
+end; $$;
+revoke all on function public.drop_reactions_on_unfriend() from public, anon, authenticated;
+create trigger friendships_drop_reactions after delete on public.friendships
+  for each row execute function public.drop_reactions_on_unfriend();
 
 create policy "read likes on visible visits" on public.visit_likes for select to authenticated using (
   public.is_permanent_user() and exists (select 1 from public.visits v where v.id = visit_likes.visit_id)

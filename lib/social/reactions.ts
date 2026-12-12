@@ -53,6 +53,8 @@ export async function getFriendFeed(me: string, limit = 30, db: Db = getSupabase
     .select(FEED_SELECT)
     .order("visited_at", { ascending: false })
     .order("id", { ascending: false })
+    .order("created_at", { referencedTable: "comments", ascending: false })
+    .limit(20, { referencedTable: "comments" }) // latest 20 per post; one chatty friend can't bloat the feed
     .limit(limit);
   if (error) return { rows: [], failed: error.code !== "PGRST200", missing: error.code === "PGRST200" };
   const rows = (data as unknown as RawFeedRow[]).map((row) => ({
