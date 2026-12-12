@@ -5,6 +5,7 @@ import { initialsOf } from "@/lib/avatar";
 import type { PlannedWith } from "@/lib/social";
 import type { ProfileVisit, WrappedSummary, WrappedSummaryError } from "@/lib/types";
 import PersonalityCard from "@/components/profile/PersonalityCard";
+import Achievements from "@/components/profile/Achievements";
 import { planPersonality } from "@/lib/personality";
 
 export default function ProfileTab({
@@ -58,6 +59,17 @@ export default function ProfileTab({
         <span><strong>{stats.total}</strong> visits</span>
         <span><strong>{plannedWith.length}</strong> went out with</span>
       </div>
+
+      <Achievements
+        visits={visits.map((v) => ({
+          visitedAt: v.visited_at,
+          spotId: v.spot_id,
+          category: v.spot?.category ?? null,
+          area: v.spot?.area ?? null,
+          companions: v.companions.map((c) => c.person?.id ?? c.name),
+          fromPlan: v.plan_id !== null,
+        }))}
+      />
 
       {stats.areas.length > 0 ? (
         <section className="demo-city-pattern" aria-labelledby="city-pattern-title">

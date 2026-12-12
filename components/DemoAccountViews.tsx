@@ -15,7 +15,8 @@ import { planPersonality } from "@/lib/personality";
 import type { Spot } from "@/lib/types";
 import DemoMoodboards from "@/components/demo/DemoMoodboards";
 import DemoDiscover from "@/components/demo/DemoDiscover";
-import { DEFAULT_COLLECTIONS, FRIENDS, STATS, VISITS, dayLabel, demoPersonalityVisits, demoVisitedSpots, firstLetter, type DemoCollection } from "@/components/demo/demoFixtures";
+import Achievements from "@/components/profile/Achievements";
+import { BADGE_NOW, BADGE_VISITS, DEFAULT_COLLECTIONS, FRIENDS, STATS, VISITS, dayLabel, demoPersonalityVisits, demoVisitedSpots, firstLetter, type DemoCollection } from "@/components/demo/demoFixtures";
 import { friendPlanPrefill, type PlanPrefill } from "@/lib/board-plan";
 import { validateImageFile } from "@/lib/upload";
 import { initialsOf } from "@/lib/avatar";
@@ -236,6 +237,8 @@ export default function DemoAccountViews({
       <PersonalityCard sample name={name} personality={planPersonality(demoPersonalityVisits(spots))} />
 
       <div className="demo-profile-stats"><span><strong>{STATS.places}</strong> places</span><span><strong>{FRIENDS.length}</strong> friends</span><span><strong>{VISITS.length}</strong> photos</span></div>
+
+      <Achievements visits={BADGE_VISITS} now={BADGE_NOW} />
 
       <section className="demo-city-pattern" aria-labelledby="city-pattern-title">
         <div className="demo-city-pattern__lead">
