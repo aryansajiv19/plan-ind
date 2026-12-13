@@ -314,6 +314,13 @@ export interface VisitComment {
   created_at: string;
 }
 
+// 104: whether this account gets plan emails (final open, decided). No row = yes.
+export interface EmailPreferences {
+  user_id: string;
+  plan_updates: boolean;
+  updated_at: string;
+}
+
 // Discover moodboards (migration 036, design-system/SPECS.md §15.3). Same
 // free-form user-named-collection shape as VisitCollection, not
 // PlaceCollection's fixed-default-pair model.
