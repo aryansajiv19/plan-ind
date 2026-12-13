@@ -105,7 +105,9 @@ describe("plan-email outbox (migration 104)", { skip: SKIP }, () => {
     const out = await psql(`begin; ${w.sql}
       update plans set stage = 'final' where id = '${w.plan}';
       update plans set status = 'decided', stage = 'decided' where id = '${w.plan}';
-      select (select string_agg(r->>'kind', ',') from jsonb_array_elements(claim_plan_notifications('${SECRET}', 20)) r)
+      -- Two statements: a statement's own subqueries see the rows as they were before it ran.
+      create temp table claimed on commit drop as select claim_plan_notifications('${SECRET}', 20) as rows;
+      select (select string_agg(r->>'kind', ',') from claimed, jsonb_array_elements(claimed.rows) r)
         || '|' || (select last_error from notification_outbox where plan_id = '${w.plan}' and kind = 'final_open');
       rollback;`);
     assert.equal(out, "decided|skipped: plan no longer open");
