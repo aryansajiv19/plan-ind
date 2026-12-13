@@ -93,11 +93,16 @@ export const demoPersonalityVisits = (spots: Spot[]) =>
 export const firstLetter = (id: string) => FRIEND_ROWS.find((friend) => friend.id === id)?.name.slice(0, 1) ?? "?";
 export const dayLabel = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 
-// Streak and badges on sample data: the four visits above plus two short
-// outings, judged at a fixed moment so the demo reads the same every day.
-export const BADGE_NOW = Date.parse("2026-08-05T12:00:00+04:00");
+// Streak, badges and challenges on sample data: the four visits above plus
+// two short outings, moved forward by whole weeks so the sample is always
+// "recent" (same weekdays, so the streak reads the same every day).
+const WEEK = 7 * 86_400_000;
+const SAMPLE_NOW = Date.parse("2026-08-05T12:00:00+04:00");
+const shiftWeeks = Math.max(0, Math.floor((Date.now() - SAMPLE_NOW) / WEEK)) * WEEK;
+const recent = (date: string) => new Date(Date.parse(`${date}T12:00:00+04:00`) + shiftWeeks).toISOString();
+export const BADGE_NOW = SAMPLE_NOW + shiftWeeks;
 export const BADGE_VISITS = [
-  ...VISITS.map((visit) => ({ visitedAt: visit.date, spotId: visit.id, category: visit.place.key, area: visit.place.district, companions: [...visit.with], fromPlan: true })),
-  { visitedAt: "2026-08-04", spotId: "padel-art", category: "padel", area: "Al Quoz", companions: ["zain"], fromPlan: false },
-  { visitedAt: "2026-07-21", spotId: "ninive", category: "dinner", area: "Downtown and DIFC", companions: ["sara"], fromPlan: false },
+  ...VISITS.map((visit) => ({ visitedAt: recent(visit.date), spotId: visit.id, category: visit.place.key, area: visit.place.district, companions: [...visit.with], fromPlan: true })),
+  { visitedAt: recent("2026-08-04"), spotId: "padel-art", category: "padel", area: "Al Quoz", companions: ["zain"], fromPlan: false },
+  { visitedAt: recent("2026-07-21"), spotId: "ninive", category: "dinner", area: "Downtown and DIFC", companions: ["sara"], fromPlan: false },
 ];

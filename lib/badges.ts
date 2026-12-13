@@ -28,7 +28,7 @@ export interface Badge {
   earned: boolean;
 }
 
-const GROUPS: Record<string, string> = {
+export const GROUPS: Record<string, string> = {
   dinner: "food", cafe: "food", brunch: "food", dessert: "food", shisha: "food",
   vibes: "night", nightlife: "night", live_music: "night", karaoke: "night",
   beach: "water", beach_club: "water", water: "water",

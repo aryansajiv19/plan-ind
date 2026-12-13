@@ -1,4 +1,5 @@
 import { badges, weeklyStreak, type BadgeVisit } from "@/lib/badges";
+import Challenges from "@/components/profile/Challenges";
 
 /** A progress ring with the count inside: full and filled once earned. */
 function Ring({ progress, goal, earned }: { progress: number; goal: number; earned: boolean }) {
@@ -29,6 +30,8 @@ export default function Achievements({ visits, now }: { visits: BadgeVisit[]; no
   const list = badges(visits, now);
   const earned = list.filter((b) => b.earned).length;
   return (
+    <>
+    <Challenges visits={visits} now={now} />
     <section aria-labelledby="achievements-title" className="grid gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -60,5 +63,6 @@ export default function Achievements({ visits, now }: { visits: BadgeVisit[]; no
         ))}
       </ul>
     </section>
+    </>
   );
 }
