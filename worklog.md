@@ -285,4 +285,8 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
 - Streak + badges on the profile (lib/badges.ts): week streak and eight
   badges counted from the visit log, no table. Self-logged visits can be
   faked; count only plan visits if badges ever go social.
-- Next in the owner's order: monthly challenges.
+- Monthly challenges (lib/challenges.ts): three a month from a pool of six,
+  counted from that Dubai month's visits; no table.
+- Front door cut to five sections (8772px -> 4691px at 1440); dead sections
+  and 199 lines of CSS deleted. After a preview, 'Send these to my group'
+  (sign in, draft restored on /home) leads.
