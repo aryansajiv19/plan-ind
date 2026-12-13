@@ -58,13 +58,17 @@ export default function StartPlanForm({
           <>
             <p className="plan-form__demo-note">
               {revealCards
-                ? "Real places that fit your settings. Sign in to deal them for your own group."
-                : "Sample places shown. Sign in to deal nine for your own group."}
+                ? "Real places that fit your settings. Sign in and your settings come with you: one link, and the group votes."
+                : "Sample places shown. Sign in and your settings come with you: one link, and the group votes."}
             </p>
-            <Link href="/demo/vote" className="plan-submit inline-flex items-center justify-center">See how the group votes</Link>
-            <button type="button" className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-sm text-muted underline underline-offset-4" onClick={() => setRevealing(false)}>
-              Back to the form
-            </button>
+            {/* The step that turns a preview into a plan leads (owner, 2026-12-13); the sample vote is the side door. */}
+            <Link href="/login?next=/home" onClick={stashDraft} className="plan-submit inline-flex items-center justify-center">Send these to my group</Link>
+            <div className="mt-2 flex flex-wrap justify-center gap-x-6">
+              <Link href="/demo/vote" className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4">See how the group votes</Link>
+              <button type="button" className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4" onClick={() => setRevealing(false)}>
+                Back to the form
+              </button>
+            </div>
           </>
         ) : (
           <p className="plan-form__demo-note" role="status">Setting up the vote…</p>

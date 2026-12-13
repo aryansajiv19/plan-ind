@@ -39,10 +39,16 @@ test("/demo: the reveal deals nine places of the picked type, then links to the 
     await expect(page.getByText(/Sample places shown/)).toBeVisible();
   }
 
+  // The preview's main step is sending it: sign in, the draft rides along.
+  const send = page.getByRole("link", { name: "Send these to my group" });
+  await expect(send).toHaveAttribute("href", "/login?next=/home");
   const next = page.getByRole("link", { name: "See how the group votes" });
   await expect(next).toHaveAttribute("href", "/demo/vote");
-  await next.click();
-  await expect(page).toHaveURL(/\/demo\/vote$/);
+  await send.click();
+  await expect(page).toHaveURL(/\/login\?next=(%2F|\/)home/);
+  const draft = await page.evaluate(() => sessionStorage.getItem("deal-three:plan-draft"));
+  expect(JSON.parse(draft ?? "null")).toMatchObject({ category: expect.any(String) });
+  await page.goto("/demo/vote"); // the side door's href is checked above
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Where are we eating Thursday?", { timeout: 20_000 });
 });
 
