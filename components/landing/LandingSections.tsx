@@ -20,6 +20,18 @@ const FAQ = [
 ] as const;
 
 /** Oryvia's FAQ: split, heading left, numbered disclosure rows right. */
+const AREAS = ["DIFC", "Jumeirah", "Al Quoz", "Dubai Marina", "JBR", "Downtown", "Al Seef", "Business Bay", "Palm Jumeirah", "Al Qudra", "City Walk", "Deira"];
+
+/** A slow strip of the neighbourhoods the catalogue covers (decorative). */
+export function AreaTicker() {
+  const row = AREAS.map((a) => <span key={a}>{a}</span>);
+  return (
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker__track">{row}{row}</div>
+    </div>
+  );
+}
+
 export function Faq() {
   return (
     <section id="faq" className="section promises" aria-labelledby="faq-title">
