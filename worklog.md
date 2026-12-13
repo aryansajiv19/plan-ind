@@ -104,6 +104,8 @@ Apply in order. Every migration is additive and re-run safe unless noted.
 | 101 | `migration-101-everyone-voted.sql` | **yes — applied live 2026-12-11 (verbatim).** Pre-apply: edit_plan hash equalled 067; live expire_due_plans was 084 minus one comment. Verified: anon cannot vote, plan_everyone_voted not client-executable, closed_early_stage present, 0 direct write policies on votes/rsvps/ratings. |
 | 102 | `migration-102-share-preview-photos.sql` | **yes — applied live 2026-12-12 via Supabase MCP (owner: "yes", after CI + security review).** Only 062 defined the function before. Verified: anon RPC answers; 2 of 6 plans return photos (55 spots qualify). |
 | 103 | `migration-103-visit-reactions.sql` | **yes — applied live 2026-12-12 via Supabase MCP (same approval).** Verified: 6 policies, 2 triggers, anon read/insert refused (42501), drop_reactions_on_unfriend not anon-executable, still 0 write policies on votes/rsvps/ratings. |
+| 104 | `migration-104-plan-email-outbox.sql` | **STAGED (2026-12-13).** Outbox + drain RPCs, own 'notify-drain' secret; security review: no Critical/High, both Mediums fixed. Needs the owner's notify-drain hash row first. |
+| 105 | `migration-105-notify-cron.sql` | **STAGED (2026-12-13).** pg_net + per-minute cron; owner stores URL + drain secret in Vault first (steps in the file). After apply: check anon has no execute on net.*. |
 | 087 | `migration-087-plan-create-cap.sql` (lane/platform-plan-cap) | **no — STAGED, security-reviewed (no Critical/High/Medium).** 50 plan creates per account per Dubai day, enforced in the database. |
 | 049 / 051 | `migration-049-hide-voter-user-id.sql`, `migration-051-hide-creator-user-id.sql` | **yes — applied live 2026-09-19 13:20Z via Supabase MCP (T0), owner-approved.** Confirmed 2026-09-26 by `list_migrations` (`migration_049_hide_voter_user_id`, `migration_051_hide_creator_user_id`). This row said "NOT applied" for a week because the entry recording it lived only on the unpushed `ai-engineering`. |
 
@@ -290,3 +292,5 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
 - Front door cut to five sections (8772px -> 4691px at 1440); dead sections
   and 199 lines of CSS deleted. After a preview, 'Send these to my group'
   (sign in, draft restored on /home) leads.
+- Plan emails (104/105 staged): outbox, SKIP LOCKED drain, Resend, opt-out.
+  Waits on the owner: domain, Resend key, drain secret, apply approval.

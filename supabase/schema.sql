@@ -9509,13 +9509,27 @@ create table if not exists public.email_preferences (
 );
 alter table public.email_preferences enable row level security;
 revoke all on public.email_preferences from anon, authenticated;
-grant select, insert, update (plan_updates, updated_at) on public.email_preferences to authenticated;
+-- user_id in the update grant: PostgREST's upsert sets every payload column on
+-- conflict. The update policy's check still pins it to auth.uid().
+grant select, insert, update (user_id, plan_updates, updated_at) on public.email_preferences to authenticated;
 create policy "read own email preferences" on public.email_preferences for select to authenticated
   using (user_id = (select auth.uid()));
 create policy "set own email preferences" on public.email_preferences for insert to authenticated
   with check (user_id = (select auth.uid()) and public.is_permanent_user());
 create policy "change own email preferences" on public.email_preferences for update to authenticated
   using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+
+-- The drain proves itself with its OWN secret (row 'notify-drain' in
+-- app_control_secrets, sha256 hex), never the server-control one: the
+-- drain secret lives in Vault and unlocks member emails, so a leak of
+-- either must not grant the other (security review, 2026-12-13).
+create or replace function public.valid_drain_secret(p_secret text)
+returns boolean language sql stable security definer set search_path = public, extensions, pg_temp as $$
+  select coalesce(p_secret, '') <> '' and length(p_secret) <= 256
+    and exists(select 1 from public.app_control_secrets
+      where name = 'notify-drain' and secret_hash = encode(digest(p_secret, 'sha256'), 'hex'))
+$$;
+revoke all on function public.valid_drain_secret(text) from public, anon, authenticated;
 
 create table if not exists public.notification_outbox (
   id          bigint generated always as identity primary key,
@@ -9560,9 +9574,15 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   result jsonb;
 begin
-  if not public.valid_control_secret(p_secret) then
+  if not public.valid_drain_secret(p_secret) then
     raise exception 'not allowed' using errcode = '42501';
   end if;
+  -- A 'final is open' email for a plan already decided would send people to
+  -- a vote that is over: close those rows unsent (security review L2).
+  update public.notification_outbox o
+     set sent_at = now(), lease_until = null, last_error = 'skipped: plan no longer open'
+    from public.plans p
+   where o.plan_id = p.id and o.kind = 'final_open' and o.sent_at is null and p.status <> 'open';
   with due as (
     select o.id from public.notification_outbox o
     where o.sent_at is null and o.attempts < 5 and (o.lease_until is null or o.lease_until < now())
@@ -9590,7 +9610,7 @@ begin
       join auth.users u on u.id = a.user_id
       left join public.email_preferences pref on pref.user_id = a.user_id
       where a.plan_id = p.id
-        and u.email is not null and u.email <> ''
+        and u.email is not null and u.email <> '' and u.email_confirmed_at is not null
         and coalesce(u.is_anonymous, false) = false
         and coalesce(pref.plan_updates, true)
     ), '[]'::jsonb)
@@ -9607,7 +9627,7 @@ grant execute on function public.claim_plan_notifications(text, integer) to anon
 create or replace function public.finish_plan_notification(p_secret text, p_id bigint, p_error text default null)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if not public.valid_control_secret(p_secret) then
+  if not public.valid_drain_secret(p_secret) then
     raise exception 'not allowed' using errcode = '42501';
   end if;
   if p_error is null then

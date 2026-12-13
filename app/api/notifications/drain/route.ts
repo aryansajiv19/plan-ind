@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { resolveAppOrigin } from "@/lib/app-origin";
 import { planEmail, type OutboxRow } from "@/lib/notify/email";
@@ -8,7 +9,8 @@ export const runtime = "nodejs";
 
 // The plan-email drain (migration 104). Called each minute by pg_cron via
 // pg_net (migration 105) only when rows are due; never by a browser. Proves
-// itself with the server control secret, then leases up to 20 rows, sends
+// itself with its own drain secret (not the server-control one: this one
+// unlocks member emails, so the two must not share a blast radius), then leases up to 20 rows, sends
 // each through Resend and closes it. Unconfigured email answers 503 WITHOUT
 // claiming, so rows wait rather than burning their attempts.
 const RESEND = "https://api.resend.com/emails/batch";
@@ -18,16 +20,18 @@ async function send(row: OutboxRow, origin: string, apiKey: string, from: string
   const email = planEmail(row, origin);
   for (let start = 0; start < row.recipients.length; start += BATCH) {
     const to = row.recipients.slice(start, start + BATCH);
+    const body = JSON.stringify(to.map((address) => ({ from, to: [address], subject: email.subject, text: email.text, html: email.html })));
     const response = await fetch(RESEND, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
-        // Same key on a retry: Resend sends each chunk at most once.
-        "Idempotency-Key": `plan-email-${row.id}-${start}`,
+        // An identical retry reuses the key, so Resend sends it once. A chunk
+        // whose people or wording changed between tries (someone joined, the
+        // close moved) gets a new key instead of a 409 forever.
+        "Idempotency-Key": `plan-email-${row.id}-${start}-${createHash("sha256").update(body).digest("hex").slice(0, 16)}`,
       },
-      // One message per person: nobody sees the others' addresses.
-      body: JSON.stringify(to.map((address) => ({ from, to: [address], subject: email.subject, text: email.text, html: email.html }))),
+      body, // one message per person: nobody sees the others' addresses
       signal: AbortSignal.timeout(8000),
     }).catch((error: unknown) => error);
     if (!(response instanceof Response)) return response instanceof Error ? response.name : "network";
@@ -38,13 +42,21 @@ async function send(row: OutboxRow, origin: string, apiKey: string, from: string
 
 export async function POST(request: Request) {
   const headers = { "Cache-Control": "no-store" };
-  const secret = process.env.SECURITY_CONTROL_SECRET;
-  const given = request.headers.get("x-control-secret") ?? "";
+  const secret = process.env.NOTIFY_DRAIN_SECRET;
+  const given = request.headers.get("x-drain-secret") ?? "";
   if (!secret || !equalText(given, secret)) return Response.json({ status: "forbidden" }, { status: 403, headers });
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
   if (!apiKey || !from) return Response.json({ status: "email not configured" }, { status: 503, headers });
+  // Before the claim: a misconfigured origin must not burn rows' attempts.
+  let origin: string;
+  try {
+    origin = resolveAppOrigin({ host: request.headers.get("host"), forwardedProto: request.headers.get("x-forwarded-proto") });
+  } catch {
+    console.error("Plan email drain: no app origin (NEXT_PUBLIC_SITE_URL)");
+    return Response.json({ status: "email not configured" }, { status: 503, headers });
+  }
 
   const { url, key } = getSupabaseConfig();
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -54,7 +66,6 @@ export async function POST(request: Request) {
     return Response.json({ status: "unavailable" }, { status: 503, headers });
   }
 
-  const origin = resolveAppOrigin({ host: request.headers.get("host"), forwardedProto: request.headers.get("x-forwarded-proto") });
   let sent = 0;
   let failed = 0;
   for (const row of (data ?? []) as OutboxRow[]) {
