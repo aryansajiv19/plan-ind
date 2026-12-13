@@ -74,7 +74,7 @@ export function DealFunnel({ places }: { places: number | null }) {
   const stage = STAGES[step];
   const lit = stage.lit as readonly number[] | null;
   return (
-    <section className="funnel" aria-labelledby="funnel-title" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section id="how" className="funnel" aria-labelledby="funnel-title" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div ref={ref} className="funnel__field" aria-hidden="true">
         {Array.from({ length: DOTS }, (_, i) => (
           <span key={i} className={lit == null ? "on" : lit.includes(i) ? "hit" : undefined} />

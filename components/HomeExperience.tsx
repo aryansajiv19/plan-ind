@@ -13,9 +13,8 @@ import { haptic } from "@/lib/interaction";
 import PhotoWall, { type WallItem } from "@/components/PhotoWall";
 import HomeHero from "@/components/home/HomeHero";
 import LandingNav from "@/components/landing/LandingNav";
-import HowItWorks from "@/components/landing/HowItWorks";
-import { AreaTicker, Faq, LandingIntro, PlaceRow, Promises } from "@/components/landing/LandingSections";
-import { DealFunnel, DubaiRadar, KindColumns } from "@/components/landing/Interactive";
+import { Faq } from "@/components/landing/LandingSections";
+import { DealFunnel } from "@/components/landing/Interactive";
 import YourPlans, { type PlanSummary } from "@/components/home/YourPlans";
 import { TAB_VIEWS, VIEW_LABELS, WALL_SIZE, viewFromParam, type AppView } from "@/lib/home-views";
 import NearViewport from "@/components/home/NearViewport";
@@ -303,7 +302,7 @@ export default function HomeExperience({
           {fixtures && <Link href="/demo/vote" className="home-appbar__sample">Try the vote</Link>}
         </section>
       )}
-      {demoMode ? !fixtures && <><AreaTicker /><LandingIntro /><DealFunnel places={counts?.places ?? null} /><PlaceRow spots={spots} /><KindColumns /><HowItWorks /><DubaiRadar /><Promises /></> : <YourPlans plans={myPlans} unavailable={myPlansUnavailable} />}
+      {demoMode ? !fixtures && <DealFunnel places={counts?.places ?? null} /> : <YourPlans plans={myPlans} unavailable={myPlansUnavailable} />}
 
       {/* Signed in, "What are we doing?" above is already the page's headline;
           a second big heading beside the form said the same thing again. */}
