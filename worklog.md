@@ -292,5 +292,7 @@ loop, not missing screens. Plan: `~/.claude/plans/my-plan-end-project-tender-pap
 - Front door cut to five sections (8772px -> 4691px at 1440); dead sections
   and 199 lines of CSS deleted. After a preview, 'Send these to my group'
   (sign in, draft restored on /home) leads.
+- Front door: ticker, kinds columns and radar restored (owner wanted visual
+  interest); intro, how-it-works list, promises and place row stay cut.
 - Plan emails (104/105 staged): outbox, SKIP LOCKED drain, Resend, opt-out.
   Waits on the owner: domain, Resend key, drain secret, apply approval.
