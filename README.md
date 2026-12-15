@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/b4d43a6f-cfd2-4ab5-9c11-1d6dfedcd3f4
 
 Most planning tools help once a group has already decided. Dealt targets the step before that, when a group chat has six suggestions and no decision. A host picks a budget, a travel radius and the kind of outing; the app deals nine venues from a curated Dubai catalogue, each with the reason it qualified, and participants vote live.
 
-After a winner is chosen the plan continues into RSVPs, carpools, calendar invites, directions (on an embedded Google map), weather and post-visit ratings.
+After a winner is chosen the plan continues into RSVPs, carpools, calendar invites, directions (on an embedded Google map), weather and post-visit ratings. The decision shares to WhatsApp as a branded preview card, and visits feed a small social layer: friends' likes and comments, weekly streaks, badges and monthly challenges.
 
 The front page shows the product working rather than describing it: a sample vote playing out in the hero, every catalogue place narrowing to nine, three, then one, and a radar of Dubai's areas. One white theme, in a five-colour Dubai palette.
 
@@ -101,13 +101,13 @@ The Next.js app reads plan data directly under row-level security and writes vot
 
 ## Testing
 
-- **Unit (430+ tests):** dealing, tallying and ties, opening hours, parsing, AI guardrails and the SSRF guard.
-- **Database (220+ tests):** run against real PostgreSQL, covering vote idempotency and races, membership, permissions and plan lifecycle.
+- **Unit (436 tests):** dealing, tallying and ties, opening hours, parsing, AI guardrails and the SSRF guard.
+- **Database (230+ tests):** run against real PostgreSQL, covering vote idempotency and races, membership, permissions and plan lifecycle.
 - **Browser:** Playwright on desktop Chrome, Safari and Firefox, plus mobile Safari and Chrome.
 - **AI evaluation:** a scored smart-search evaluation against the live model (`npm run eval:ai`).
 - **Load:** vote bursts and Realtime fan-out in [`scripts/load/`](scripts/load).
 
-CI runs linting, type checking, the database tests and a production build on every push.
+CI runs linting, type checking, unit and database tests, a production build, the Playwright suite and pixel-compared screenshots of key screens on every push.
 
 ## Performance
 
@@ -145,7 +145,7 @@ docs/         Product flow, design standards, security, deployment
 
 ## What's next
 
-- Email when a plan moves on (final round open, decided, time to rate). It needs a transactional email provider. Today an open tab gets a title change and an optional browser notification.
+- Email when a plan moves on. Built and tested, waiting on a sending domain: a transactional outbox filled by a trigger, drained every minute by `pg_cron` through a secret-gated route (`SKIP LOCKED` leases, retries with backoff, idempotent sends, per-user opt-out). Staged as migrations 104 and 105.
 - Live opening hours and routing from Google Places in place of the curated data.
 - Photos for the catalogue places that are hidden until they have one.
 
