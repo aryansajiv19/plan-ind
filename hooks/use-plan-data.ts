@@ -199,11 +199,14 @@ export function usePlanData(id: string) {
         setPlanSpots(linked.map(({ plan_id, spot_id, pool_number, advanced }) => ({ plan_id, spot_id, pool_number, advanced })));
       }
       setLoad(outcome);
+      // The host may have dealt while the slowest read was out. Look once more:
+      // a stage that moved on reloads this (useReloadWhenDealt).
+      if (outcome === "ready" && planRow?.stage === "gathering") void refetchPlan();
     })();
     return () => {
       active = false;
     };
-  }, [access, id, refetchVotes, refetchRsvps, refetchRatings, reloadKey, setPlan]);
+  }, [access, id, refetchVotes, refetchRsvps, refetchRatings, refetchPlan, reloadKey, setPlan]);
 
   return {
     load,
