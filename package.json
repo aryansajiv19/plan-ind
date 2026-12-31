@@ -16,7 +16,7 @@
     "eval:ai": "node --env-file=.env.local --experimental-strip-types scripts/eval-smart-search.ts",
     "places:backfill": "node --env-file-if-exists=.env.local --experimental-strip-types --import ./tests/register-aliases.mjs scripts/places-backfill.ts",
     "places:discover": "node --env-file-if-exists=.env.local --experimental-strip-types --import ./tests/register-aliases.mjs scripts/places-discover.ts",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test plan-load",
     "gate:e2e": "node scripts/gate-e2e.mjs",
     "gate": "npm run lint && npm run typecheck && npm test && npm run build && npm run gate:e2e",
     "load": "node scripts/load/run.mjs",

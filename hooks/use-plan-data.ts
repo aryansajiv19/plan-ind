@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateA
 import { resumeGuest } from "@/hooks/use-guest-session";
 import { getSupabase, claimPlanAccess, type PlanAccessDenial } from "@/lib/supabase";
 import { participantTokenHash } from "@/lib/participant";
-import { planLoadOutcome } from "@/lib/plan-load";
 import { parseMyRows, type MyRows } from "@/lib/my-rows";
 import { FACT_COLUMNS } from "@/lib/venue-facts";
 import type { Plan, PlanSpot, Rating, Rsvp, Spot, Vote } from "@/lib/types";
@@ -17,10 +16,6 @@ export type Access = "checking" | "ready" | PlanAccessDenial;
 // The vote page's data layer: access bootstrap, the first load, and the
 // sequence-guarded refetches that Realtime (use-plan-realtime.ts) calls.
 const PLAN_COLUMNS = "id,title,category,area,deadline,status,stage,pool_count,budget_per_person,origin_label,origin_latitude,origin_longitude,radius_km,smart_brief,vibe_preferences,avoid_preferences,intelligence_model,winner_spot_id,event_time,booking_owner,booked,created_at,reopened_at,decided_at";
-// Narrowed from "*": what OptionCard/DecidedPlan read. visibility and
-// created_by_user_id are left out (no shared-link voter needs them). `Spot`
-// still claims the full shape: add a column here before reading it.
-const PLAN_PAGE_SPOT_COLUMNS = `id, name, category, cuisine, price_band, area, description, vibe, open_till, min_spend, latitude, longitude, photo_url, photo_attribution, booking_url, source, address, google_place_id, minimum_age, nearest_station, station_line, station_walk_min, reopens_on, ${FACT_COLUMNS}`;
 
 export function usePlanData(id: string) {
   const [load, setLoad] = useState<Load>("loading");
@@ -57,7 +52,7 @@ export function usePlanData(id: string) {
     return () => window.cancelAnimationFrame(frame);
   }, [runAccess]);
 
-  // ── Load plan + its spots + existing votes ───────────────────────
+  // ── Load plan + its three spots + existing votes ─────────────────
   // Realtime fires refetchVotes/Rsvps/Ratings/PlanSpots directly off
   // postgres_changes with no request sequencing. Two writes in quick
   // succession — normal in a live group session — can have their refetches
@@ -177,28 +172,82 @@ export function usePlanData(id: string) {
     if (access !== "ready") return;
     let active = true;
     (async () => {
-      // All at once: the database is far from Dubai, so reads that wait for
-      // each other are the page's load time (tests/e2e/plan-load.spec.ts).
-      const [{ data: planRow, error: planErr }, { data: links, error: linksErr }, votesOk, rsvpsOk, ratingsOk] = await Promise.all([
-        getSupabase().from("plans").select(PLAN_COLUMNS).eq("id", id).maybeSingle(),
-        getSupabase().from("plan_spots").select(`plan_id, spot_id, pool_number, advanced, spots(${PLAN_PAGE_SPOT_COLUMNS})`).eq("plan_id", id),
-        refetchVotes(),
-        refetchRsvps(),
-        refetchRatings(),
-      ]);
+      const { data: planRow, error: planErr } = await getSupabase()
+        .from("plans")
+        .select(PLAN_COLUMNS)
+        .eq("id", id)
+        .maybeSingle();
       if (!active) return;
-      const linked = (links ?? []) as unknown as (PlanSpot & { spots: Spot | null })[];
-      // The dealt order. A place RLS hides from this reader comes back null.
-      const ordered = linked.flatMap((link) => link.spots ?? []);
-      const outcome = planLoadOutcome({
-        planError: Boolean(planErr), plan: planRow as Plan | null, linksError: Boolean(linksErr), spots: ordered, votesOk, rsvpsOk, ratingsOk,
-      });
-      if (outcome === "ready") {
-        setPlan(planRow as Plan);
-        setSpots(ordered);
-        setPlanSpots(linked.map(({ plan_id, spot_id, pool_number, advanced }) => ({ plan_id, spot_id, pool_number, advanced })));
+      if (planErr) {
+        setLoad("error");
+        return;
       }
-      setLoad(outcome);
+      if (!planRow) {
+        setLoad("notfound");
+        return;
+      }
+      // A gathering plan has no places yet: that is its normal state, not a
+      // failed spots read. The deal reloads this (use-plan-preferences.ts).
+      if ((planRow as Plan).stage === "gathering") {
+        setPlan(planRow as Plan);
+        setLoad("ready");
+        return;
+      }
+
+      const { data: links, error: linksErr } = await getSupabase()
+        .from("plan_spots")
+        .select("*")
+        .eq("plan_id", id);
+      const spotIds = (links ?? []).map((l) => l.spot_id);
+
+      // Narrowed from select("*"): OptionCard/DecidedPlan only ever read
+      // these fields from a vote-page spot (traced 2026-09-04, production-
+      // readiness pass). minimum_age/visibility/created_by_user_id/source/
+      // address are dropped -- created_by_user_id in particular has no
+      // reason reaching every shared-link voter. Note this narrows what the
+      // row actually HAS at runtime; the `Spot` type below still claims the
+      // full shape, so don't start reading a dropped field here without
+      // adding it back to this list.
+      const { data: spotRows, error: spotsErr } = spotIds.length
+        ? await getSupabase().from("spots").select(`id, name, category, cuisine, price_band, area, description, vibe, open_till, min_spend, latitude, longitude, photo_url, photo_attribution, booking_url, source, address, google_place_id, minimum_age, nearest_station, station_line, station_walk_min, reopens_on, ${FACT_COLUMNS}`).in("id", spotIds)
+        : { data: [], error: null };
+      // Preserve the dealt order.
+      const ordered = spotIds
+        .map((sid) => (spotRows ?? []).find((s) => s.id === sid))
+        .filter(Boolean) as Spot[];
+
+      if (!active) return;
+      // A plan should always have its dealt spots. If any query failed or the
+      // spots came back short, treat it as a transient error and let the user
+      // retry — never render a broken, cardless stage.
+      if (linksErr || spotsErr || ordered.length === 0) {
+        setLoad("error");
+        return;
+      }
+      setPlan(planRow as Plan);
+      setSpots(ordered);
+      setPlanSpots((links ?? []) as PlanSpot[]);
+      // The tally is load-critical, on the same reasoning as the spots above:
+      // a vote screen that cannot read the votes is not a working vote screen,
+      // and showing it at zero invites someone to vote blind on what they
+      // think is an empty plan. Retry is the honest offer.
+      const votesOk = await refetchVotes();
+      if (!active) return;
+      if (!votesOk) {
+        setLoad("error");
+        return;
+      }
+      // Load-critical too, for the same reason as votes: a refused read here
+      // renders "No one's committed yet" and an empty carpool list — a
+      // plausible, confidently wrong decided screen. Only the FIRST read is
+      // gated; later realtime refetches keep their last-good rows.
+      const [rsvpsOk, ratingsOk] = await Promise.all([refetchRsvps(), refetchRatings()]);
+      if (!active) return;
+      if (!rsvpsOk || !ratingsOk) {
+        setLoad("error");
+        return;
+      }
+      setLoad("ready");
     })();
     return () => {
       active = false;
